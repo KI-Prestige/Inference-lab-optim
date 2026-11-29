@@ -1,0 +1,17 @@
+{
+    "timestamp_utc": "20261129_035204_105826",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "vram_gib": 39.4935302734375,
+    "compute_capability": [
+        8,
+        0
+    ],
+    "multiprocessors": 108,
+    "python": "3.13.16",
+    "pytorch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "bf16_supported": true,
+    "fp8_dtype_available": true,
+    "matmul_precision": "highest"
+}

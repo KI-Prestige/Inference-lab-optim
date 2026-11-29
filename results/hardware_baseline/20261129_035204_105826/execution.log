@@ -1,0 +1,12 @@
+2026-11-29 03:52:04,236 | INFO | Starting hardware baseline experiment
+2026-11-29 03:52:05,242 | INFO | Benchmarking FP32
+2026-11-29 03:52:09,061 | INFO | FP32: 19.11 TFLOPS | 57.543 ms | Efficiency: 97.99%
+2026-11-29 03:52:09,062 | INFO | Benchmarking FP16
+2026-11-29 03:52:09,463 | INFO | FP16: 266.32 TFLOPS | 4.128 ms | Efficiency: 85.36%
+2026-11-29 03:52:09,463 | INFO | Benchmarking BF16
+2026-11-29 03:52:09,843 | INFO | BF16: 275.39 TFLOPS | 3.993 ms | Efficiency: 88.27%
+2026-11-29 03:52:09,844 | INFO | Benchmarking GPU memory bandwidth
+2026-11-29 03:52:09,940 | INFO | Memory bandwidth: 1380.70 GB/s
+2026-11-29 03:52:09,941 | INFO | Roofline ridge point: 192.89 FLOPs/byte
+2026-11-29 03:52:11,675 | INFO | Experiment completed successfully
+2026-11-29 03:52:11,675 | INFO | All artifacts saved to: /content/inference-lab/results/hardware_baseline/20261129_035204_105826

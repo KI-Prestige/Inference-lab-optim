@@ -1,0 +1,29 @@
+# Model checkpoints
+models/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Python environments
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+
+# Cache
+.cache/
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Large profiling artifacts
+*.nsys-rep
+*.sqlite
+*.tar.gz

@@ -1,0 +1,70 @@
+{
+    "experiment": "hardware_baseline",
+    "timestamp_utc": "20261129_035204_105826",
+    "hardware": {
+        "timestamp_utc": "20261129_035204_105826",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "vram_gib": 39.4935302734375,
+        "compute_capability": [
+            8,
+            0
+        ],
+        "multiprocessors": 108,
+        "python": "3.13.16",
+        "pytorch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "bf16_supported": true,
+        "fp8_dtype_available": true,
+        "matmul_precision": "highest"
+    },
+    "configuration": {
+        "matrix_size": 8192,
+        "iterations": 50,
+        "warmup": 10,
+        "buffer_elements": 268435456
+    },
+    "compute": [
+        {
+            "precision": "FP32",
+            "matrix_size": 8192,
+            "iterations": 50,
+            "latency_ms": 57.5427783203125,
+            "measured_tflops": 19.107725762832594,
+            "theoretical_tflops": 19.5,
+            "efficiency_percent": 97.98833724529536
+        },
+        {
+            "precision": "FP16",
+            "matrix_size": 8192,
+            "iterations": 50,
+            "latency_ms": 4.128481140136719,
+            "measured_tflops": 266.32351958366667,
+            "theoretical_tflops": 312,
+            "efficiency_percent": 85.3601024306624
+        },
+        {
+            "precision": "BF16",
+            "matrix_size": 8192,
+            "iterations": 50,
+            "latency_ms": 3.9925759887695316,
+            "measured_tflops": 275.38902975641486,
+            "theoretical_tflops": 312,
+            "efficiency_percent": 88.26571466551758
+        }
+    ],
+    "memory": {
+        "buffer_size_gib": 1.0,
+        "iterations": 50,
+        "elapsed_seconds": 0.07776767730712891,
+        "bytes_transferred": 107374182400,
+        "measured_bandwidth_gbps": 1380.70450498278,
+        "theoretical_bandwidth_gbps": 1555,
+        "efficiency_percent": 88.79128649406945
+    },
+    "roofline": {
+        "compute_tflops": 266.32351958366667,
+        "bandwidth_gbps": 1380.70450498278,
+        "ridge_point_flops_per_byte": 192.88958544173664
+    }
+}
