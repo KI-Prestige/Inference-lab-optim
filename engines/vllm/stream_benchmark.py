@@ -36,41 +36,87 @@ ENDPOINT = "/v1/chat/completions"
 REQUEST_FIELDS = (
     "request_index", "phase", "status", "dispatch_offset_seconds", "completion_offset_seconds",
     "input_tokens", "output_tokens", "finish_reason",
-    "ttft_ms", "tpot_ms", "e2e_ms", "request_output_tokens_per_second", "error",
+    "ttft_ms", "tpot_ms", "itl_p95_ms", "itl_max_ms", "e2e_ms", "request_output_tokens_per_second", "error",
 )
 LATENCY_FIELDS = ("ttft_ms", "tpot_ms", "e2e_ms")
+
+
+def extract_itl_ms(events):
+    itls = []
+    previous = None
+    for event in events[:-1]:
+        chunk = json.loads(event["data"])
+        token_count = sum(len(choice.get("token_ids") or []) for choice in chunk.get("choices", []))
+        if token_count:
+            received = event["elapsed_seconds"]
+            if previous is not None:
+                gap_ms = 1000 * (received - previous) / token_count
+                itls.extend([gap_ms] * token_count)
+            previous = received
+    return itls
+
+
+def summarize_distribution(values):
+    if not values:
+        return {}
+    if len(values) == 1:
+        v = values[0]
+        return dict(mean=v, p50=v, p95=v, p99=v, max=v)
+    cuts = quantiles(values, n=100, method="inclusive")
+    return dict(mean=mean(values), p50=median(values), p95=cuts[94], p99=cuts[98], max=max(values))
+
+
+def summarize_itl(successful):
+    pooled = []
+    for row in successful:
+        if row.get("events"):
+            pooled.extend(extract_itl_ms(row["events"]))
+    return summarize_distribution(pooled)
 
 
 def summarize_stream(events, expected_output_tokens):
     if not events or events[-1]["data"] != "[DONE]":
         raise RuntimeError("The response stream closed before [DONE].")
-    first_token = last_token = None
+    first_token = last_token = previous_token = None
     output_tokens = 0
+    itls = []
     usage = finish_reason = None
     for event in events[:-1]:
         chunk = json.loads(event["data"])
         if chunk.get("error"):
             raise RuntimeError(f"Server stream error: {chunk['error']}")
         usage = chunk.get("usage") or usage
+        event_tokens = 0
         for choice in chunk.get("choices", []):
             token_ids = choice.get("token_ids") or []
             if token_ids:
-                received = event["elapsed_seconds"]
-                if first_token is None:
-                    first_token = received
-                last_token = received
-                output_tokens += len(token_ids)
+                event_tokens += len(token_ids)
             finish_reason = choice.get("finish_reason") or finish_reason
+        if event_tokens:
+            received = event["elapsed_seconds"]
+            if first_token is None:
+                first_token = received
+            else:
+                gap_ms = 1000 * (received - previous_token) / event_tokens
+                itls.extend([gap_ms] * event_tokens)
+            previous_token = last_token = received
+            output_tokens += event_tokens
 
     if not usage or output_tokens != usage["completion_tokens"]:
         raise RuntimeError(f"Streamed token count ({output_tokens}) disagrees with final API usage ({usage}).")
-    if output_tokens != expected_output_tokens or finish_reason != "length":
-        raise RuntimeError(f"Expected {expected_output_tokens} tokens and length stop, got {output_tokens} and {finish_reason}.")
+    if expected_output_tokens is not None:
+        if output_tokens != expected_output_tokens or finish_reason != "length":
+            raise RuntimeError(f"Expected {expected_output_tokens} tokens and length stop, got {output_tokens} and {finish_reason}.")
+    elif output_tokens < 1 or finish_reason not in ("stop", "length"):
+        raise RuntimeError(f"Expected at least 1 output token and stop/length finish, got {output_tokens} and {finish_reason}.")
     e2e = events[-1]["elapsed_seconds"]
+    itl_stats = summarize_distribution(itls)
     return dict(
         input_tokens=usage["prompt_tokens"], output_tokens=output_tokens, finish_reason=finish_reason,
         ttft_ms=1000 * first_token,
-        tpot_ms=1000 * (last_token - first_token) / (output_tokens - 1),
+        tpot_ms=1000 * (last_token - first_token) / (output_tokens - 1) if output_tokens > 1 else None,
+        itl_p95_ms=itl_stats.get("p95"),
+        itl_max_ms=itl_stats.get("max"),
         e2e_ms=1000 * e2e,
         request_output_tokens_per_second=output_tokens / e2e,
     )
@@ -151,7 +197,7 @@ def save_request_records(out, records, *, extra_fields=()):
 def summarize_latency(successful):
     summary = {}
     for field in LATENCY_FIELDS:
-        values = [row[field] for row in successful if field in row]
+        values = [row[field] for row in successful if row.get(field) is not None]
         if values:
             p95 = quantiles(values, n=100, method="inclusive")[94] if len(values) > 1 else values[0]
             summary[field] = dict(mean=mean(values), p50=median(values), p95=p95)

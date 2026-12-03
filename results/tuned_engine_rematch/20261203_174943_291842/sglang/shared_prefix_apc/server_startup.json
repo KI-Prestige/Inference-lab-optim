@@ -1,0 +1,6 @@
+{
+  "engine": "sglang",
+  "mode": "shared_prefix_apc",
+  "server_ready_seconds": 96.02443557099991,
+  "kv_cache_tokens": 75012
+}

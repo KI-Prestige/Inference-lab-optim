@@ -1,0 +1,80 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.19.1
+    restart: unless-stopped
+    ipc: host
+    environment:
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - MPLBACKEND=Agg
+    volumes:
+      - ${MODEL_HOST_DIR:?Set MODEL_HOST_DIR to local verified checkpoint directory}:/models/qwen3-30b-a3b-awq:ro
+      - vllm_cache:/root/.cache
+    command:
+      - /models/qwen3-30b-a3b-awq
+      - --host=0.0.0.0
+      - --port=8000
+      - --served-model-name=qwen3-30b-a3b-awq
+      - --model-impl=vllm
+      - --dtype=float16
+      - --kv-cache-dtype=fp8
+      - --load-format=safetensors
+      - --max-model-len=4352
+      - --max-num-seqs=64
+      - --gpu-memory-utilization=0.90
+      - --enable-prefix-caching
+      - --generation-config=vllm
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8000/health\", timeout=2)'"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.gateway
+    restart: unless-stopped
+    depends_on:
+      vllm:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ${GATEWAY_CONFIG_PATH:-../gateway/pilot_config.json}:/etc/inference-gateway/pilot_config.json:ro
+      - gateway_data:/var/lib/inference-gateway
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  vllm_cache:
+  gateway_data:
+  prometheus_data:
+  grafana_data:

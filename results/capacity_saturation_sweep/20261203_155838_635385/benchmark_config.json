@@ -1,0 +1,31 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "vllm": "0.19.1",
+  "context_length": 4352,
+  "max_num_seqs": 64,
+  "gpu_memory_utilization": 0.9,
+  "kv_cache_dtype": "fp8",
+  "enforce_eager": false,
+  "window_seconds": 120,
+  "uncached_rates": [
+    60,
+    90,
+    120,
+    150
+  ],
+  "prefix_rates": [
+    60,
+    90,
+    120,
+    150,
+    180,
+    240
+  ],
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "early_stop_min_qualifying_share": 0.25
+}

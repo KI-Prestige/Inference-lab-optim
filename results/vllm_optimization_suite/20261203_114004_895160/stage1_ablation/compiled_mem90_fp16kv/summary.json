@@ -1,0 +1,155 @@
+{
+  "arm": "compiled_mem90_fp16kv",
+  "label": "Compiled 0.90 FP16 KV",
+  "source": "in_session",
+  "status": "ok",
+  "enforce_eager": false,
+  "gpu_memory_utilization": 0.9,
+  "kv_cache_dtype": "auto",
+  "max_num_seqs": 16,
+  "max_num_batched_tokens": null,
+  "server_ready_seconds": 76.04503209800009,
+  "kv_cache_tokens": 42512,
+  "measurement_complete": true,
+  "scheduled_requests": 150,
+  "attempted_requests": 150,
+  "succeeded_requests": 150,
+  "failed_requests": 0,
+  "qualifying_requests": 150,
+  "qualifying_share": 1.0,
+  "qualifying_requests_at_18s_e2e": 150,
+  "arrival_window_seconds": 300,
+  "serving_seconds_including_drain": 300,
+  "requests_completed_in_window": 150,
+  "completed_requests_per_minute_in_window": 30.0,
+  "input_tokens": 186960,
+  "output_tokens": 23040,
+  "output_tokens_per_second_including_drain": 76.8,
+  "qualifying_requests_per_gpu_hour": 1800.0,
+  "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0005555555555555556,
+  "gpu_cost_per_qualifying_request_usd": null,
+  "max_dispatch_lag_ms": 1.4031630000772566,
+  "preemptions": 0.0,
+  "peak_kv_cache_fraction": 0.2786144578313253,
+  "waiting_peak": 4.0,
+  "waiting_mean": 0.0945945945945946,
+  "waiting_episodes_observed": 14,
+  "longest_sampled_waiting_episode_seconds": 1.524486263999961,
+  "queue_samples_in_window": 592,
+  "queue_sample_errors": 0,
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "latency": {
+    "ttft_ms": {
+      "mean": 602.7043625133456,
+      "p50": 390.0186945000996,
+      "p95": 1284.7914595500129
+    },
+    "tpot_ms": {
+      "mean": 22.353802304661066,
+      "p50": 21.6978815784311,
+      "p95": 40.66466906269744
+    },
+    "e2e_ms": {
+      "mean": 3814.4331316266744,
+      "p50": 3375.2402430000075,
+      "p95": 6571.822221299975
+    }
+  },
+  "itl_ms": {
+    "mean": 21.04632652647434,
+    "p50": 16.115747999947416,
+    "p95": 31.19732899998553,
+    "p99": 35.00318537006251,
+    "max": 492.08654500012017
+  },
+  "profiles": {
+    "short": {
+      "attempted": 60,
+      "qualifying": 60,
+      "latency": {
+        "ttft_ms": {
+          "mean": 515.7521428166698,
+          "p50": 102.15660799997295,
+          "p95": 1292.28129874989
+        },
+        "tpot_ms": {
+          "mean": 24.61907516481481,
+          "p50": 23.39123881746211,
+          "p95": 43.69752341745782
+        },
+        "e2e_ms": {
+          "mean": 2066.8092176833397,
+          "p50": 2108.3019684999726,
+          "p95": 3197.4259402500134
+        }
+      },
+      "itl_ms": {
+        "mean": 24.61907516481481,
+        "p50": 23.80904150004426,
+        "p95": 31.624041400039005,
+        "p99": 35.00391207003986,
+        "max": 492.0341810000082
+      }
+    },
+    "medium": {
+      "attempted": 60,
+      "qualifying": 60,
+      "latency": {
+        "ttft_ms": {
+          "mean": 488.9328277833594,
+          "p50": 197.38861800010454,
+          "p95": 1225.0562883001521
+        },
+        "tpot_ms": {
+          "mean": 19.589548036470465,
+          "p50": 20.8726073999996,
+          "p95": 24.279793358235366
+        },
+        "e2e_ms": {
+          "mean": 5484.324989733341,
+          "p50": 6143.6014845000955,
+          "p95": 6602.740103200096
+        }
+      },
+      "itl_ms": {
+        "mean": 19.589548036470465,
+        "p50": 15.459197999916796,
+        "p95": 30.862175150070925,
+        "p99": 35.200188839935436,
+        "max": 492.08654500012017
+      }
+    },
+    "long": {
+      "attempted": 30,
+      "qualifying": 30,
+      "latency": {
+        "ttft_ms": {
+          "mean": 1004.1518713666695,
+          "p50": 863.9633064999543,
+          "p95": 1294.2821501000367
+        },
+        "tpot_ms": {
+          "mean": 23.35176512073479,
+          "p50": 26.054979649606725,
+          "p95": 31.697787734252433
+        },
+        "e2e_ms": {
+          "mean": 3969.897243300011,
+          "p50": 4509.9056880000035,
+          "p95": 4888.434705150053
+        }
+      },
+      "itl_ms": {
+        "mean": 23.35176512073479,
+        "p50": 22.264949500026887,
+        "p95": 31.364776950090345,
+        "p99": 34.71084122009643,
+        "max": 455.5688350001219
+      }
+    }
+  }
+}

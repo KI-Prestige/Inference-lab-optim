@@ -1,0 +1,6 @@
+{
+  "engine": "vllm",
+  "mode": "shared_prefix_apc",
+  "server_ready_seconds": 78.04527578499983,
+  "kv_cache_tokens": 84480
+}

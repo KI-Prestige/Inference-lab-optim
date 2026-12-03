@@ -47,6 +47,18 @@ def log_tail(path, *, max_lines=25, max_bytes=8192):
     return "\n".join(lines[-max_lines:]).strip() or "(no output)"
 
 
+def server_failure_excerpt(path):
+    tail = log_tail(path, max_lines=60, max_bytes=32768)
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return tail
+    core_errors = [line for line in text.splitlines() if "EngineCore" in line and ("ERROR" in line or "Error:" in line or "Exception" in line)]
+    if not core_errors:
+        return tail
+    return "EngineCore root-cause excerpt:\n" + "\n".join(core_errors[-35:]) + "\n\nTail of server.log:\n" + tail
+
+
 def run_logged(command, log_path, *, env_overrides=None):
     print(f"Running {Path(command[0]).name}. Log: {log_path.name}", flush=True)
     try:
@@ -107,7 +119,7 @@ def engine_environment(out):
     if not python.is_file():
         create = [uv, "venv", "--python", sys.executable] if uv else [sys.executable, "-m", "venv"]
         run_logged(create + [str(env_dir)], out / "venv.log")
-    requirements = [f"vllm=={VLLM_VERSION}", "matplotlib"]
+    requirements = [f"vllm=={VLLM_VERSION}", "matplotlib", "ninja"]
     if uv:
         install = [uv, "pip", "install", "--python", str(python), "--torch-backend=cu129"]
     else:
@@ -120,15 +132,17 @@ def engine_environment(out):
     freeze = [uv, "pip", "freeze", "--python", str(python)] if uv else [str(python), "-m", "pip", "freeze"]
     run_logged(freeze, out / "requirements.txt")
     probe = (
-        "import json, sys, torch, vllm, vllm._C; "
+        "import json, shutil, sys, torch, vllm, vllm._C; "
         "assert torch.cuda.is_available(), 'CUDA unavailable in the vLLM environment'; "
         "assert torch.cuda.device_count() == 1, 'Select a single GPU runtime'; "
+        "ninja = shutil.which('ninja'); "
+        "assert ninja, 'ninja not found on PATH for FlashInfer JIT'; "
         "torch.ones(1, device='cuda', dtype=torch.float16).add_(1); torch.cuda.synchronize(); "
         "print(json.dumps(dict(python=sys.version, torch=torch.__version__, cuda=torch.version.cuda, "
-        "vllm=vllm.__version__, gpu=torch.cuda.get_device_name(), "
+        "vllm=vllm.__version__, gpu=torch.cuda.get_device_name(), ninja=ninja, "
         "compute_capability=torch.cuda.get_device_capability(), memory=torch.cuda.mem_get_info())), flush=True)"
     )
-    run_logged([str(python), "-c", probe], out / "cuda_probe.log")
+    run_logged([str(python), "-c", probe], out / "cuda_probe.log", env_overrides=vllm_subprocess_env(python))
     runtime = json.loads((out / "cuda_probe.log").read_text(encoding="utf-8").splitlines()[-1])
     save_json(out / "runtime.json", runtime)
     return python, runtime
@@ -154,18 +168,37 @@ def available_port():
         return port_probe.getsockname()[1]
 
 
-def serve_model(python, model_path, out, *, max_num_seqs=1, max_model_len=4096):
+def vllm_subprocess_env(python):
+    # FlashInfer JIT (used for FP8 KV cache on SM 8.9) invokes Ninja by name on PATH.
+    return {"PATH": os.pathsep.join((str(python.parent), os.environ.get("PATH", os.defpath)))}
+
+
+def serve_model(
+    python, model_path, out, *,
+    max_num_seqs=1, max_model_len=4096,
+    gpu_memory_utilization=GPU_MEMORY_FRACTION,
+    kv_cache_dtype="auto",
+    enforce_eager=True,
+    enable_prefix_caching=False,
+    max_num_batched_tokens=None,
+    extra_args=(),
+):
     port = available_port()
     command = [
         str(python.parent / "vllm"), "serve", str(model_path),
         "--host", "127.0.0.1", "--port", str(port),
         "--served-model-name", SERVED_MODEL, "--model-impl", "vllm",
-        "--dtype", "float16", "--kv-cache-dtype", "auto", "--load-format", "safetensors",
+        "--dtype", "float16", "--kv-cache-dtype", str(kv_cache_dtype), "--load-format", "safetensors",
         "--max-model-len", str(max_model_len), "--max-num-seqs", str(max_num_seqs),
-        "--gpu-memory-utilization", str(GPU_MEMORY_FRACTION),
-        "--enforce-eager", "--no-enable-prefix-caching", "--generation-config", "vllm",
+        "--gpu-memory-utilization", str(gpu_memory_utilization),
     ]
-    return serve_command(command, port, out, engine="vLLM")
+    if enforce_eager:
+        command.append("--enforce-eager")
+    command.append("--enable-prefix-caching" if enable_prefix_caching else "--no-enable-prefix-caching")
+    if max_num_batched_tokens is not None:
+        command.extend(["--max-num-batched-tokens", str(max_num_batched_tokens)])
+    command.extend(["--generation-config", "vllm", *map(str, extra_args)])
+    return serve_command(command, port, out, engine="vLLM", env_overrides=vllm_subprocess_env(python))
 
 
 @contextmanager
@@ -191,7 +224,7 @@ def serve_command(command, port, out, *, engine, health_path="/health", env_over
                 if server.poll() is not None:
                     raise RuntimeError(
                         f"{engine} exited with code {server.returncode}. Full log: {server_log}\n"
-                        f"{log_tail(server_log, max_lines=120, max_bytes=65536)}"
+                        f"{server_failure_excerpt(server_log)}"
                     )
                 try:
                     status, _ = request(port, health_path, timeout=2)

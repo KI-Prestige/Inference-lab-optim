@@ -1,0 +1,66 @@
+{
+  "mode": "shared_prefix_apc",
+  "source": "in_session",
+  "offered_requests_per_minute": 150,
+  "kv_cache_tokens": 84480,
+  "measurement_complete": true,
+  "scheduled_requests": 300,
+  "succeeded_requests": 300,
+  "failed_requests": 0,
+  "qualifying_requests": 300,
+  "qualifying_share": 1.0,
+  "arrival_window_seconds": 120,
+  "serving_seconds_including_drain": 122.73350835399992,
+  "drain_seconds": 2.733508353999923,
+  "requests_completed_in_window": 290,
+  "completed_requests_per_minute_in_window": 145.0,
+  "completed_requests_per_minute_second_half": 150.0,
+  "input_tokens": 587580,
+  "output_tokens": 38400,
+  "output_tokens_per_second_including_drain": 312.8729921843592,
+  "qualifying_requests_per_gpu_hour": 8799.552905185103,
+  "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00011364213736481475,
+  "gpu_cost_per_qualifying_request_usd": null,
+  "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.8878291981626151,
+  "max_dispatch_lag_ms": 1.621819999945373,
+  "prefix_cache_hits_delta": 585600.0,
+  "prefix_cache_queries_delta": 587580.0,
+  "prefix_cache_hit_rate": 0.9966302460941489,
+  "preemptions": 0.0,
+  "peak_kv_cache_fraction": 0.04281113847319573,
+  "waiting_peak": 0.0,
+  "waiting_mean": 0.0,
+  "waiting_episodes_observed": 0,
+  "longest_sampled_waiting_episode_seconds": null,
+  "queue_samples_in_window": 237,
+  "queue_sample_errors": 0,
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "latency": {
+    "ttft_ms": {
+      "mean": 130.35793173666738,
+      "p50": 134.24057199995332,
+      "p95": 166.4521506000597
+    },
+    "tpot_ms": {
+      "mean": 38.688299260813636,
+      "p50": 39.37698681102388,
+      "p95": 39.85819942598522
+    },
+    "e2e_ms": {
+      "mean": 5043.825039900013,
+      "p50": 5130.260726000074,
+      "p95": 5213.101499949823
+    }
+  },
+  "itl_ms": {
+    "mean": 38.688299260813636,
+    "p50": 38.7742509999498,
+    "p95": 45.28597669989267,
+    "p99": 54.37050616987335,
+    "max": 64.30524200004584
+  }
+}

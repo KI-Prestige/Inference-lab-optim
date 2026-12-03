@@ -1,0 +1,466 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "gpu": "NVIDIA L4",
+  "vllm": "0.19.1",
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "archived_reference": {
+    "arm": "archived_06_eager_mem85_fp16kv",
+    "source": "archived_run_20261202_232344_002586",
+    "status": "reference",
+    "measurement_complete": true,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.85,
+    "kv_cache_dtype": "auto",
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": null,
+    "server_ready_seconds": 92.05167789200004,
+    "kv_cache_tokens": 31024,
+    "scheduled_requests": 150,
+    "attempted_requests": 150,
+    "succeeded_requests": 150,
+    "failed_requests": 0,
+    "qualifying_requests": 90,
+    "qualifying_share": 0.6,
+    "qualifying_requests_at_18s_e2e": 150,
+    "serving_seconds_including_drain": 306.6223615430001,
+    "output_tokens_per_second_including_drain": 75.14129068753165,
+    "qualifying_requests_per_gpu_hour": 1056.674400293414,
+    "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0009463653134043214,
+    "p50_ttft_ms": 391.352817500092,
+    "p95_ttft_ms": 1271.267271799934,
+    "p50_tpot_ms": 62.68866576862784,
+    "p95_tpot_ms": 72.05526719444353,
+    "p50_e2e_ms": 8883.065844000157,
+    "p95_e2e_ms": 17170.783873450066,
+    "p50_itl_ms": null,
+    "p95_itl_ms": null,
+    "p99_itl_ms": null,
+    "max_itl_ms": null,
+    "peak_kv_cache_fraction": null,
+    "waiting_peak": null,
+    "preemptions": null
+  },
+  "arms": [
+    {
+      "arm": "compiled_mem85_fp16kv",
+      "label": "Compiled 0.85 FP16 KV",
+      "source": "in_session",
+      "status": "ok",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.85,
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "server_ready_seconds": 134.05569513799992,
+      "kv_cache_tokens": 25584,
+      "measurement_complete": true,
+      "scheduled_requests": 150,
+      "attempted_requests": 150,
+      "succeeded_requests": 150,
+      "failed_requests": 0,
+      "qualifying_requests": 150,
+      "qualifying_share": 1.0,
+      "qualifying_requests_at_18s_e2e": 150,
+      "arrival_window_seconds": 300,
+      "serving_seconds_including_drain": 300,
+      "requests_completed_in_window": 150,
+      "completed_requests_per_minute_in_window": 30.0,
+      "input_tokens": 186960,
+      "output_tokens": 23040,
+      "output_tokens_per_second_including_drain": 76.8,
+      "qualifying_requests_per_gpu_hour": 1800.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0005555555555555556,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "max_dispatch_lag_ms": 1.6922219999742083,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.46120150187734665,
+      "waiting_peak": 4.0,
+      "waiting_mean": 0.10472972972972973,
+      "waiting_episodes_observed": 12,
+      "longest_sampled_waiting_episode_seconds": 1.520861936000074,
+      "queue_samples_in_window": 592,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 648.1999600133296,
+          "p50": 746.6651869999623,
+          "p95": 1267.0272393499772
+        },
+        "tpot_ms": {
+          "mean": 22.167966091262326,
+          "p50": 20.813504182352766,
+          "p95": 38.22929355872958
+        },
+        "e2e_ms": {
+          "mean": 3810.465040973319,
+          "p50": 3373.3071734999385,
+          "p95": 6552.401678399997
+        }
+      },
+      "itl_ms": {
+        "mean": 20.722169800786357,
+        "p50": 16.110312999956022,
+        "p95": 31.320738649969826,
+        "p99": 34.797762099944975,
+        "max": 444.06870799980425
+      },
+      "profiles": {
+        "short": {
+          "attempted": 60,
+          "qualifying": 60,
+          "latency": {
+            "ttft_ms": {
+              "mean": 513.1985820833279,
+              "p50": 103.20409949997611,
+              "p95": 1264.0524717499147
+            },
+            "tpot_ms": {
+              "mean": 24.634740256349552,
+              "p50": 23.682552960318993,
+              "p95": 43.37139032460409
+            },
+            "e2e_ms": {
+              "mean": 2065.24865768331,
+              "p50": 2126.08188050001,
+              "p95": 3193.648591400006
+            }
+          },
+          "itl_ms": {
+            "mean": 24.634740256349552,
+            "p50": 23.84057350002422,
+            "p95": 31.703229100014596,
+            "p99": 39.85729870986006,
+            "max": 444.06870799980425
+          }
+        },
+        "medium": {
+          "attempted": 60,
+          "qualifying": 60,
+          "latency": {
+            "ttft_ms": {
+              "mean": 612.9096532499924,
+              "p50": 198.76481400001467,
+              "p95": 1269.691698149927
+            },
+            "tpot_ms": {
+              "mean": 19.092202511176385,
+              "p50": 20.722653407843236,
+              "p95": 24.1317241801961
+            },
+            "e2e_ms": {
+              "mean": 5481.482100116657,
+              "p50": 6141.22220999991,
+              "p95": 6581.529370649946
+            }
+          },
+          "itl_ms": {
+            "mean": 19.092202511176385,
+            "p50": 15.494837000062489,
+            "p95": 30.989279649884338,
+            "p99": 33.021726160063736,
+            "max": 444.0512989999661
+          }
+        },
+        "long": {
+          "attempted": 30,
+          "qualifying": 30,
+          "latency": {
+            "ttft_ms": {
+              "mean": 988.7833294000075,
+              "p50": 862.6100359999214,
+              "p95": 1260.2277443499815
+            },
+            "tpot_ms": {
+              "mean": 23.38594492125976,
+              "p50": 26.173243673228832,
+              "p95": 31.750395936614506
+            },
+            "e2e_ms": {
+              "mean": 3958.8636892666614,
+              "p50": 4490.432104999968,
+              "p95": 4888.170722799999
+            }
+          },
+          "itl_ms": {
+            "mean": 23.38594492125976,
+            "p50": 22.077448999937133,
+            "p95": 31.53146970007583,
+            "p99": 51.570742430001246,
+            "max": 444.0608390000307
+          }
+        }
+      }
+    },
+    {
+      "arm": "compiled_mem90_fp16kv",
+      "label": "Compiled 0.90 FP16 KV",
+      "source": "in_session",
+      "status": "ok",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "server_ready_seconds": 76.04503209800009,
+      "kv_cache_tokens": 42512,
+      "measurement_complete": true,
+      "scheduled_requests": 150,
+      "attempted_requests": 150,
+      "succeeded_requests": 150,
+      "failed_requests": 0,
+      "qualifying_requests": 150,
+      "qualifying_share": 1.0,
+      "qualifying_requests_at_18s_e2e": 150,
+      "arrival_window_seconds": 300,
+      "serving_seconds_including_drain": 300,
+      "requests_completed_in_window": 150,
+      "completed_requests_per_minute_in_window": 30.0,
+      "input_tokens": 186960,
+      "output_tokens": 23040,
+      "output_tokens_per_second_including_drain": 76.8,
+      "qualifying_requests_per_gpu_hour": 1800.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0005555555555555556,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "max_dispatch_lag_ms": 1.4031630000772566,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.2786144578313253,
+      "waiting_peak": 4.0,
+      "waiting_mean": 0.0945945945945946,
+      "waiting_episodes_observed": 14,
+      "longest_sampled_waiting_episode_seconds": 1.524486263999961,
+      "queue_samples_in_window": 592,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 602.7043625133456,
+          "p50": 390.0186945000996,
+          "p95": 1284.7914595500129
+        },
+        "tpot_ms": {
+          "mean": 22.353802304661066,
+          "p50": 21.6978815784311,
+          "p95": 40.66466906269744
+        },
+        "e2e_ms": {
+          "mean": 3814.4331316266744,
+          "p50": 3375.2402430000075,
+          "p95": 6571.822221299975
+        }
+      },
+      "itl_ms": {
+        "mean": 21.04632652647434,
+        "p50": 16.115747999947416,
+        "p95": 31.19732899998553,
+        "p99": 35.00318537006251,
+        "max": 492.08654500012017
+      },
+      "profiles": {
+        "short": {
+          "attempted": 60,
+          "qualifying": 60,
+          "latency": {
+            "ttft_ms": {
+              "mean": 515.7521428166698,
+              "p50": 102.15660799997295,
+              "p95": 1292.28129874989
+            },
+            "tpot_ms": {
+              "mean": 24.61907516481481,
+              "p50": 23.39123881746211,
+              "p95": 43.69752341745782
+            },
+            "e2e_ms": {
+              "mean": 2066.8092176833397,
+              "p50": 2108.3019684999726,
+              "p95": 3197.4259402500134
+            }
+          },
+          "itl_ms": {
+            "mean": 24.61907516481481,
+            "p50": 23.80904150004426,
+            "p95": 31.624041400039005,
+            "p99": 35.00391207003986,
+            "max": 492.0341810000082
+          }
+        },
+        "medium": {
+          "attempted": 60,
+          "qualifying": 60,
+          "latency": {
+            "ttft_ms": {
+              "mean": 488.9328277833594,
+              "p50": 197.38861800010454,
+              "p95": 1225.0562883001521
+            },
+            "tpot_ms": {
+              "mean": 19.589548036470465,
+              "p50": 20.8726073999996,
+              "p95": 24.279793358235366
+            },
+            "e2e_ms": {
+              "mean": 5484.324989733341,
+              "p50": 6143.6014845000955,
+              "p95": 6602.740103200096
+            }
+          },
+          "itl_ms": {
+            "mean": 19.589548036470465,
+            "p50": 15.459197999916796,
+            "p95": 30.862175150070925,
+            "p99": 35.200188839935436,
+            "max": 492.08654500012017
+          }
+        },
+        "long": {
+          "attempted": 30,
+          "qualifying": 30,
+          "latency": {
+            "ttft_ms": {
+              "mean": 1004.1518713666695,
+              "p50": 863.9633064999543,
+              "p95": 1294.2821501000367
+            },
+            "tpot_ms": {
+              "mean": 23.35176512073479,
+              "p50": 26.054979649606725,
+              "p95": 31.697787734252433
+            },
+            "e2e_ms": {
+              "mean": 3969.897243300011,
+              "p50": 4509.9056880000035,
+              "p95": 4888.434705150053
+            }
+          },
+          "itl_ms": {
+            "mean": 23.35176512073479,
+            "p50": 22.264949500026887,
+            "p95": 31.364776950090345,
+            "p99": 34.71084122009643,
+            "max": 455.5688350001219
+          }
+        }
+      }
+    },
+    {
+      "arm": "compiled_mem90_fp8kv",
+      "label": "Compiled 0.90 FP8 KV",
+      "source": "in_session",
+      "status": "failed",
+      "error": "vLLM exited with code 1. Full log: /content/inference-lab/results/vllm_optimization_suite/20261203_114004_895160/stage1_ablation/compiled_mem90_fp8kv/server.log\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/bin/vllm\", line 10, in <module>\n(APIServer pid=8132)     sys.exit(main())\n(APIServer pid=8132)              ~~~~^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 75, in main\n(APIServer pid=8132)     args.dispatch_function(args)\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 122, in cmd\n(APIServer pid=8132)     uvloop.run(run_server(args))\n(APIServer pid=8132)     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 96, in run\n(APIServer pid=8132)     return __asyncio.run(\n(APIServer pid=8132)            ~~~~~~~~~~~~~^\n(APIServer pid=8132)         wrapper(),\n(APIServer pid=8132)         ^^^^^^^^^^\n(APIServer pid=8132)     ...<2 lines>...\n(APIServer pid=8132)         **run_kwargs\n(APIServer pid=8132)         ^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n(APIServer pid=8132)     return runner.run(main)\n(APIServer pid=8132)            ~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n(APIServer pid=8132)     return self._loop.run_until_complete(task)\n(APIServer pid=8132)            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"uvloop/loop.pyx\", line 1515, in uvloop.loop.Loop.run_until_complete\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 48, in wrapper\n(APIServer pid=8132)     return await main\n(APIServer pid=8132)            ^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 672, in run_server\n(APIServer pid=8132)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 686, in run_server_worker\n(APIServer pid=8132)     async with build_async_engine_client(\n(APIServer pid=8132)                ~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         args,\n(APIServer pid=8132)         ^^^^^\n(APIServer pid=8132)         client_config=client_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as engine_client:\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8132)     return await anext(self.gen)\n(APIServer pid=8132)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 100, in build_async_engine_client\n(APIServer pid=8132)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=8132)                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         engine_args,\n(APIServer pid=8132)         ^^^^^^^^^^^^\n(APIServer pid=8132)         usage_context=usage_context,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)         client_config=client_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as engine:\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8132)     return await anext(self.gen)\n(APIServer pid=8132)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 136, in build_async_engine_client_from_engine_args\n(APIServer pid=8132)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)     ...<6 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)     )\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 225, in from_vllm_config\n(APIServer pid=8132)     return cls(\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)     ...<9 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)     )\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 154, in __init__\n(APIServer pid=8132)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=8132)                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<4 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8132)     return func(*args, **kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 130, in make_async_mp_client\n(APIServer pid=8132)     return AsyncMPClient(*client_args)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8132)     return func(*args, **kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 887, in __init__\n(APIServer pid=8132)     super().__init__(\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         asyncio_mode=True,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<3 lines>...\n(APIServer pid=8132)         client_addresses=client_addresses,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 535, in __init__\n(APIServer pid=8132)     with launch_core_engines(\n(APIServer pid=8132)          ~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         vllm_config, executor_class, log_stats, addresses\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as (engine_manager, coordinator, addresses, tensor_queue):\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n(APIServer pid=8132)     next(self.gen)\n(APIServer pid=8132)     ~~~~^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 998, in launch_core_engines\n(APIServer pid=8132)     wait_for_engine_startup(\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         handshake_socket,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<6 lines>...\n(APIServer pid=8132)         coordinator.proc if coordinator else None,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1057, in wait_for_engine_startup\n(APIServer pid=8132)     raise RuntimeError(\n(APIServer pid=8132)     ...<3 lines>...\n(APIServer pid=8132)     )\n(APIServer pid=8132) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "server_ready_seconds": null,
+      "kv_cache_tokens": null,
+      "measurement_complete": false,
+      "scheduled_requests": 150,
+      "attempted_requests": 0,
+      "succeeded_requests": 0,
+      "failed_requests": 0,
+      "qualifying_requests": 0,
+      "qualifying_share": 0.0,
+      "qualifying_requests_at_18s_e2e": 0,
+      "serving_seconds_including_drain": null,
+      "output_tokens_per_second_including_drain": null,
+      "qualifying_requests_per_gpu_hour": 0.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": null,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "peak_kv_cache_fraction": null,
+      "waiting_peak": null,
+      "preemptions": null,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {},
+      "itl_ms": {},
+      "profiles": {}
+    },
+    {
+      "arm": "compiled_mem90_fp8kv_chunk1024",
+      "label": "Compiled 0.90 FP8 KV + chunk 1024",
+      "source": "in_session",
+      "status": "failed",
+      "error": "vLLM exited with code 1. Full log: /content/inference-lab/results/vllm_optimization_suite/20261203_114004_895160/stage1_ablation/compiled_mem90_fp8kv_chunk1024/server.log\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/bin/vllm\", line 10, in <module>\n(APIServer pid=8614)     sys.exit(main())\n(APIServer pid=8614)              ~~~~^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 75, in main\n(APIServer pid=8614)     args.dispatch_function(args)\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 122, in cmd\n(APIServer pid=8614)     uvloop.run(run_server(args))\n(APIServer pid=8614)     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 96, in run\n(APIServer pid=8614)     return __asyncio.run(\n(APIServer pid=8614)            ~~~~~~~~~~~~~^\n(APIServer pid=8614)         wrapper(),\n(APIServer pid=8614)         ^^^^^^^^^^\n(APIServer pid=8614)     ...<2 lines>...\n(APIServer pid=8614)         **run_kwargs\n(APIServer pid=8614)         ^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n(APIServer pid=8614)     return runner.run(main)\n(APIServer pid=8614)            ~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n(APIServer pid=8614)     return self._loop.run_until_complete(task)\n(APIServer pid=8614)            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"uvloop/loop.pyx\", line 1515, in uvloop.loop.Loop.run_until_complete\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 48, in wrapper\n(APIServer pid=8614)     return await main\n(APIServer pid=8614)            ^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 672, in run_server\n(APIServer pid=8614)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 686, in run_server_worker\n(APIServer pid=8614)     async with build_async_engine_client(\n(APIServer pid=8614)                ~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         args,\n(APIServer pid=8614)         ^^^^^\n(APIServer pid=8614)         client_config=client_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as engine_client:\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8614)     return await anext(self.gen)\n(APIServer pid=8614)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 100, in build_async_engine_client\n(APIServer pid=8614)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=8614)                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         engine_args,\n(APIServer pid=8614)         ^^^^^^^^^^^^\n(APIServer pid=8614)         usage_context=usage_context,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)         client_config=client_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as engine:\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8614)     return await anext(self.gen)\n(APIServer pid=8614)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 136, in build_async_engine_client_from_engine_args\n(APIServer pid=8614)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)     ...<6 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)     )\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 225, in from_vllm_config\n(APIServer pid=8614)     return cls(\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)     ...<9 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)     )\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 154, in __init__\n(APIServer pid=8614)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=8614)                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<4 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8614)     return func(*args, **kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 130, in make_async_mp_client\n(APIServer pid=8614)     return AsyncMPClient(*client_args)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8614)     return func(*args, **kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 887, in __init__\n(APIServer pid=8614)     super().__init__(\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         asyncio_mode=True,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<3 lines>...\n(APIServer pid=8614)         client_addresses=client_addresses,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 535, in __init__\n(APIServer pid=8614)     with launch_core_engines(\n(APIServer pid=8614)          ~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         vllm_config, executor_class, log_stats, addresses\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as (engine_manager, coordinator, addresses, tensor_queue):\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n(APIServer pid=8614)     next(self.gen)\n(APIServer pid=8614)     ~~~~^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 998, in launch_core_engines\n(APIServer pid=8614)     wait_for_engine_startup(\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         handshake_socket,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<6 lines>...\n(APIServer pid=8614)         coordinator.proc if coordinator else None,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1057, in wait_for_engine_startup\n(APIServer pid=8614)     raise RuntimeError(\n(APIServer pid=8614)     ...<3 lines>...\n(APIServer pid=8614)     )\n(APIServer pid=8614) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 32,
+      "max_num_batched_tokens": 1024,
+      "server_ready_seconds": null,
+      "kv_cache_tokens": null,
+      "measurement_complete": false,
+      "scheduled_requests": 150,
+      "attempted_requests": 0,
+      "succeeded_requests": 0,
+      "failed_requests": 0,
+      "qualifying_requests": 0,
+      "qualifying_share": 0.0,
+      "qualifying_requests_at_18s_e2e": 0,
+      "serving_seconds_including_drain": null,
+      "output_tokens_per_second_including_drain": null,
+      "qualifying_requests_per_gpu_hour": 0.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": null,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "peak_kv_cache_fraction": null,
+      "waiting_peak": null,
+      "preemptions": null,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {},
+      "itl_ms": {},
+      "profiles": {}
+    }
+  ],
+  "quality_comparison": null,
+  "winner": {
+    "winner": "compiled_mem85_fp16kv",
+    "label": "Compiled 0.85 FP16 KV",
+    "fp8_blocked": false,
+    "qualifying_requests": 150,
+    "qualifying_requests_per_gpu_hour": 1800.0,
+    "p95_ttft_ms": 1267.0272393499772,
+    "p95_tpot_ms": 38.22929355872958,
+    "p95_e2e_ms": 6552.401678399997,
+    "p95_itl_ms": 31.320738649969826,
+    "config": {
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.85,
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null
+    },
+    "rejected": [
+      {
+        "arm": "compiled_mem90_fp8kv",
+        "reason": "vLLM exited with code 1. Full log: /content/inference-lab/results/vllm_optimization_suite/20261203_114004_895160/stage1_ablation/compiled_mem90_fp8kv/server.log\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/bin/vllm\", line 10, in <module>\n(APIServer pid=8132)     sys.exit(main())\n(APIServer pid=8132)              ~~~~^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 75, in main\n(APIServer pid=8132)     args.dispatch_function(args)\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 122, in cmd\n(APIServer pid=8132)     uvloop.run(run_server(args))\n(APIServer pid=8132)     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 96, in run\n(APIServer pid=8132)     return __asyncio.run(\n(APIServer pid=8132)            ~~~~~~~~~~~~~^\n(APIServer pid=8132)         wrapper(),\n(APIServer pid=8132)         ^^^^^^^^^^\n(APIServer pid=8132)     ...<2 lines>...\n(APIServer pid=8132)         **run_kwargs\n(APIServer pid=8132)         ^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n(APIServer pid=8132)     return runner.run(main)\n(APIServer pid=8132)            ~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n(APIServer pid=8132)     return self._loop.run_until_complete(task)\n(APIServer pid=8132)            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8132)   File \"uvloop/loop.pyx\", line 1515, in uvloop.loop.Loop.run_until_complete\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 48, in wrapper\n(APIServer pid=8132)     return await main\n(APIServer pid=8132)            ^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 672, in run_server\n(APIServer pid=8132)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 686, in run_server_worker\n(APIServer pid=8132)     async with build_async_engine_client(\n(APIServer pid=8132)                ~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         args,\n(APIServer pid=8132)         ^^^^^\n(APIServer pid=8132)         client_config=client_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as engine_client:\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8132)     return await anext(self.gen)\n(APIServer pid=8132)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 100, in build_async_engine_client\n(APIServer pid=8132)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=8132)                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         engine_args,\n(APIServer pid=8132)         ^^^^^^^^^^^^\n(APIServer pid=8132)         usage_context=usage_context,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)         client_config=client_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as engine:\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8132)     return await anext(self.gen)\n(APIServer pid=8132)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 136, in build_async_engine_client_from_engine_args\n(APIServer pid=8132)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)     ...<6 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)     )\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 225, in from_vllm_config\n(APIServer pid=8132)     return cls(\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)     ...<9 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)     )\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 154, in __init__\n(APIServer pid=8132)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=8132)                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         vllm_config=vllm_config,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<4 lines>...\n(APIServer pid=8132)         client_index=client_index,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8132)     return func(*args, **kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 130, in make_async_mp_client\n(APIServer pid=8132)     return AsyncMPClient(*client_args)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8132)     return func(*args, **kwargs)\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 887, in __init__\n(APIServer pid=8132)     super().__init__(\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         asyncio_mode=True,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<3 lines>...\n(APIServer pid=8132)         client_addresses=client_addresses,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 535, in __init__\n(APIServer pid=8132)     with launch_core_engines(\n(APIServer pid=8132)          ~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         vllm_config, executor_class, log_stats, addresses\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ) as (engine_manager, coordinator, addresses, tensor_queue):\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n(APIServer pid=8132)     next(self.gen)\n(APIServer pid=8132)     ~~~~^^^^^^^^^^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 998, in launch_core_engines\n(APIServer pid=8132)     wait_for_engine_startup(\n(APIServer pid=8132)     ~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8132)         handshake_socket,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     ...<6 lines>...\n(APIServer pid=8132)         coordinator.proc if coordinator else None,\n(APIServer pid=8132)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8132)     )\n(APIServer pid=8132)     ^\n(APIServer pid=8132)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1057, in wait_for_engine_startup\n(APIServer pid=8132)     raise RuntimeError(\n(APIServer pid=8132)     ...<3 lines>...\n(APIServer pid=8132)     )\n(APIServer pid=8132) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+      },
+      {
+        "arm": "compiled_mem90_fp8kv_chunk1024",
+        "reason": "vLLM exited with code 1. Full log: /content/inference-lab/results/vllm_optimization_suite/20261203_114004_895160/stage1_ablation/compiled_mem90_fp8kv_chunk1024/server.log\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/bin/vllm\", line 10, in <module>\n(APIServer pid=8614)     sys.exit(main())\n(APIServer pid=8614)              ~~~~^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 75, in main\n(APIServer pid=8614)     args.dispatch_function(args)\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 122, in cmd\n(APIServer pid=8614)     uvloop.run(run_server(args))\n(APIServer pid=8614)     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 96, in run\n(APIServer pid=8614)     return __asyncio.run(\n(APIServer pid=8614)            ~~~~~~~~~~~~~^\n(APIServer pid=8614)         wrapper(),\n(APIServer pid=8614)         ^^^^^^^^^^\n(APIServer pid=8614)     ...<2 lines>...\n(APIServer pid=8614)         **run_kwargs\n(APIServer pid=8614)         ^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n(APIServer pid=8614)     return runner.run(main)\n(APIServer pid=8614)            ~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n(APIServer pid=8614)     return self._loop.run_until_complete(task)\n(APIServer pid=8614)            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n(APIServer pid=8614)   File \"uvloop/loop.pyx\", line 1515, in uvloop.loop.Loop.run_until_complete\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/uvloop/__init__.py\", line 48, in wrapper\n(APIServer pid=8614)     return await main\n(APIServer pid=8614)            ^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 672, in run_server\n(APIServer pid=8614)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 686, in run_server_worker\n(APIServer pid=8614)     async with build_async_engine_client(\n(APIServer pid=8614)                ~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         args,\n(APIServer pid=8614)         ^^^^^\n(APIServer pid=8614)         client_config=client_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as engine_client:\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8614)     return await anext(self.gen)\n(APIServer pid=8614)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 100, in build_async_engine_client\n(APIServer pid=8614)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=8614)                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         engine_args,\n(APIServer pid=8614)         ^^^^^^^^^^^^\n(APIServer pid=8614)         usage_context=usage_context,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)         client_config=client_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as engine:\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n(APIServer pid=8614)     return await anext(self.gen)\n(APIServer pid=8614)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py\", line 136, in build_async_engine_client_from_engine_args\n(APIServer pid=8614)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)     ...<6 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)     )\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 225, in from_vllm_config\n(APIServer pid=8614)     return cls(\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)     ...<9 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)     )\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 154, in __init__\n(APIServer pid=8614)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=8614)                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         vllm_config=vllm_config,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<4 lines>...\n(APIServer pid=8614)         client_index=client_index,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8614)     return func(*args, **kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 130, in make_async_mp_client\n(APIServer pid=8614)     return AsyncMPClient(*client_args)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=8614)     return func(*args, **kwargs)\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 887, in __init__\n(APIServer pid=8614)     super().__init__(\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         asyncio_mode=True,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<3 lines>...\n(APIServer pid=8614)         client_addresses=client_addresses,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 535, in __init__\n(APIServer pid=8614)     with launch_core_engines(\n(APIServer pid=8614)          ~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         vllm_config, executor_class, log_stats, addresses\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ) as (engine_manager, coordinator, addresses, tensor_queue):\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n(APIServer pid=8614)     next(self.gen)\n(APIServer pid=8614)     ~~~~^^^^^^^^^^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 998, in launch_core_engines\n(APIServer pid=8614)     wait_for_engine_startup(\n(APIServer pid=8614)     ~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=8614)         handshake_socket,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     ...<6 lines>...\n(APIServer pid=8614)         coordinator.proc if coordinator else None,\n(APIServer pid=8614)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=8614)     )\n(APIServer pid=8614)     ^\n(APIServer pid=8614)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1057, in wait_for_engine_startup\n(APIServer pid=8614)     raise RuntimeError(\n(APIServer pid=8614)     ...<3 lines>...\n(APIServer pid=8614)     )\n(APIServer pid=8614) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+      }
+    ]
+  },
+  "measurement_complete": false
+}

@@ -19,6 +19,10 @@ token.json
 client_secret*.json
 *.nsys-rep
 *.sqlite
+*.db
+*.db-wal
+*.db-shm
+gateway/pilot_config.json
 *.tar.gz
 *.zip
 model_registry.json

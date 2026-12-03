@@ -1,0 +1,6 @@
+{
+  "engine": "vllm",
+  "mode": "uncached_mixed",
+  "server_ready_seconds": 176.0702985390003,
+  "kv_cache_tokens": 75328
+}

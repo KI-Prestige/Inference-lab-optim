@@ -42,11 +42,31 @@ The five-minute synthetic trace schedules 150 requests at 30 per minute on each 
 
 The editable example targets are 2 s to first token and 15 s to finish the request. A request qualifies when it succeeds and meets both. `comparison.csv` reports latency, the share that qualifies, qualifying requests per GPU-hour, and GPU cost per qualifying request. The cost formula divides the GPU hourly rate by qualifying requests per GPU-hour. The measured denominator includes drain, and excludes setup and warmup. With the hourly rate unset, the notebook reports a normalized cost at $1 per GPU-hour and leaves the configured-rate cost blank. Results go under `MyDrive/inference-lab/results/mixed_engine_comparison/<run_id>/`.
 
-## vLLM output-length sweep
+## vLLM optimization suite and winner validation
 
-Run [`07_Output_Length_Sweep_L4.ipynb`](../notebooks/07_Output_Length_Sweep_L4.ipynb) on a Colab L4. It uses the exact 1,024-token prompt from the completed mixed replay and one vLLM 0.19.1 server. It serves 150 evenly spaced requests over five minutes per output length. Each level warms up with two requests and forces 128, 192, or 256 output tokens. The level finishes draining before the next one starts.
+Run [`07_vLLM_Optimization_Suite_L4.ipynb`](../notebooks/07_vLLM_Optimization_Suite_L4.ipynb) on a Colab L4. It bundles four stages into one toggleable notebook (syncing to Drive after every arm and stage under `MyDrive/inference-lab/results/vllm_optimization_suite/<run_id>/`):
 
-Results go to `MyDrive/inference-lab/results/output_length_benchmark/<run_id>/`. The comparison saves TTFT, TPOT, completion latency, throughput, and GPU cost per qualifying request. The default targets are 2 seconds to first token and 15 seconds to completion. Cost includes the arrival window and drain and excludes startup and warmup. Set the hourly rate in the notebook or use the normalized cost at $1 per GPU-hour. `sample_answers.json` saves the first, middle, and last successful measured answers at each length.
+1. **Controlled vLLM ablation** on the exact 150-request, 5-minute mixed trace from `06`, changing one setting per arm: removing `--enforce-eager` (enabling CUDA graphs and `torch.compile`), raising `--gpu-memory-utilization` to `0.90`, enabling `--kv-cache-dtype fp8` (native on Ada Lovelace SM 8.9), and tuning `--max-num-batched-tokens 1024` with `--max-num-seqs 32`. Each arm captures TTFT, TPOT, pooled inter-token latency (p50/p95/p99/max ITL), KV cache token capacity, sampled queue/KV gauges, preemptions, and GPU cost vs. the archived `06` eager baseline (or an optional in-session eager baseline).
+2. **Quality & natural-EOS gate** running inline on the FP16-KV and FP8-KV servers over `/v1/chat/completions` (`ignore_eos=False`, 12 math/coding/research prompts plus 2 `enable_thinking=True` probes) to verify FP8-KV output fidelity, check for repetition loops, and measure natural output lengths and thinking-mode cost multipliers.
+3. **Output-length sweep (Stage 3a)** on the winning configuration: 128, 192, and 256 forced output tokens on the archived 1,024-token prompt at 30 requests/min, saving `comparison.csv`, `sample_answers.json`, and `metrics.png`.
+4. **Shared-prefix caching test (Stage 3b)** on the winning configuration: 60 bursty `/v1/chat/completions` requests sharing a ~2k-token codebase review prefix with `--no-enable-prefix-caching` vs. `--enable-prefix-caching`, reporting TTFT, ITL, E2E, goodput, and prefix cache hit rate.
+
+## High-load capacity & cost saturation sweep
+
+Run [`08_Capacity_Saturation_Sweep_L4.ipynb`](../notebooks/08_Capacity_Saturation_Sweep_L4.ipynb) on a Colab L4 (~25–32 min total). It pins the winning compiled FP8-KV vLLM 0.19.1 configuration (`--gpu-memory-utilization 0.90`, `--kv-cache-dtype fp8`, `--max-num-seqs 64`) and measures two saturation curves (syncing to Drive after every rate under `MyDrive/inference-lab/results/capacity_saturation_sweep/<run_id>/`):
+
+1. **Mode A — Uncached mixed bursts (`--no-enable-prefix-caching`):** sweeps **60, 90, 120, 150 req/min** (120 s/level; exact `06` 40/40/20 short/medium/long mix with 5-request bursts) to establish the worst-case capacity floor.
+2. **Mode B — Shared-prefix bursts (`--enable-prefix-caching`):** sweeps **60, 90, 120, 150, 180, 240 req/min** (120 s/level; ~2k-token shared codebase context + 10 unique follow-up questions over `/v1/chat/completions`) to establish realistic research-team capacity with APC enabled.
+
+Both modes stop early if qualifying share drops below 25% or request failures exceed 20%. Results include `comparison.csv`, `metrics.png`, and `tco_summary.json` (derived cost per 1,000 qualifying requests and per 1M output tokens across `$0.70`–`$1.00`/GPU-hr and 10%–100% team utilization).
+
+## Tuned SGLang vs. vLLM high-load rematch
+
+Run [`09_Tuned_Engine_Rematch_L4.ipynb`](../notebooks/09_Tuned_Engine_Rematch_L4.ipynb) on a Colab L4 (~35–42 min total). It compares tuned **SGLang 0.5.22** (CUDA graphs enabled, `--attention-backend flashinfer`, `--kv-cache-dtype fp8_e4m3`, `--mem-fraction-static 0.88`, `--max-running-requests 64`, RadixAttention) against tuned **vLLM 0.19.1** (compiled + CUDA graphs, `--kv-cache-dtype fp8`, `--gpu-memory-utilization 0.90`, `--max-num-seqs 64`, APC) at Notebook 08's high-load knees: **60 & 120 req/min** uncached mixed bursts and **120 & 240 req/min** shared-prefix bursts (10 pretokenized 2,250-token prompts with 91.0% shared prefix overlap over `/v1/completions`). Results save incrementally under `MyDrive/inference-lab/results/tuned_engine_rematch/<run_id>/`.
+
+## Lossless speculative decoding on L4
+
+Run [`11_Speculative_Decoding_L4.ipynb`](../notebooks/11_Speculative_Decoding_L4.ipynb) on a Colab L4 (~22–28 min total). On top of the winning compiled FP8-KV + APC vLLM 0.19.1 pilot server, it benchmarks `baseline`, `ngram` (`k=3, 5`), `suffix`, and Apache-2.0 **EAGLE-3** (`AngelSlim/Qwen3-a3B_eagle3@266a50ea8c9dbedb729d7c18a98dd79f5b39b5c2`, `k=2, 3, 4`) across both general math/tech prompts and grounded code-editing/extraction prompts at concurrency 1, 2, 4, and 8, recording per-user decode tok/s, aggregate tok/s, acceptance length from `/metrics`, and greedy lossless exact-match agreement against baseline. Results save under `MyDrive/inference-lab/results/speculative_decoding_l4/<run_id>/`.
 
 ## Later concurrency sweeps
 

@@ -1,0 +1,19 @@
+{
+  "winner": "compiled_mem90_fp8kv",
+  "label": "Compiled 0.90 FP8 KV",
+  "fp8_blocked": false,
+  "qualifying_requests": 150,
+  "qualifying_requests_per_gpu_hour": 1800.0,
+  "p95_ttft_ms": 1234.8278145999755,
+  "p95_tpot_ms": 39.78660748492108,
+  "p95_e2e_ms": 6199.785329850021,
+  "p95_itl_ms": 29.070115600109148,
+  "config": {
+    "enforce_eager": false,
+    "gpu_memory_utilization": 0.9,
+    "kv_cache_dtype": "fp8",
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": null
+  },
+  "rejected": []
+}

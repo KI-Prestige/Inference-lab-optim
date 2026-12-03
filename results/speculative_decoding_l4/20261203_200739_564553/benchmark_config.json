@@ -1,0 +1,81 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "vllm": "0.19.1",
+  "eagle3_model_id": "AngelSlim/Qwen3-a3B_eagle3",
+  "eagle3_revision": "266a50ea8c9dbedb729d7c18a98dd79f5b39b5c2",
+  "context_length": 4352,
+  "max_num_seqs": 64,
+  "gpu_memory_utilization": 0.9,
+  "kv_cache_dtype": "fp8",
+  "enable_prefix_caching": true,
+  "concurrencies": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "max_output_tokens": 256,
+  "arms": [
+    {
+      "name": "baseline",
+      "label": "Baseline (no spec decode)",
+      "spec_config": null
+    },
+    {
+      "name": "ngram_k3",
+      "label": "N-gram lookup (k=3)",
+      "spec_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 3,
+        "prompt_lookup_max": 4
+      }
+    },
+    {
+      "name": "ngram_k5",
+      "label": "N-gram lookup (k=5)",
+      "spec_config": {
+        "method": "ngram",
+        "num_speculative_tokens": 5,
+        "prompt_lookup_max": 4
+      }
+    },
+    {
+      "name": "suffix",
+      "label": "Suffix decoding",
+      "spec_config": {
+        "method": "suffix"
+      }
+    },
+    {
+      "name": "eagle3_k2",
+      "label": "EAGLE-3 (k=2)",
+      "spec_config": {
+        "method": "eagle3",
+        "model": "/content/inference-lab/models/AngelSlim--Qwen3-a3B_eagle3/266a50ea8c9dbedb729d7c18a98dd79f5b39b5c2",
+        "num_speculative_tokens": 2,
+        "draft_tensor_parallel_size": 1
+      }
+    },
+    {
+      "name": "eagle3_k3",
+      "label": "EAGLE-3 (k=3)",
+      "spec_config": {
+        "method": "eagle3",
+        "model": "/content/inference-lab/models/AngelSlim--Qwen3-a3B_eagle3/266a50ea8c9dbedb729d7c18a98dd79f5b39b5c2",
+        "num_speculative_tokens": 3,
+        "draft_tensor_parallel_size": 1
+      }
+    },
+    {
+      "name": "eagle3_k4",
+      "label": "EAGLE-3 (k=4)",
+      "spec_config": {
+        "method": "eagle3",
+        "model": "/content/inference-lab/models/AngelSlim--Qwen3-a3B_eagle3/266a50ea8c9dbedb729d7c18a98dd79f5b39b5c2",
+        "num_speculative_tokens": 4,
+        "draft_tensor_parallel_size": 1
+      }
+    }
+  ]
+}

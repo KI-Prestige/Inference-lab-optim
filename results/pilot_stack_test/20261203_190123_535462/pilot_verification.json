@@ -1,0 +1,84 @@
+{
+  "all_passed": true,
+  "checks": {
+    "health_and_auth": {
+      "passed": true,
+      "healthz": 200,
+      "readyz": 200,
+      "unauth_models": 401,
+      "auth_models": 200,
+      "model_ids": [
+        "qwen3-30b-a3b-awq",
+        "qwen3-30b-a3b-awq-thinking"
+      ]
+    },
+    "non_stream_default_fast": {
+      "passed": true,
+      "status": 200,
+      "thinking_header": "false",
+      "e2e_ms": 1121.3849480000135,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 54,
+        "completion_tokens": 23,
+        "prompt_tokens_details": null
+      },
+      "answer_preview": "1591\n\nThe product of 37 and 43 is 1591."
+    },
+    "stream_sse_and_usage": {
+      "passed": true,
+      "ttft_ms": 121.88054800003556,
+      "e2e_ms": 559.0356510000447,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 73,
+        "completion_tokens": 43
+      },
+      "thinking_header": "false"
+    },
+    "thinking_alias_opt_in": {
+      "passed": true,
+      "ttft_ms": 37.73673699993196,
+      "e2e_ms": 8117.1347260000175,
+      "usage": {
+        "prompt_tokens": 23,
+        "total_tokens": 791,
+        "completion_tokens": 768
+      }
+    },
+    "rate_limit_and_rbac": {
+      "passed": true,
+      "limited_key_statuses": [
+        200,
+        200,
+        429
+      ],
+      "user_admin_status": 403,
+      "admin_status": 200
+    },
+    "concurrent_burst_through_gateway": {
+      "passed": true,
+      "burst_size": 16,
+      "succeeded": 16,
+      "wall_seconds": 1.4107859979999375,
+      "aggregate_output_tokens_per_second": 191.38267631148688,
+      "p50_ttft_ms": 203.56573800006572,
+      "p95_ttft_ms": 1082.701126749981,
+      "p50_e2e_ms": 811.5218400000117,
+      "p95_e2e_ms": 1397.5866807499528
+    },
+    "metering_and_metrics": {
+      "passed": true,
+      "ledger_totals": {
+        "requests_total": 22,
+        "requests_ok": 21,
+        "slo_qualifying": 21,
+        "input_tokens": 8249,
+        "output_tokens": 1110,
+        "estimated_cost_usd": 0.0032353499999999997,
+        "mean_ttft_ms": 201.36139257142207,
+        "mean_e2e_ms": 891.779340714287
+      }
+    }
+  }
+}

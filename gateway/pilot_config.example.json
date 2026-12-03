@@ -1,0 +1,57 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "db_path": "/var/lib/inference-gateway/usage.db",
+  "global_max_concurrent": 64,
+  "upstream_timeout_seconds": 180,
+  "slo_targets": {
+    "ttft_ms": 2000,
+    "e2e_ms": 15000
+  },
+  "models": [
+    {
+      "name": "qwen3-30b-a3b-awq",
+      "upstream_url": "http://127.0.0.1:8000",
+      "upstream_model": "qwen3-30b-a3b-awq",
+      "default_enable_thinking": false,
+      "allow_thinking_override": true,
+      "max_tokens_cap": 2048,
+      "thinking_max_tokens_cap": 4096,
+      "gpu_hourly_usd": 0.75,
+      "cost_per_million_input_tokens_usd": 0.15,
+      "cost_per_million_output_tokens_usd": 1.80
+    },
+    {
+      "name": "qwen3-30b-a3b-awq-thinking",
+      "upstream_url": "http://127.0.0.1:8000",
+      "upstream_model": "qwen3-30b-a3b-awq",
+      "default_enable_thinking": true,
+      "allow_thinking_override": true,
+      "max_tokens_cap": 2048,
+      "thinking_max_tokens_cap": 4096,
+      "gpu_hourly_usd": 0.75,
+      "cost_per_million_input_tokens_usd": 0.15,
+      "cost_per_million_output_tokens_usd": 1.80
+    }
+  ],
+  "api_keys": [
+    {
+      "user_id": "admin",
+      "team": "platform",
+      "role": "admin",
+      "key_sha256": "REPLACE_WITH_64_HEX_SHA256_OF_ADMIN_KEY",
+      "rpm_limit": 120,
+      "max_concurrent": 32,
+      "daily_token_quota": 5000000
+    },
+    {
+      "user_id": "researcher-1",
+      "team": "research",
+      "role": "user",
+      "key_sha256": "REPLACE_WITH_64_HEX_SHA256_OF_USER_KEY",
+      "rpm_limit": 30,
+      "max_concurrent": 8,
+      "daily_token_quota": 500000
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Inference Lab vLLM 0.19.1 L4 Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=inference
+WorkingDirectory=/opt/inference-lab
+Environment=MODEL_PATH=/opt/inference-lab/models/ELVISIO--Qwen3-30B-A3B-AWQ/834359b0faf39073052b60d5775f1134cd2ed494
+Environment=VLLM_BIN_DIR=/opt/inference-lab/.venv-vllm/bin
+ExecStart=/opt/inference-lab/infrastructure/serve_vllm_l4.sh
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

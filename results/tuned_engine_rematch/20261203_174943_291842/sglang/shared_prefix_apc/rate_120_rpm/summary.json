@@ -1,0 +1,54 @@
+{
+  "engine": "sglang",
+  "mode": "shared_prefix_apc",
+  "offered_requests_per_minute": 120,
+  "status": "ok",
+  "server_ready_seconds": 96.02443557099991,
+  "kv_cache_tokens": 75012,
+  "measurement_complete": true,
+  "scheduled_requests": 240,
+  "succeeded_requests": 240,
+  "failed_requests": 0,
+  "qualifying_requests": 240,
+  "qualifying_share": 1.0,
+  "arrival_window_seconds": 120,
+  "serving_seconds_including_drain": 121.0075340909998,
+  "drain_seconds": 1.0075340909997976,
+  "completed_requests_per_minute_in_window": 117.5,
+  "input_tokens": 540000,
+  "output_tokens": 30720,
+  "output_tokens_per_second_including_drain": 253.86849034456003,
+  "qualifying_requests_per_gpu_hour": 7140.051290940751,
+  "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00014005501630902755,
+  "gpu_cost_per_qualifying_request_usd": null,
+  "max_dispatch_lag_ms": 1.9829130001198791,
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "latency": {
+    "ttft_ms": {
+      "mean": 121.41106384169689,
+      "p50": 114.79222899993147,
+      "p95": 163.51099425005486
+    },
+    "tpot_ms": {
+      "mean": 32.697488576279234,
+      "p50": 32.190470854330904,
+      "p95": 38.33026082559065
+    },
+    "e2e_ms": {
+      "mean": 4274.070042475016,
+      "p50": 4190.466699000126,
+      "p95": 5010.369378949872
+    }
+  },
+  "itl_ms": {
+    "mean": 32.697488576279234,
+    "p50": 30.043980000073134,
+    "p95": 37.785862099985934,
+    "p99": 128.49509218011463,
+    "max": 136.97500499984017
+  }
+}

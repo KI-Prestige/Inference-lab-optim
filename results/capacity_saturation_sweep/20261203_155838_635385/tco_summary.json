@@ -1,0 +1,215 @@
+{
+  "note": "Derived from measured saturation throughput + configured GPU hourly rate and utilization assumptions.",
+  "modes": {
+    "uncached_mixed": {
+      "max_rate_at_95pct_slo_rpm": 60,
+      "qualifying_requests_per_gpu_hour_at_95pct_slo": 3540.5200521871566,
+      "output_tokens_per_second_at_95pct_slo": 151.06218889331868,
+      "peak_qualifying_requests_per_gpu_hour": 4220.009287003978,
+      "peak_goodput_rate_rpm": 120,
+      "sensitivity": [
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 1.97711067775926,
+          "usd_per_million_output_tokens": 12.871814308328515,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 0.790844271103704,
+          "usd_per_million_output_tokens": 5.148725723331406,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.395422135551852,
+          "usd_per_million_output_tokens": 2.574362861665703,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.197711067775926,
+          "usd_per_million_output_tokens": 1.2871814308328515,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 2.259555060296297,
+          "usd_per_million_output_tokens": 14.710644923804017,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 0.9038220241185189,
+          "usd_per_million_output_tokens": 5.884257969521607,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.45191101205925943,
+          "usd_per_million_output_tokens": 2.9421289847608034,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.22595550602962972,
+          "usd_per_million_output_tokens": 1.4710644923804017,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 2.824443825370371,
+          "usd_per_million_output_tokens": 18.38830615475502,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 1.1297775301481485,
+          "usd_per_million_output_tokens": 7.355322461902009,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.5648887650740743,
+          "usd_per_million_output_tokens": 3.6776612309510046,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.28244438253703713,
+          "usd_per_million_output_tokens": 1.8388306154755023,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        }
+      ]
+    },
+    "shared_prefix_apc": {
+      "max_rate_at_95pct_slo_rpm": 240,
+      "qualifying_requests_per_gpu_hour_at_95pct_slo": 13923.812284166208,
+      "output_tokens_per_second_at_95pct_slo": 495.0688812147985,
+      "peak_qualifying_requests_per_gpu_hour": 13923.812284166208,
+      "peak_goodput_rate_rpm": 240,
+      "sensitivity": [
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 0.5027358784461792,
+          "usd_per_million_output_tokens": 3.9276240503607753,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 0.2010943513784717,
+          "usd_per_million_output_tokens": 1.57104962014431,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.10054717568923585,
+          "usd_per_million_output_tokens": 0.785524810072155,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.7,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.050273587844617926,
+          "usd_per_million_output_tokens": 0.3927624050360775,
+          "monthly_gpu_usd_24x7": 510.99999999999994,
+          "monthly_gpu_usd_workdays_10h": 154.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 0.5745552896527762,
+          "usd_per_million_output_tokens": 4.488713200412314,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 0.2298221158611105,
+          "usd_per_million_output_tokens": 1.795485280164926,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.11491105793055525,
+          "usd_per_million_output_tokens": 0.897742640082463,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 0.8,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.05745552896527763,
+          "usd_per_million_output_tokens": 0.4488713200412315,
+          "monthly_gpu_usd_24x7": 584.0,
+          "monthly_gpu_usd_workdays_10h": 176.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.1,
+          "usd_per_1000_qualifying_requests": 0.7181941120659703,
+          "usd_per_million_output_tokens": 5.610891500515393,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.25,
+          "usd_per_1000_qualifying_requests": 0.2872776448263881,
+          "usd_per_million_output_tokens": 2.2443566002061575,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 0.5,
+          "usd_per_1000_qualifying_requests": 0.14363882241319406,
+          "usd_per_million_output_tokens": 1.1221783001030787,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        },
+        {
+          "gpu_hourly_usd": 1.0,
+          "utilization": 1.0,
+          "usd_per_1000_qualifying_requests": 0.07181941120659703,
+          "usd_per_million_output_tokens": 0.5610891500515394,
+          "monthly_gpu_usd_24x7": 730.0,
+          "monthly_gpu_usd_workdays_10h": 220.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Inference Lab OpenAI-Compatible Pilot Gateway
+After=inference-vllm.service
+Wants=inference-vllm.service
+
+[Service]
+Type=simple
+User=inference
+WorkingDirectory=/opt/inference-lab
+ExecStart=/usr/bin/python3 -m gateway.server --config /etc/inference-gateway/pilot_config.json
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

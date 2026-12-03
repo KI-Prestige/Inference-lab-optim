@@ -1,0 +1,45 @@
+{
+  "window_hours": 1.0,
+  "totals": {
+    "requests_total": 22,
+    "requests_ok": 21,
+    "slo_qualifying": 21,
+    "input_tokens": 8249,
+    "output_tokens": 1110,
+    "estimated_cost_usd": 0.0032353499999999997,
+    "mean_ttft_ms": 201.36139257142207,
+    "mean_e2e_ms": 891.779340714287
+  },
+  "by_user": [
+    {
+      "user_id": "alice",
+      "team": "research",
+      "requests_total": 3,
+      "requests_ok": 3,
+      "slo_qualifying": 3,
+      "input_tokens": 84,
+      "output_tokens": 834,
+      "estimated_cost_usd": 0.0015137999999999998
+    },
+    {
+      "user_id": "admin",
+      "team": "platform",
+      "requests_total": 16,
+      "requests_ok": 16,
+      "slo_qualifying": 16,
+      "input_tokens": 8135,
+      "output_tokens": 270,
+      "estimated_cost_usd": 0.0017062499999999999
+    },
+    {
+      "user_id": "throttled-bot",
+      "team": "test",
+      "requests_total": 3,
+      "requests_ok": 2,
+      "slo_qualifying": 2,
+      "input_tokens": 30,
+      "output_tokens": 6,
+      "estimated_cost_usd": 1.53e-05
+    }
+  ]
+}

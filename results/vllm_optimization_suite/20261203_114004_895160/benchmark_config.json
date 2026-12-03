@@ -1,0 +1,60 @@
+{
+  "endpoint": "/v1/completions",
+  "arrival_window_seconds": 300,
+  "mean_offered_requests_per_minute": 30,
+  "context_length": 4352,
+  "vllm": "0.19.1",
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "arms": [
+    {
+      "name": "compiled_mem85_fp16kv",
+      "label": "Compiled 0.85 FP16 KV",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.85,
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "run_quality_gate": false
+    },
+    {
+      "name": "compiled_mem90_fp16kv",
+      "label": "Compiled 0.90 FP16 KV",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "run_quality_gate": true
+    },
+    {
+      "name": "compiled_mem90_fp8kv",
+      "label": "Compiled 0.90 FP8 KV",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": null,
+      "run_quality_gate": true
+    },
+    {
+      "name": "compiled_mem90_fp8kv_chunk1024",
+      "label": "Compiled 0.90 FP8 KV + chunk 1024",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 32,
+      "max_num_batched_tokens": 1024,
+      "run_quality_gate": false
+    }
+  ],
+  "run_eager_baseline": false,
+  "skip_quality_gate": false,
+  "skip_output_sweep": false,
+  "skip_prefix_caching": false,
+  "output_sweep_seconds": 300,
+  "prefix_replay_seconds": 120
+}

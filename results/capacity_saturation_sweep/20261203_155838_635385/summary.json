@@ -1,0 +1,1296 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "gpu": "NVIDIA L4",
+  "vllm": "0.19.1",
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  },
+  "archived_references": [
+    {
+      "mode": "uncached_mixed",
+      "source": "archived_run_20261203_142347_149418",
+      "offered_requests_per_minute": 30,
+      "kv_cache_tokens": 85104,
+      "measurement_complete": true,
+      "scheduled_requests": 150,
+      "succeeded_requests": 150,
+      "failed_requests": 0,
+      "qualifying_requests": 150,
+      "qualifying_share": 1.0,
+      "serving_seconds_including_drain": 300.0,
+      "completed_requests_per_minute_in_window": 30.0,
+      "output_tokens_per_second_including_drain": 76.8,
+      "qualifying_requests_per_gpu_hour": 1800.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0005555555555555556,
+      "prefix_cache_hit_rate": null,
+      "peak_kv_cache_fraction": 0.13839789394509217,
+      "waiting_peak": 3.0,
+      "preemptions": 0.0,
+      "p50_ttft_ms": 370.71622399992066,
+      "p95_ttft_ms": 1234.8278145999755,
+      "p50_tpot_ms": 19.56463760784305,
+      "p95_tpot_ms": 39.78660748492108,
+      "p50_e2e_ms": 3257.06063899986,
+      "p95_e2e_ms": 6199.785329850021,
+      "p50_itl_ms": 15.08004599998003,
+      "p95_itl_ms": 29.070115600109148,
+      "p99_itl_ms": 34.1397199900689,
+      "max_itl_ms": 451.8195690000084
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "archived_run_20261203_142347_149418",
+      "offered_requests_per_minute": 30,
+      "kv_cache_tokens": 85104,
+      "measurement_complete": true,
+      "scheduled_requests": 60,
+      "succeeded_requests": 60,
+      "failed_requests": 0,
+      "qualifying_requests": 60,
+      "qualifying_share": 1.0,
+      "serving_seconds_including_drain": 120.0,
+      "completed_requests_per_minute_in_window": 30.0,
+      "output_tokens_per_second_including_drain": 64.0,
+      "qualifying_requests_per_gpu_hour": 1800.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0005555555555555556,
+      "prefix_cache_hit_rate": 0.99445181932673,
+      "peak_kv_cache_fraction": 0.03253102670176755,
+      "waiting_peak": 0.0,
+      "preemptions": 0.0,
+      "p50_ttft_ms": 77.86176649983645,
+      "p95_ttft_ms": 185.0703663003742,
+      "p50_tpot_ms": 19.488607799211973,
+      "p95_tpot_ms": 29.872064587402388,
+      "p50_e2e_ms": 2563.8814659998843,
+      "p95_e2e_ms": 3890.2656896000735,
+      "p50_itl_ms": 15.12522099983471,
+      "p95_itl_ms": 30.14502084972719,
+      "p99_itl_ms": 31.199264820279495,
+      "max_itl_ms": 38.441697000052955
+    }
+  ],
+  "levels": [
+    {
+      "mode": "uncached_mixed",
+      "source": "in_session",
+      "offered_requests_per_minute": 60,
+      "kv_cache_tokens": 75328,
+      "measurement_complete": true,
+      "scheduled_requests": 120,
+      "succeeded_requests": 120,
+      "failed_requests": 0,
+      "qualifying_requests": 120,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 122.01597325600005,
+      "drain_seconds": 2.015973256000052,
+      "requests_completed_in_window": 115,
+      "completed_requests_per_minute_in_window": 57.5,
+      "completed_requests_per_minute_second_half": 57.0,
+      "input_tokens": 149568,
+      "output_tokens": 18432,
+      "output_tokens_per_second_including_drain": 151.06218889331868,
+      "qualifying_requests_per_gpu_hour": 3540.5200521871566,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00028244438253703717,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 1.8388306154755023,
+      "max_dispatch_lag_ms": 1.8768410000120639,
+      "prefix_cache_hits_delta": 0.0,
+      "prefix_cache_queries_delta": 0.0,
+      "prefix_cache_hit_rate": null,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.20310176333120888,
+      "waiting_peak": 4.0,
+      "waiting_mean": 0.2109704641350211,
+      "waiting_episodes_observed": 11,
+      "longest_sampled_waiting_episode_seconds": 1.5204473059999373,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 632.3353769333314,
+          "p50": 414.7897005000232,
+          "p95": 1299.9257339499763
+        },
+        "tpot_ms": {
+          "mean": 32.22778701823572,
+          "p50": 31.98528072352951,
+          "p95": 43.427620527329346
+        },
+        "e2e_ms": {
+          "mean": 5628.61151135833,
+          "p50": 4790.5956389999465,
+          "p95": 10326.54986955003
+        }
+      },
+      "itl_ms": {
+        "mean": 32.74063313362828,
+        "p50": 27.113819999954103,
+        "p95": 40.75374919996193,
+        "p99": 341.4904521700032,
+        "max": 461.37575800003106
+      },
+      "profiles": {
+        "short": {
+          "attempted": 48,
+          "qualifying": 48,
+          "latency": {
+            "ttft_ms": {
+              "mean": 497.9268000000019,
+              "p50": 252.6811504999955,
+              "p95": 1288.1341951000707
+            },
+            "tpot_ms": {
+              "mean": 31.5309410089288,
+              "p50": 29.317171468255044,
+              "p95": 48.87542726666729
+            },
+            "e2e_ms": {
+              "mean": 2484.4309718958375,
+              "p50": 2811.5350109999895,
+              "p95": 3506.62682825004
+            }
+          },
+          "itl_ms": {
+            "mean": 31.5309410089288,
+            "p50": 26.330413499977112,
+            "p95": 40.753939499995795,
+            "p99": 178.66591383005357,
+            "max": 443.377651999981
+          }
+        },
+        "medium": {
+          "attempted": 48,
+          "qualifying": 48,
+          "latency": {
+            "ttft_ms": {
+              "mean": 547.8995954999964,
+              "p50": 324.1149054999255,
+              "p95": 1283.2108624499824
+            },
+            "tpot_ms": {
+              "mean": 33.407885834068665,
+              "p50": 33.47550143725504,
+              "p95": 39.627465175294134
+            },
+            "e2e_ms": {
+              "mean": 9066.966097270826,
+              "p50": 9376.975500000015,
+              "p95": 10777.103388199988
+            }
+          },
+          "itl_ms": {
+            "mean": 33.407885834068665,
+            "p50": 27.245947000039905,
+            "p95": 40.79178969992654,
+            "p99": 355.7675551200066,
+            "max": 461.37575800003106
+          }
+        },
+        "long": {
+          "attempted": 24,
+          "qualifying": 24,
+          "latency": {
+            "ttft_ms": {
+              "mean": 1070.0240936666603,
+              "p50": 1050.6025795000369,
+              "p95": 1304.8194806000479
+            },
+            "tpot_ms": {
+              "mean": 31.261281405183695,
+              "p50": 28.381897602362347,
+              "p95": 43.081492985039475
+            },
+            "e2e_ms": {
+              "mean": 5040.263418458324,
+              "p50": 4790.5956389999465,
+              "p95": 6542.918311700043
+            }
+          },
+          "itl_ms": {
+            "mean": 31.261281405183695,
+            "p50": 28.067029999988335,
+            "p95": 40.644910100024845,
+            "p99": 171.55536432001554,
+            "max": 461.37269100006506
+          }
+        }
+      }
+    },
+    {
+      "mode": "uncached_mixed",
+      "source": "in_session",
+      "offered_requests_per_minute": 90,
+      "kv_cache_tokens": 75328,
+      "measurement_complete": true,
+      "scheduled_requests": 180,
+      "succeeded_requests": 180,
+      "failed_requests": 0,
+      "qualifying_requests": 134,
+      "qualifying_share": 0.7444444444444445,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 124.79662041200004,
+      "drain_seconds": 4.796620412000038,
+      "requests_completed_in_window": 167,
+      "completed_requests_per_minute_in_window": 83.5,
+      "completed_requests_per_minute_second_half": 90.0,
+      "input_tokens": 224352,
+      "output_tokens": 27648,
+      "output_tokens_per_second_including_drain": 221.5444609695653,
+      "qualifying_requests_per_gpu_hour": 3865.4892929585612,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00025869946188225546,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 1.253824070175862,
+      "max_dispatch_lag_ms": 1.5821829999822512,
+      "prefix_cache_hits_delta": 0.0,
+      "prefix_cache_queries_delta": 0.0,
+      "prefix_cache_hit_rate": null,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.3926067558954748,
+      "waiting_peak": 4.0,
+      "waiting_mean": 0.2616033755274262,
+      "waiting_episodes_observed": 15,
+      "longest_sampled_waiting_episode_seconds": 1.5244149919999472,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 677.1436185388886,
+          "p50": 431.37183449994154,
+          "p95": 1331.9477460500366
+        },
+        "tpot_ms": {
+          "mean": 56.942676401625704,
+          "p50": 57.64622574752215,
+          "p95": 69.41094790000149
+        },
+        "e2e_ms": {
+          "mean": 9331.21730905001,
+          "p50": 8409.081630000059,
+          "p95": 15945.19148744995
+        }
+      },
+      "itl_ms": {
+        "mean": 56.71041760954571,
+        "p50": 39.21513950001554,
+        "p95": 194.51455549982487,
+        "p99": 445.2756209099812,
+        "max": 453.39320900006896
+      },
+      "profiles": {
+        "short": {
+          "attempted": 72,
+          "qualifying": 72,
+          "latency": {
+            "ttft_ms": {
+              "mean": 554.0812029722165,
+              "p50": 384.6760855000184,
+              "p95": 1319.5382457000162
+            },
+            "tpot_ms": {
+              "mean": 57.591276820546874,
+              "p50": 57.864404555556256,
+              "p95": 72.47578983333332
+            },
+            "e2e_ms": {
+              "mean": 4182.3929378611165,
+              "p50": 3986.6332529999227,
+              "p95": 5019.608820200006
+            }
+          },
+          "itl_ms": {
+            "mean": 57.591276820546874,
+            "p50": 39.23748100010016,
+            "p95": 195.04842975004522,
+            "p99": 445.2757787500559,
+            "max": 452.69998799994937
+          }
+        },
+        "medium": {
+          "attempted": 72,
+          "qualifying": 26,
+          "latency": {
+            "ttft_ms": {
+              "mean": 582.154742458335,
+              "p50": 352.58631099998183,
+              "p95": 1332.5716305500578
+            },
+            "tpot_ms": {
+              "mean": 56.574736539379124,
+              "p50": 57.503985262744706,
+              "p95": 61.39045098372524
+            },
+            "e2e_ms": {
+              "mean": 15008.780385416681,
+              "p50": 15723.085150000032,
+              "p95": 16008.262194299927
+            }
+          },
+          "itl_ms": {
+            "mean": 56.574736539379124,
+            "p50": 39.20635099984793,
+            "p95": 194.604327149932,
+            "p99": 445.2953516901175,
+            "max": 453.39320900006896
+          }
+        },
+        "long": {
+          "attempted": 36,
+          "qualifying": 36,
+          "latency": {
+            "ttft_ms": {
+              "mean": 1113.2462018333406,
+              "p50": 1099.995564999972,
+              "p95": 1334.788828249941
+            },
+            "tpot_ms": {
+              "mean": 56.381355288276524,
+              "p50": 57.39830526771688,
+              "p95": 66.97453392322815
+            },
+            "e2e_ms": {
+              "mean": 8273.739898694448,
+              "p50": 8436.869514500017,
+              "p95": 9452.820151750018
+            }
+          },
+          "itl_ms": {
+            "mean": 56.381355288276524,
+            "p50": 39.23555550011315,
+            "p95": 193.20917764995326,
+            "p99": 444.6175238398723,
+            "max": 452.9027850001057
+          }
+        }
+      }
+    },
+    {
+      "mode": "uncached_mixed",
+      "source": "in_session",
+      "offered_requests_per_minute": 120,
+      "kv_cache_tokens": 75328,
+      "measurement_complete": true,
+      "scheduled_requests": 240,
+      "succeeded_requests": 240,
+      "failed_requests": 0,
+      "qualifying_requests": 150,
+      "qualifying_share": 0.625,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 127.96180370100001,
+      "drain_seconds": 7.961803701000008,
+      "requests_completed_in_window": 213,
+      "completed_requests_per_minute_in_window": 106.5,
+      "completed_requests_per_minute_second_half": 120.0,
+      "input_tokens": 299136,
+      "output_tokens": 36864,
+      "output_tokens_per_second_including_drain": 288.0859673261382,
+      "qualifying_requests_per_gpu_hour": 4220.009287003978,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00023696630315000002,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.9642183559163413,
+      "max_dispatch_lag_ms": 1.4091430000462424,
+      "prefix_cache_hits_delta": 0.0,
+      "prefix_cache_queries_delta": 0.0,
+      "prefix_cache_hit_rate": null,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.6607180794561291,
+      "waiting_peak": 4.0,
+      "waiting_mean": 0.31645569620253167,
+      "waiting_episodes_observed": 22,
+      "longest_sampled_waiting_episode_seconds": 1.5245612759999858,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 704.0310683875068,
+          "p50": 528.3912714999133,
+          "p95": 1376.6295503998438
+        },
+        "tpot_ms": {
+          "mean": 86.34254722871547,
+          "p50": 88.56388807670183,
+          "p95": 101.64447500793928
+        },
+        "e2e_ms": {
+          "mean": 13810.239279041667,
+          "p50": 12111.724317500033,
+          "p95": 24624.85696504989
+        }
+      },
+      "itl_ms": {
+        "mean": 85.88561778606926,
+        "p50": 52.858313500109944,
+        "p95": 376.46951734997174,
+        "p99": 452.5495223200505,
+        "max": 455.7303609999508
+      },
+      "profiles": {
+        "short": {
+          "attempted": 96,
+          "qualifying": 96,
+          "latency": {
+            "ttft_ms": {
+              "mean": 584.3814106979058,
+              "p50": 460.22886299999755,
+              "p95": 1358.1734797498939
+            },
+            "tpot_ms": {
+              "mean": 87.68233483118416,
+              "p50": 88.96073401587316,
+              "p95": 104.80470769444702
+            },
+            "e2e_ms": {
+              "mean": 6108.428561968741,
+              "p50": 6298.919005500011,
+              "p95": 7112.113140000019
+            }
+          },
+          "itl_ms": {
+            "mean": 87.68233483118416,
+            "p50": 52.83908349997546,
+            "p95": 377.46473595009314,
+            "p99": 451.5836510700228,
+            "max": 455.65773200019066
+          }
+        },
+        "medium": {
+          "attempted": 96,
+          "qualifying": 6,
+          "latency": {
+            "ttft_ms": {
+              "mean": 597.2260154583514,
+              "p50": 381.8771344999732,
+              "p95": 1367.6677542500215
+            },
+            "tpot_ms": {
+              "mean": 85.65057710518788,
+              "p50": 90.87517581568616,
+              "p95": 95.86014091078363
+            },
+            "e2e_ms": {
+              "mean": 22438.190454802087,
+              "p50": 23585.290337500057,
+              "p95": 24963.87674650003
+            }
+          },
+          "itl_ms": {
+            "mean": 85.65057710518788,
+            "p50": 52.86906349999754,
+            "p95": 376.45092094993515,
+            "p99": 452.58802929005697,
+            "max": 455.7303609999508
+          }
+        },
+        "long": {
+          "attempted": 48,
+          "qualifying": 48,
+          "latency": {
+            "ttft_ms": {
+              "mean": 1156.9404896250196,
+              "p50": 1134.1023514999051,
+              "p95": 1382.284795700025
+            },
+            "tpot_ms": {
+              "mean": 85.04691227083329,
+              "p50": 87.38181625196866,
+              "p95": 96.82610002283594
+            },
+            "e2e_ms": {
+              "mean": 11957.958361666679,
+              "p50": 12213.300355500109,
+              "p95": 13311.236636850002
+            }
+          },
+          "itl_ms": {
+            "mean": 85.04691227083329,
+            "p50": 52.837278500078355,
+            "p95": 375.32375125005046,
+            "p99": 451.7699931999573,
+            "max": 455.672075999928
+          }
+        }
+      }
+    },
+    {
+      "mode": "uncached_mixed",
+      "source": "in_session",
+      "offered_requests_per_minute": 150,
+      "kv_cache_tokens": 75328,
+      "measurement_complete": true,
+      "scheduled_requests": 300,
+      "succeeded_requests": 300,
+      "failed_requests": 0,
+      "qualifying_requests": 52,
+      "qualifying_share": 0.17333333333333334,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 140.59308890500006,
+      "drain_seconds": 20.59308890500006,
+      "requests_completed_in_window": 231,
+      "completed_requests_per_minute_in_window": 115.5,
+      "completed_requests_per_minute_second_half": 134.0,
+      "input_tokens": 373920,
+      "output_tokens": 46080,
+      "output_tokens_per_second_including_drain": 327.75437511822963,
+      "qualifying_requests_per_gpu_hour": 1331.502148917808,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.000751031457825855,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.8475181381715378,
+      "max_dispatch_lag_ms": 2.924246000020503,
+      "prefix_cache_hits_delta": 0.0,
+      "prefix_cache_queries_delta": 0.0,
+      "prefix_cache_hit_rate": null,
+      "preemptions": 20.0,
+      "peak_kv_cache_fraction": 0.9997875504567665,
+      "waiting_peak": 26.0,
+      "waiting_mean": 7.261603375527426,
+      "waiting_episodes_observed": 14,
+      "longest_sampled_waiting_episode_seconds": 79.83548961399993,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 3985.934521126676,
+          "p50": 3381.660645000011,
+          "p95": 10734.992817900002
+        },
+        "tpot_ms": {
+          "mean": 128.1795532048899,
+          "p50": 135.099874467005,
+          "p95": 151.78137231507986
+        },
+        "e2e_ms": {
+          "mean": 23388.266647350007,
+          "p50": 20967.19119950012,
+          "p95": 41335.64988564998
+        }
+      },
+      "itl_ms": {
+        "mean": 127.14460585421574,
+        "p50": 65.68888150013663,
+        "p95": 452.08917614994556,
+        "p99": 458.82006775994114,
+        "max": 1537.1036209999147
+      },
+      "profiles": {
+        "short": {
+          "attempted": 120,
+          "qualifying": 50,
+          "latency": {
+            "ttft_ms": {
+              "mean": 3918.0196235666754,
+              "p50": 3561.0251355000173,
+              "p95": 9912.013357350042
+            },
+            "tpot_ms": {
+              "mean": 129.80456105846542,
+              "p50": 132.90656927777866,
+              "p95": 154.90677815079388
+            },
+            "e2e_ms": {
+              "mean": 12095.764515316674,
+              "p50": 12059.510962999866,
+              "p95": 18235.843486600003
+            }
+          },
+          "itl_ms": {
+            "mean": 129.80456105846542,
+            "p50": 65.87590100002672,
+            "p95": 452.0334552499662,
+            "p99": 458.8041934901003,
+            "max": 630.9342980000565
+          }
+        },
+        "medium": {
+          "attempted": 120,
+          "qualifying": 0,
+          "latency": {
+            "ttft_ms": {
+              "mean": 3804.299783608347,
+              "p50": 3144.097762999877,
+              "p95": 9527.676307049865
+            },
+            "tpot_ms": {
+              "mean": 125.907428895098,
+              "p50": 136.43821282549055,
+              "p95": 144.44457423921568
+            },
+            "e2e_ms": {
+              "mean": 35910.763850400006,
+              "p50": 35829.810679000046,
+              "p95": 41856.534769050144
+            }
+          },
+          "itl_ms": {
+            "mean": 125.907428895098,
+            "p50": 65.64206500002001,
+            "p95": 452.09820390006143,
+            "p99": 458.816878940138,
+            "max": 502.3076630000105
+          }
+        },
+        "long": {
+          "attempted": 60,
+          "qualifying": 2,
+          "latency": {
+            "ttft_ms": {
+              "mean": 4485.033791283335,
+              "p50": 4181.457295499968,
+              "p95": 10887.22482229998
+            },
+            "tpot_ms": {
+              "mean": 129.47378611732276,
+              "p50": 133.41725353543248,
+              "p95": 148.98093763189104
+            },
+            "e2e_ms": {
+              "mean": 20928.276505316655,
+              "p50": 20967.19119950012,
+              "p95": 26844.33497784994
+            }
+          },
+          "itl_ms": {
+            "mean": 129.47378611732276,
+            "p50": 65.73943099999724,
+            "p95": 452.09777070011796,
+            "p99": 459.0871295400848,
+            "max": 1537.1036209999147
+          }
+        }
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 60,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 120,
+      "succeeded_requests": 120,
+      "failed_requests": 0,
+      "qualifying_requests": 120,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 120,
+      "drain_seconds": 0,
+      "requests_completed_in_window": 120,
+      "completed_requests_per_minute_in_window": 60.0,
+      "completed_requests_per_minute_second_half": 60.0,
+      "input_tokens": 235032,
+      "output_tokens": 15360,
+      "output_tokens_per_second_including_drain": 128.0,
+      "qualifying_requests_per_gpu_hour": 3600.0,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.0002777777777777778,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 2.170138888888889,
+      "max_dispatch_lag_ms": 1.4196349998201185,
+      "prefix_cache_hits_delta": 233984.0,
+      "prefix_cache_queries_delta": 235032.0,
+      "prefix_cache_hit_rate": 0.9955410327104395,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.03315021784428873,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 76.28450981665651,
+          "p50": 77.0273929998666,
+          "p95": 106.68016924986432
+        },
+        "tpot_ms": {
+          "mean": 21.931513207021062,
+          "p50": 24.942299043308285,
+          "p95": 29.35322067795292
+        },
+        "e2e_ms": {
+          "mean": 2861.640329608315,
+          "p50": 3253.1101929999977,
+          "p95": 3818.846350199942
+        }
+      },
+      "itl_ms": {
+        "mean": 21.931513207021062,
+        "p50": 26.160944000025665,
+        "p95": 29.98938710014727,
+        "p99": 30.70629353999493,
+        "max": 144.14250599998013
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 90,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 180,
+      "succeeded_requests": 180,
+      "failed_requests": 0,
+      "qualifying_requests": 180,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 120.58961225200005,
+      "drain_seconds": 0.5896122520000517,
+      "requests_completed_in_window": 175,
+      "completed_requests_per_minute_in_window": 87.5,
+      "completed_requests_per_minute_second_half": 90.0,
+      "input_tokens": 352548,
+      "output_tokens": 23040,
+      "output_tokens_per_second_including_drain": 191.0612329679986,
+      "qualifying_requests_per_gpu_hour": 5373.59717722496,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00018609508063580256,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 1.4538678174672075,
+      "max_dispatch_lag_ms": 1.513889000079871,
+      "prefix_cache_hits_delta": 351360.0,
+      "prefix_cache_queries_delta": 352548.0,
+      "prefix_cache_hit_rate": 0.9966302460941489,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.0369388141693503,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 99.96897676110292,
+          "p50": 103.39058850001948,
+          "p95": 140.77583669999285
+        },
+        "tpot_ms": {
+          "mean": 25.28988135809277,
+          "p50": 27.199540275591254,
+          "p95": 30.40905108700916
+        },
+        "e2e_ms": {
+          "mean": 3311.8339714444373,
+          "p50": 3553.850364000027,
+          "p95": 3990.0638014999463
+        }
+      },
+      "itl_ms": {
+        "mean": 25.28988135809277,
+        "p50": 26.965752000023713,
+        "p95": 35.36268464997647,
+        "p99": 39.07259473003478,
+        "max": 54.372794000073554
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 120,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 240,
+      "succeeded_requests": 240,
+      "failed_requests": 0,
+      "qualifying_requests": 240,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 121.80187963700018,
+      "drain_seconds": 1.8018796370001837,
+      "requests_completed_in_window": 235,
+      "completed_requests_per_minute_in_window": 117.5,
+      "completed_requests_per_minute_second_half": 120.0,
+      "input_tokens": 470064,
+      "output_tokens": 30720,
+      "output_tokens_per_second_including_drain": 252.21285657949795,
+      "qualifying_requests_per_gpu_hour": 7093.48659129838,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00014097439772800947,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 1.101362482250074,
+      "max_dispatch_lag_ms": 1.4271630000166624,
+      "prefix_cache_hits_delta": 468480.0,
+      "prefix_cache_queries_delta": 470064.0,
+      "prefix_cache_hit_rate": 0.9966302460941489,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.03959083159689336,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 108.92039044166211,
+          "p50": 113.85707700003422,
+          "p95": 139.45655680007576
+        },
+        "tpot_ms": {
+          "mean": 33.04435857736227,
+          "p50": 33.172866744095025,
+          "p95": 38.33657744173142
+        },
+        "e2e_ms": {
+          "mean": 4305.602891962506,
+          "p50": 4325.516169000025,
+          "p95": 4984.3628225001
+        }
+      },
+      "itl_ms": {
+        "mean": 33.04435857736227,
+        "p50": 34.32815600001504,
+        "p95": 40.436252299980424,
+        "p99": 43.673919339858,
+        "max": 55.56811199994627
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 150,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 300,
+      "succeeded_requests": 300,
+      "failed_requests": 0,
+      "qualifying_requests": 300,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 122.73350835399992,
+      "drain_seconds": 2.733508353999923,
+      "requests_completed_in_window": 290,
+      "completed_requests_per_minute_in_window": 145.0,
+      "completed_requests_per_minute_second_half": 150.0,
+      "input_tokens": 587580,
+      "output_tokens": 38400,
+      "output_tokens_per_second_including_drain": 312.8729921843592,
+      "qualifying_requests_per_gpu_hour": 8799.552905185103,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 0.00011364213736481475,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.8878291981626151,
+      "max_dispatch_lag_ms": 1.621819999945373,
+      "prefix_cache_hits_delta": 585600.0,
+      "prefix_cache_queries_delta": 587580.0,
+      "prefix_cache_hit_rate": 0.9966302460941489,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.04281113847319573,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 130.35793173666738,
+          "p50": 134.24057199995332,
+          "p95": 166.4521506000597
+        },
+        "tpot_ms": {
+          "mean": 38.688299260813636,
+          "p50": 39.37698681102388,
+          "p95": 39.85819942598522
+        },
+        "e2e_ms": {
+          "mean": 5043.825039900013,
+          "p50": 5130.260726000074,
+          "p95": 5213.101499949823
+        }
+      },
+      "itl_ms": {
+        "mean": 38.688299260813636,
+        "p50": 38.7742509999498,
+        "p95": 45.28597669989267,
+        "p99": 54.37050616987335,
+        "max": 64.30524200004584
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 180,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 360,
+      "succeeded_requests": 360,
+      "failed_requests": 0,
+      "qualifying_requests": 360,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 123.20745563500009,
+      "drain_seconds": 3.2074556350000876,
+      "requests_completed_in_window": 345,
+      "completed_requests_per_minute_in_window": 172.5,
+      "completed_requests_per_minute_second_half": 180.0,
+      "input_tokens": 705096,
+      "output_tokens": 46080,
+      "output_tokens_per_second_including_drain": 374.00334064613094,
+      "qualifying_requests_per_gpu_hour": 10518.843955672432,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 9.506748119984575e-05,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.7427146968737948,
+      "max_dispatch_lag_ms": 1.376928000127009,
+      "prefix_cache_hits_delta": 702720.0,
+      "prefix_cache_queries_delta": 705096.0,
+      "prefix_cache_hit_rate": 0.9966302460941489,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.046978594430763354,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 137.3020625749954,
+          "p50": 138.43733099986366,
+          "p95": 171.1043930499045
+        },
+        "tpot_ms": {
+          "mean": 41.45666097130354,
+          "p50": 41.080009208660094,
+          "p95": 45.0823575165354
+        },
+        "e2e_ms": {
+          "mean": 5402.35123189166,
+          "p50": 5355.745493499967,
+          "p95": 5879.022170300095
+        }
+      },
+      "itl_ms": {
+        "mean": 41.45666097130354,
+        "p50": 39.786432500022784,
+        "p95": 49.713961349971214,
+        "p99": 58.44927273015401,
+        "max": 72.70741899992572
+      }
+    },
+    {
+      "mode": "shared_prefix_apc",
+      "source": "in_session",
+      "offered_requests_per_minute": 240,
+      "kv_cache_tokens": 84480,
+      "measurement_complete": true,
+      "scheduled_requests": 480,
+      "succeeded_requests": 480,
+      "failed_requests": 0,
+      "qualifying_requests": 480,
+      "qualifying_share": 1.0,
+      "arrival_window_seconds": 120,
+      "serving_seconds_including_drain": 124.10394256499967,
+      "drain_seconds": 4.10394256499967,
+      "requests_completed_in_window": 455,
+      "completed_requests_per_minute_in_window": 227.5,
+      "completed_requests_per_minute_second_half": 240.0,
+      "input_tokens": 940128,
+      "output_tokens": 61440,
+      "output_tokens_per_second_including_drain": 495.0688812147985,
+      "qualifying_requests_per_gpu_hour": 13923.812284166208,
+      "gpu_cost_per_qualifying_request_at_1_usd_per_hour": 7.181941120659704e-05,
+      "gpu_cost_per_qualifying_request_usd": null,
+      "gpu_cost_per_million_output_tokens_at_1_usd_per_hour": 0.5610891500515394,
+      "max_dispatch_lag_ms": 3.7748489999103185,
+      "prefix_cache_hits_delta": 936960.0,
+      "prefix_cache_queries_delta": 940128.0,
+      "prefix_cache_hit_rate": 0.9966302460941489,
+      "preemptions": 0.0,
+      "peak_kv_cache_fraction": 0.054934646713392654,
+      "waiting_peak": 0.0,
+      "waiting_mean": 0.0,
+      "waiting_episodes_observed": 0,
+      "longest_sampled_waiting_episode_seconds": null,
+      "queue_samples_in_window": 237,
+      "queue_sample_errors": 0,
+      "targets": {
+        "ttft_ms": 2000.0,
+        "e2e_ms": 15000.0,
+        "gpu_hourly_usd": null
+      },
+      "latency": {
+        "ttft_ms": {
+          "mean": 152.198386443744,
+          "p50": 152.32937249993483,
+          "p95": 196.10382450018733
+        },
+        "tpot_ms": {
+          "mean": 47.95600992842856,
+          "p50": 48.11641099212551,
+          "p95": 50.91431114842545
+        },
+        "e2e_ms": {
+          "mean": 6242.661472416671,
+          "p50": 6285.278868499745,
+          "p95": 6632.905408200055
+        }
+      },
+      "itl_ms": {
+        "mean": 47.95600992842856,
+        "p50": 48.48147849997986,
+        "p95": 56.091546250149804,
+        "p99": 67.13506200989741,
+        "max": 77.08559999991849
+      }
+    }
+  ],
+  "tco": {
+    "note": "Derived from measured saturation throughput + configured GPU hourly rate and utilization assumptions.",
+    "modes": {
+      "uncached_mixed": {
+        "max_rate_at_95pct_slo_rpm": 60,
+        "qualifying_requests_per_gpu_hour_at_95pct_slo": 3540.5200521871566,
+        "output_tokens_per_second_at_95pct_slo": 151.06218889331868,
+        "peak_qualifying_requests_per_gpu_hour": 4220.009287003978,
+        "peak_goodput_rate_rpm": 120,
+        "sensitivity": [
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 1.97711067775926,
+            "usd_per_million_output_tokens": 12.871814308328515,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 0.790844271103704,
+            "usd_per_million_output_tokens": 5.148725723331406,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.395422135551852,
+            "usd_per_million_output_tokens": 2.574362861665703,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.197711067775926,
+            "usd_per_million_output_tokens": 1.2871814308328515,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 2.259555060296297,
+            "usd_per_million_output_tokens": 14.710644923804017,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 0.9038220241185189,
+            "usd_per_million_output_tokens": 5.884257969521607,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.45191101205925943,
+            "usd_per_million_output_tokens": 2.9421289847608034,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.22595550602962972,
+            "usd_per_million_output_tokens": 1.4710644923804017,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 2.824443825370371,
+            "usd_per_million_output_tokens": 18.38830615475502,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 1.1297775301481485,
+            "usd_per_million_output_tokens": 7.355322461902009,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.5648887650740743,
+            "usd_per_million_output_tokens": 3.6776612309510046,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.28244438253703713,
+            "usd_per_million_output_tokens": 1.8388306154755023,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          }
+        ]
+      },
+      "shared_prefix_apc": {
+        "max_rate_at_95pct_slo_rpm": 240,
+        "qualifying_requests_per_gpu_hour_at_95pct_slo": 13923.812284166208,
+        "output_tokens_per_second_at_95pct_slo": 495.0688812147985,
+        "peak_qualifying_requests_per_gpu_hour": 13923.812284166208,
+        "peak_goodput_rate_rpm": 240,
+        "sensitivity": [
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 0.5027358784461792,
+            "usd_per_million_output_tokens": 3.9276240503607753,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 0.2010943513784717,
+            "usd_per_million_output_tokens": 1.57104962014431,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.10054717568923585,
+            "usd_per_million_output_tokens": 0.785524810072155,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.7,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.050273587844617926,
+            "usd_per_million_output_tokens": 0.3927624050360775,
+            "monthly_gpu_usd_24x7": 510.99999999999994,
+            "monthly_gpu_usd_workdays_10h": 154.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 0.5745552896527762,
+            "usd_per_million_output_tokens": 4.488713200412314,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 0.2298221158611105,
+            "usd_per_million_output_tokens": 1.795485280164926,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.11491105793055525,
+            "usd_per_million_output_tokens": 0.897742640082463,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 0.8,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.05745552896527763,
+            "usd_per_million_output_tokens": 0.4488713200412315,
+            "monthly_gpu_usd_24x7": 584.0,
+            "monthly_gpu_usd_workdays_10h": 176.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.1,
+            "usd_per_1000_qualifying_requests": 0.7181941120659703,
+            "usd_per_million_output_tokens": 5.610891500515393,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.25,
+            "usd_per_1000_qualifying_requests": 0.2872776448263881,
+            "usd_per_million_output_tokens": 2.2443566002061575,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 0.5,
+            "usd_per_1000_qualifying_requests": 0.14363882241319406,
+            "usd_per_million_output_tokens": 1.1221783001030787,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          },
+          {
+            "gpu_hourly_usd": 1.0,
+            "utilization": 1.0,
+            "usd_per_1000_qualifying_requests": 0.07181941120659703,
+            "usd_per_million_output_tokens": 0.5610891500515394,
+            "monthly_gpu_usd_24x7": 730.0,
+            "monthly_gpu_usd_workdays_10h": 220.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Inference Lab — L4 Pilot Overview",
+  "uid": "inference-lab-l4-pilot",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "SLO Qualifying Share (5m)",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(rate(gateway_slo_qualifying_total[5m])) / clamp_min(sum(rate(gateway_slo_qualifying_total[5m])) + sum(rate(gateway_slo_missed_total[5m])), 1e-9)"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "vLLM KV Cache Usage",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "vllm:kv_cache_usage_perc"}],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}}
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Prefix Cache Hit Rate (5m)",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "rate(vllm:prefix_cache_hits_total[5m]) / clamp_min(rate(vllm:prefix_cache_queries_total[5m]), 1e-9)"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}}
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Output Tokens / sec (1m)",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(rate(gateway_tokens_total{direction=\"output\"}[1m]))"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Gateway p95 TTFT & E2E Latency (s)",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 7},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(gateway_ttft_seconds_bucket[5m])) by (le))", "legendFormat": "p95 TTFT (s)"},
+        {"expr": "histogram_quantile(0.95, sum(rate(gateway_e2e_seconds_bucket[5m])) by (le))", "legendFormat": "p95 E2E (s)"}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "vLLM Running vs. Waiting Requests & Preemptions",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 7},
+      "targets": [
+        {"expr": "vllm:num_requests_running", "legendFormat": "running"},
+        {"expr": "vllm:num_requests_waiting", "legendFormat": "waiting"},
+        {"expr": "increase(vllm:num_preemptions_total[5m])", "legendFormat": "preemptions (5m)"}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Output Tokens / min by User",
+      "gridPos": {"x": 0, "y": 11, "w": 12, "h": 7},
+      "targets": [
+        {"expr": "sum by (user) (rate(gateway_tokens_total{direction=\"output\"}[5m])) * 60", "legendFormat": "{{user}}"}
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Rate-Limit & Admission Rejections (5m)",
+      "gridPos": {"x": 12, "y": 11, "w": 12, "h": 7},
+      "targets": [
+        {"expr": "sum by (reason) (increase(gateway_rate_limited_total[5m]))", "legendFormat": "{{reason}}"}
+      ]
+    }
+  ]
+}

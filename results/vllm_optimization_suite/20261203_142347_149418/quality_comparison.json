@@ -1,0 +1,64 @@
+{
+  "fp16_arm": "compiled_mem90_fp16kv",
+  "fp8_arm": "compiled_mem90_fp8kv",
+  "fp16_objective_passed": 8,
+  "fp8_objective_passed": 8,
+  "objective_total": 8,
+  "fp16_degenerate_count": 0,
+  "fp8_degenerate_count": 0,
+  "exact_match_count": 2,
+  "exact_match_rate": 0.16666666666666666,
+  "mean_text_similarity": 0.7399643386196593,
+  "min_text_similarity": 0.23573200992555832,
+  "fp8_passed_quality_gate": true,
+  "notable_differences": [
+    {
+      "id": "math_powers",
+      "similarity": 0.827027027027027,
+      "fp16_pass": true,
+      "fp8_pass": true,
+      "fp16_tokens": 112,
+      "fp8_tokens": 103
+    },
+    {
+      "id": "code_complexity",
+      "similarity": 0.2701543739279588,
+      "fp16_pass": true,
+      "fp8_pass": true,
+      "fp16_tokens": 314,
+      "fp8_tokens": 333
+    },
+    {
+      "id": "code_python_fn",
+      "similarity": 0.5356521739130434,
+      "fp16_pass": true,
+      "fp8_pass": true,
+      "fp16_tokens": 100,
+      "fp8_tokens": 35
+    },
+    {
+      "id": "research_prefill_decode",
+      "similarity": 0.7457627118644068,
+      "fp16_pass": null,
+      "fp8_pass": null,
+      "fp16_tokens": 109,
+      "fp8_tokens": 107
+    },
+    {
+      "id": "research_kv_preemption",
+      "similarity": 0.41414141414141414,
+      "fp16_pass": null,
+      "fp8_pass": null,
+      "fp16_tokens": 83,
+      "fp8_tokens": 70
+    },
+    {
+      "id": "research_slo_cost",
+      "similarity": 0.23573200992555832,
+      "fp16_pass": null,
+      "fp8_pass": null,
+      "fp16_tokens": 275,
+      "fp8_tokens": 240
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "engine": "sglang",
+  "mode": "uncached_mixed",
+  "server_ready_seconds": 634.15472957,
+  "kv_cache_tokens": 75012
+}

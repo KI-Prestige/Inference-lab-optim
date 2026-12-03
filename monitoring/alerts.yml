@@ -1,0 +1,50 @@
+groups:
+  - name: inference_lab_pilot
+    rules:
+      - alert: UpstreamVLLMDown
+        expr: up{job="vllm"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "vLLM GPU server is unreachable"
+
+      - alert: VLLMKVCacheHigh
+        expr: vllm:kv_cache_usage_perc > 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "vLLM KV cache utilization exceeded 80% (approaching preemption cliff)"
+
+      - alert: VLLMPreemptionsActive
+        expr: increase(vllm:num_preemptions_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "vLLM KV-cache preemptions observed in the last 5 minutes"
+
+      - alert: GatewayTTFTSLOBreach
+        expr: histogram_quantile(0.95, sum(rate(gateway_ttft_seconds_bucket[5m])) by (le, model)) > 2.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Gateway p95 TTFT exceeded 2.0 s target"
+
+      - alert: GatewayE2ESLOBreach
+        expr: histogram_quantile(0.95, sum(rate(gateway_e2e_seconds_bucket[5m])) by (le, model)) > 15.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Gateway p95 end-to-end latency exceeded 15.0 s target"
+
+      - alert: GatewayHighRejectionRate
+        expr: sum(rate(gateway_rate_limited_total[5m])) > 0.5
+        for: 2m
+        labels:
+          severity: info
+        annotations:
+          summary: "Gateway is actively rate-limiting or shedding load"
