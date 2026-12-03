@@ -1,0 +1,5 @@
+huggingface_hub
+numpy
+matplotlib
+# Use the existing GPU-compatible PyTorch installation on Colab.
+# Install inference engines in separate verified environments.

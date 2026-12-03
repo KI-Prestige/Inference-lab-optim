@@ -1,0 +1,34 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "vllm": "0.19.1",
+  "gpu": "NVIDIA L4",
+  "concurrency": 1,
+  "server_ready_seconds": 82.04788646500003,
+  "warmup_requests_completed": 2,
+  "measured_requests_attempted": 10,
+  "measured_requests_succeeded": 10,
+  "measured_requests_failed": 0,
+  "measurement_complete": true,
+  "measured_wall_seconds": 75.16464824799993,
+  "input_tokens": 440,
+  "output_tokens": 1280,
+  "output_tokens_per_second": 17.029282113803543,
+  "latency": {
+    "ttft_ms": {
+      "mean": 124.14946330001158,
+      "p50": 123.90285200007156,
+      "p95": 128.9714880999668
+    },
+    "tpot_ms": {
+      "mean": 58.20133291574809,
+      "p50": 58.46920568110211,
+      "p95": 58.838018178740434
+    },
+    "e2e_ms": {
+      "mean": 7515.777078300005,
+      "p50": 7549.819868999975,
+      "p95": 7597.2254077499765
+    }
+  }
+}

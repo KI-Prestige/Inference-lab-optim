@@ -1,0 +1,22 @@
+{
+  "concurrencies": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "max_num_seqs": 16,
+  "warmup_requests_per_level": {
+    "1": 2,
+    "2": 4,
+    "4": 8,
+    "8": 16,
+    "16": 32
+  },
+  "measured_requests_per_level": 32,
+  "request_schedule": "closed loop",
+  "timeout_seconds": 180,
+  "endpoint": "/v1/chat/completions",
+  "prompt_workload": "fixed chat prompt"
+}

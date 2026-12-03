@@ -1,0 +1,58 @@
+{
+  "provenance": "User-reported terminal outputs from original Colab CLI session; imported, not a new run. Exact original script snapshots and per-iteration timings are not available.",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "vram_gib": 39.4935302734375,
+    "system_ram_gib": 83,
+    "storage_available_reported": "236G",
+    "compute_capability": [
+      8,
+      0
+    ],
+    "python": "3.13.16",
+    "pytorch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "driver": "580.82.07",
+    "nvcc": "not found",
+    "bf16_supported": true,
+    "fp8_dtype_available": true,
+    "native_fp8_acceleration": false
+  },
+  "configuration": {
+    "matrix_size": 8192,
+    "iterations": 50,
+    "warmup": 10,
+    "buffer_size_gib": 1
+  },
+  "compute": [
+    {
+      "precision": "FP32",
+      "latency_ms": 57.44,
+      "measured_tflops": 19.14,
+      "theoretical_tflops": 19.5,
+      "efficiency_percent": 98.15384615384616
+    },
+    {
+      "precision": "FP16",
+      "latency_ms": 4.154,
+      "measured_tflops": 264.67,
+      "theoretical_tflops": 312,
+      "efficiency_percent": 84.8301282051282
+    },
+    {
+      "precision": "BF16",
+      "latency_ms": 4.041,
+      "measured_tflops": 272.06,
+      "theoretical_tflops": 312,
+      "efficiency_percent": 87.19871794871796
+    }
+  ],
+  "memory": {
+    "measured_bandwidth_gbps": 1382.01,
+    "theoretical_bandwidth_gbps": 1555,
+    "reported_efficiency_percent": 88.88
+  },
+  "roofline": {
+    "fp16_ridge_point_flops_per_byte": 191.5109152611052
+  }
+}

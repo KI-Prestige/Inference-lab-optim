@@ -1,0 +1,28 @@
+{
+  "offered_requests_per_minute": [
+    30,
+    30
+  ],
+  "arrival_window_seconds": 300,
+  "warmup_requests_per_rate": 8,
+  "warmup_concurrency": 4,
+  "max_num_seqs": 16,
+  "schedule": "fixed inter-arrival intervals",
+  "queue_sample_seconds": 0.5,
+  "expected_input_tokens": 4096,
+  "expected_output_tokens": 128,
+  "arrival_profiles": [
+    {
+      "name": "even",
+      "offered_requests_per_minute": 30,
+      "requests_per_arrival": 1,
+      "interval_seconds": 2.0
+    },
+    {
+      "name": "bursts_of_5",
+      "offered_requests_per_minute": 30,
+      "requests_per_arrival": 5,
+      "interval_seconds": 10.0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "offered_requests_per_minute": [
+    18,
+    24,
+    30,
+    33
+  ],
+  "arrival_window_seconds": 120,
+  "warmup_requests_per_rate": 8,
+  "warmup_concurrency": 4,
+  "max_num_seqs": 16,
+  "schedule": "fixed inter-arrival intervals",
+  "queue_sample_seconds": 2,
+  "expected_input_tokens": 4096,
+  "expected_output_tokens": 128
+}

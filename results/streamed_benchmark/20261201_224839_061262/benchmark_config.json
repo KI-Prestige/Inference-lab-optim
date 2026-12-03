@@ -1,0 +1,8 @@
+{
+  "concurrency": 1,
+  "warmup_requests": 2,
+  "measured_requests": 10,
+  "timeout_seconds": 180,
+  "endpoint": "/v1/chat/completions",
+  "prompt_workload": "fixed chat prompt"
+}

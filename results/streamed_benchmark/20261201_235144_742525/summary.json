@@ -1,0 +1,262 @@
+{
+  "measurement_complete": true,
+  "levels": [
+    {
+      "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+      "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+      "vllm": "0.19.1",
+      "gpu": "NVIDIA L4",
+      "concurrency": 1,
+      "peak_measured_in_flight": 1,
+      "server_ready_seconds": 96.05285743000002,
+      "warmup_requests_expected": 2,
+      "warmup_requests_completed": 2,
+      "measured_requests_attempted": 32,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "measurement_complete": true,
+      "measured_wall_seconds": 234.171651278,
+      "input_tokens": 1408,
+      "output_tokens": 4096,
+      "output_tokens_per_second": 17.49144261333913,
+      "latency": {
+        "ttft_ms": {
+          "mean": 119.85278521875031,
+          "p50": 120.04376850001108,
+          "p95": 121.9490056000268
+        },
+        "tpot_ms": {
+          "mean": 56.67107478149609,
+          "p50": 56.637944720472746,
+          "p95": 57.349270768504155
+        },
+        "e2e_ms": {
+          "mean": 7317.141797593756,
+          "p50": 7311.704025499977,
+          "p95": 7404.132780900017
+        }
+      }
+    },
+    {
+      "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+      "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+      "vllm": "0.19.1",
+      "gpu": "NVIDIA L4",
+      "concurrency": 2,
+      "peak_measured_in_flight": 2,
+      "server_ready_seconds": 96.05285743000002,
+      "warmup_requests_expected": 4,
+      "warmup_requests_completed": 4,
+      "measured_requests_attempted": 32,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "measurement_complete": true,
+      "measured_wall_seconds": 122.40740594699992,
+      "input_tokens": 1408,
+      "output_tokens": 4096,
+      "output_tokens_per_second": 33.46202763069328,
+      "latency": {
+        "ttft_ms": {
+          "mean": 153.49089900002255,
+          "p50": 155.05444600000828,
+          "p95": 185.5309259499904
+        },
+        "tpot_ms": {
+          "mean": 59.02422397367115,
+          "p50": 59.097574559055246,
+          "p95": 59.677212208661274
+        },
+        "e2e_ms": {
+          "mean": 7649.633059937542,
+          "p50": 7646.376598000017,
+          "p95": 7708.351983000022
+        }
+      }
+    },
+    {
+      "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+      "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+      "vllm": "0.19.1",
+      "gpu": "NVIDIA L4",
+      "concurrency": 4,
+      "peak_measured_in_flight": 4,
+      "server_ready_seconds": 96.05285743000002,
+      "warmup_requests_expected": 8,
+      "warmup_requests_completed": 8,
+      "measured_requests_attempted": 32,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "measurement_complete": true,
+      "measured_wall_seconds": 60.90884630000005,
+      "input_tokens": 1408,
+      "output_tokens": 4096,
+      "output_tokens_per_second": 67.24803126011594,
+      "latency": {
+        "ttft_ms": {
+          "mean": 169.05085381247886,
+          "p50": 182.52200550000452,
+          "p95": 188.01538595001833
+        },
+        "tpot_ms": {
+          "mean": 58.61008281053171,
+          "p50": 58.78204935433003,
+          "p95": 59.60823440551147
+        },
+        "e2e_ms": {
+          "mean": 7612.576232531233,
+          "p50": 7636.496785500071,
+          "p95": 7748.115967850117
+        }
+      }
+    },
+    {
+      "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+      "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+      "vllm": "0.19.1",
+      "gpu": "NVIDIA L4",
+      "concurrency": 8,
+      "peak_measured_in_flight": 8,
+      "server_ready_seconds": 96.05285743000002,
+      "warmup_requests_expected": 16,
+      "warmup_requests_completed": 16,
+      "measured_requests_attempted": 32,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "measurement_complete": true,
+      "measured_wall_seconds": 30.533318761000146,
+      "input_tokens": 1408,
+      "output_tokens": 4096,
+      "output_tokens_per_second": 134.14853563942657,
+      "latency": {
+        "ttft_ms": {
+          "mean": 178.99072740625854,
+          "p50": 185.65785049986516,
+          "p95": 189.9102776999484
+        },
+        "tpot_ms": {
+          "mean": 58.68004031323812,
+          "p50": 58.845992248031834,
+          "p95": 59.2043628531497
+        },
+        "e2e_ms": {
+          "mean": 7631.446787656266,
+          "p50": 7634.52647500003,
+          "p95": 7686.016031050041
+        }
+      }
+    },
+    {
+      "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+      "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+      "vllm": "0.19.1",
+      "gpu": "NVIDIA L4",
+      "concurrency": 16,
+      "peak_measured_in_flight": 16,
+      "server_ready_seconds": 96.05285743000002,
+      "warmup_requests_expected": 32,
+      "warmup_requests_completed": 32,
+      "measured_requests_attempted": 32,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "measurement_complete": true,
+      "measured_wall_seconds": 15.440181631000087,
+      "input_tokens": 1408,
+      "output_tokens": 4096,
+      "output_tokens_per_second": 265.28185340619564,
+      "latency": {
+        "ttft_ms": {
+          "mean": 194.89153428123984,
+          "p50": 196.73277349988894,
+          "p95": 206.66597939999744
+        },
+        "tpot_ms": {
+          "mean": 59.221772359744264,
+          "p50": 59.30218286614203,
+          "p95": 59.444457237402176
+        },
+        "e2e_ms": {
+          "mean": 7716.090168312512,
+          "p50": 7715.651668500072,
+          "p95": 7746.11167439997
+        }
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "concurrency": 1,
+      "peak_measured_in_flight": 1,
+      "measurement_complete": true,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "output_tokens_per_second": 17.49144261333913,
+      "throughput_vs_concurrency_1": 1.0,
+      "p50_ttft_ms": 120.04376850001108,
+      "p95_ttft_ms": 121.9490056000268,
+      "p50_tpot_ms": 56.637944720472746,
+      "p95_tpot_ms": 57.349270768504155,
+      "p50_e2e_ms": 7311.704025499977,
+      "p95_e2e_ms": 7404.132780900017
+    },
+    {
+      "concurrency": 2,
+      "peak_measured_in_flight": 2,
+      "measurement_complete": true,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "output_tokens_per_second": 33.46202763069328,
+      "throughput_vs_concurrency_1": 1.91305133432361,
+      "p50_ttft_ms": 155.05444600000828,
+      "p95_ttft_ms": 185.5309259499904,
+      "p50_tpot_ms": 59.097574559055246,
+      "p95_tpot_ms": 59.677212208661274,
+      "p50_e2e_ms": 7646.376598000017,
+      "p95_e2e_ms": 7708.351983000022
+    },
+    {
+      "concurrency": 4,
+      "peak_measured_in_flight": 4,
+      "measurement_complete": true,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "output_tokens_per_second": 67.24803126011594,
+      "throughput_vs_concurrency_1": 3.8446246399843536,
+      "p50_ttft_ms": 182.52200550000452,
+      "p95_ttft_ms": 188.01538595001833,
+      "p50_tpot_ms": 58.78204935433003,
+      "p95_tpot_ms": 59.60823440551147,
+      "p50_e2e_ms": 7636.496785500071,
+      "p95_e2e_ms": 7748.115967850117
+    },
+    {
+      "concurrency": 8,
+      "peak_measured_in_flight": 8,
+      "measurement_complete": true,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "output_tokens_per_second": 134.14853563942657,
+      "throughput_vs_concurrency_1": 7.669380885549353,
+      "p50_ttft_ms": 185.65785049986516,
+      "p95_ttft_ms": 189.9102776999484,
+      "p50_tpot_ms": 58.845992248031834,
+      "p95_tpot_ms": 59.2043628531497,
+      "p50_e2e_ms": 7634.52647500003,
+      "p95_e2e_ms": 7686.016031050041
+    },
+    {
+      "concurrency": 16,
+      "peak_measured_in_flight": 16,
+      "measurement_complete": true,
+      "measured_requests_succeeded": 32,
+      "measured_requests_failed": 0,
+      "output_tokens_per_second": 265.28185340619564,
+      "throughput_vs_concurrency_1": 15.166379313041299,
+      "p50_ttft_ms": 196.73277349988894,
+      "p95_ttft_ms": 206.66597939999744,
+      "p50_tpot_ms": 59.30218286614203,
+      "p95_tpot_ms": 59.444457237402176,
+      "p50_e2e_ms": 7715.651668500072,
+      "p95_e2e_ms": 7746.11167439997
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+precision,latency_ms,measured_tflops,theoretical_tflops,efficiency_percent
+FP32,57.44,19.14,19.5,98.15384615384616
+FP16,4.154,264.67,312,84.8301282051282
+BF16,4.041,272.06,312,87.19871794871796

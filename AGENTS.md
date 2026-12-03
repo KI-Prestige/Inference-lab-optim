@@ -1,0 +1,12 @@
+# Codex instructions — Inference Lab
+
+Read README.md, docs/HANDOFF.md and docs/ROADMAP.md before modifying code. This is a research-to-production inference engineering project, not a generic chatbot. The owner wants hands-on execution and measured performance, not more introductory theory. The target is a reliable, cost-efficient internal Inference as a Service platform for research workloads.
+
+- Keep GPU compute on Colab (standard notebook frontend, native Drive mount); use the Windows PC and Codex for code editing, not as the assumed GPU host. Later deploy on rented Linux GPU servers.
+- The previous CLI A100 hardware experiment is complete; preserve imported measurements, do not fabricate or rerun unnecessarily. New runtime hardware must be identified separately.
+- Run the checkpoint notebook first if it hasn't been run. Never claim that the model was loaded or inference tested until actual logs exist. Verify checkpoint ID, license, quantization configuration, exact revision and backend support before installing or downloading large artifacts. The original official-looking AWQ ID was not verified; the updated notebook uses a documented third-party candidate.
+- Keep Colab's working PyTorch untouched unless a backend requires an isolated environment. Don't mix vLLM and SGLang dependencies without verification. A100 has no native FP8 Tensor Core acceleration; weight-only INT4 is not universally INT4 arithmetic.
+- Every experiment saves its exact source, parameters, model revision, GPU/software configuration, logs, raw and summarized data, and plots to timestamped directories. Preserve partial failures where possible. Back up to Drive; commit code and sanitized small results to private GitHub, never weights or tokens. No automatic uploads without the owner's consent/configuration.
+- Distinguish measured values, estimates and planned work. Separate request latency from aggregate throughput. For comparisons control precision, workload, engine configuration, warm-up, prefix reuse, seed and output token counts. Record quality and latency SLOs alongside throughput.
+- Keep real model execution as the immediate next milestone. Start small (single request, 128 output tokens), then scale workload. Prefer established engine for AWQ if Transformers backend is incompatible; do not silently substitute a different checkpoint or quantization.
+- Use practical scripts and runnable notebooks, clear error messages and reproducible instructions. No fabricated benchmark results, credentials, or remote access assumptions.

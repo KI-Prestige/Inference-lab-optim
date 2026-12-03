@@ -1,0 +1,14 @@
+{
+  "endpoint": "/v1/completions",
+  "arrival_window_seconds": 300,
+  "mean_offered_requests_per_minute": 30,
+  "context_length": 4352,
+  "sequence_limit": 16,
+  "vllm": "0.19.1",
+  "sglang": "0.5.22",
+  "targets": {
+    "ttft_ms": 2000.0,
+    "e2e_ms": 15000.0,
+    "gpu_hourly_usd": null
+  }
+}

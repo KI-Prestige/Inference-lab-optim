@@ -1,0 +1,10 @@
+{
+  "server_ready_seconds": 90.04841313599991,
+  "request_seconds": 4.998490493999952,
+  "input_tokens": 26,
+  "output_tokens": 29,
+  "finish_reason": "stop",
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "vllm": "0.19.1"
+}
