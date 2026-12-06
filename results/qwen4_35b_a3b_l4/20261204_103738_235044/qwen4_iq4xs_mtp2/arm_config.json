@@ -1,0 +1,10 @@
+{
+  "name": "qwen4_iq4xs_mtp2",
+  "label": "Qwen4-35B-A3B UD-IQ4_XS (PLE->CPU, MTP k=2)",
+  "quant": "UD-IQ4_XS",
+  "model_file": "/content/inference-lab/models/unsloth--Qwen4-35B-A3B-GGUF/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "mtp_n_max": 2,
+  "parallel": 8,
+  "ctx_size": 32768,
+  "run_quality": true
+}

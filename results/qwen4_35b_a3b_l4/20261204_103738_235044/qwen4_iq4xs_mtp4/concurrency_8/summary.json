@@ -1,0 +1,43 @@
+{
+  "requests": 16,
+  "succeeded": 16,
+  "failed": 0,
+  "wall_seconds": 28.1574,
+  "total_input_tokens": 5358,
+  "total_output_tokens": 4096,
+  "aggregate_output_tok_s": 145.47,
+  "mean_per_user_decode_tok_s": 20.87,
+  "p50_per_user_decode_tok_s": 20.37,
+  "mean_server_predicted_tok_s": 20.87,
+  "ttft_ms": {
+    "mean": 846.082,
+    "p50": 828.628,
+    "p95": 1276.191,
+    "p99": 1278.544,
+    "max": 1279.132
+  },
+  "tpot_ms": {
+    "mean": 48.433,
+    "p50": 49.113,
+    "p95": 56.3,
+    "p99": 60.238,
+    "max": 61.222
+  },
+  "e2e_ms": {
+    "mean": 13196.669,
+    "p50": 12933.715,
+    "p95": 15628.844,
+    "p99": 16635.349,
+    "max": 16886.975
+  },
+  "itl_ms": {
+    "mean": 48.481,
+    "p50": 0.052,
+    "p95": 139.39,
+    "p99": 300.975,
+    "max": 476.587
+  },
+  "mtp_draft_tokens": 6299,
+  "mtp_accepted_tokens": 2489,
+  "mtp_acceptance_rate": 0.3951
+}

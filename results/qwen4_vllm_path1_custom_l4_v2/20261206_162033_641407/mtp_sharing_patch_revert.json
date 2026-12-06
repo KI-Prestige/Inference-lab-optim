@@ -1,0 +1,16 @@
+{
+  "action": "revert",
+  "vllm_version": "0.35.0rc1.dev358+gb338d2085",
+  "mtp_patched": false,
+  "eagle_utils_patched": false,
+  "upstream_already_has_flag": false,
+  "sha256": {
+    "mtp.py": "57e14866f5dbea00489054c4bd62b1c93b620f13d33bd74bb92b8299cc5b66c0",
+    "eagle_utils.py": "524af010b515daeb11c522bccebee0b376be9c800efa814ac41bd5b121c24968"
+  },
+  "unified_diff": {},
+  "notes": [
+    "reverted mtp.py to stock upstream",
+    "reverted eagle/utils.py to stock upstream"
+  ]
+}

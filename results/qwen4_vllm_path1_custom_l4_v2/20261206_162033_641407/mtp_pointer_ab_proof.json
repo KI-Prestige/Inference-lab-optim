@@ -1,0 +1,20 @@
+{
+  "unpatched_behavior": {
+    "declare_flag": false,
+    "embed_shared": false,
+    "lm_head_shared": true,
+    "target_mib": 64.0,
+    "before_share_mib": 128.0,
+    "after_share_mib": 96.0,
+    "reclaimed_mib": 32.0
+  },
+  "patched_behavior": {
+    "declare_flag": true,
+    "embed_shared": true,
+    "lm_head_shared": true,
+    "target_mib": 64.0,
+    "before_share_mib": 128.0,
+    "after_share_mib": 64.0,
+    "reclaimed_mib": 64.0
+  }
+}

@@ -1,0 +1,929 @@
+{
+  "stage1_long_context": [
+    {
+      "point": "ctx_4k_c1_cold",
+      "context_label": "ctx_4k",
+      "mode": "cold",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 2.2288,
+      "mean_input_tokens": 3316.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 57.43,
+      "mean_per_user_decode_tok_s": 86.79,
+      "p50_per_user_decode_tok_s": 86.79,
+      "ttft_ms": {
+        "mean": 763.9631550000558,
+        "p50": 763.9631550000558,
+        "p95": 763.9631550000558
+      },
+      "tpot_ms": {
+        "mean": 11.522522015747285,
+        "p50": 11.522522015747285,
+        "p95": 11.522522015747285
+      },
+      "e2e_ms": {
+        "mean": 2227.383263999968,
+        "p50": 2227.383263999968,
+        "p95": 2227.383263999968
+      },
+      "itl_ms": {
+        "mean": 11.522522015747285,
+        "p50": 11.529069999937747,
+        "p95": 11.84518779997461,
+        "p99": 12.212395779984035,
+        "max": 12.543789000005745
+      }
+    },
+    {
+      "point": "ctx_4k_c4_cold",
+      "context_label": "ctx_4k",
+      "mode": "cold",
+      "concurrency": 4,
+      "needle_hits": 4,
+      "needle_total": 4,
+      "requests": 4,
+      "succeeded": 4,
+      "failed": 0,
+      "wall_seconds": 5.2133,
+      "mean_input_tokens": 3323.5,
+      "total_output_tokens": 512,
+      "aggregate_output_tok_s": 98.21,
+      "mean_per_user_decode_tok_s": 38.07,
+      "p50_per_user_decode_tok_s": 37.33,
+      "ttft_ms": {
+        "mean": 1728.2996017499954,
+        "p50": 1766.713129999971,
+        "p95": 2490.5646283499836
+      },
+      "tpot_ms": {
+        "mean": 27.141118838582813,
+        "p50": 26.875802468504475,
+        "p95": 33.26707858740136
+      },
+      "e2e_ms": {
+        "mean": 5175.296231999993,
+        "p50": 5180.0269314999805,
+        "p95": 5206.710856650022
+      },
+      "itl_ms": {
+        "mean": 27.141118838582813,
+        "p50": 20.71803500001579,
+        "p95": 22.437367750006842,
+        "p99": 374.37154915004953,
+        "max": 399.7541180000326
+      }
+    },
+    {
+      "point": "ctx_4k_c1_warm_apc",
+      "context_label": "ctx_4k",
+      "mode": "warm_apc",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 1.5403,
+      "mean_input_tokens": 3317.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 83.1,
+      "mean_per_user_decode_tok_s": 86.82,
+      "p50_per_user_decode_tok_s": 86.82,
+      "ttft_ms": {
+        "mean": 76.01143099998353,
+        "p50": 76.01143099998353,
+        "p95": 76.01143099998353
+      },
+      "tpot_ms": {
+        "mean": 11.518265196850805,
+        "p50": 11.518265196850805,
+        "p95": 11.518265196850805
+      },
+      "e2e_ms": {
+        "mean": 1538.899086000015,
+        "p50": 1538.899086000015,
+        "p95": 1538.899086000015
+      },
+      "itl_ms": {
+        "mean": 11.518265196850805,
+        "p50": 11.539167000023554,
+        "p95": 11.797456099941428,
+        "p99": 11.83938870002521,
+        "max": 12.002707000078772
+      }
+    },
+    {
+      "point": "ctx_8k_c1_cold",
+      "context_label": "ctx_8k",
+      "mode": "cold",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 3.0231,
+      "mean_input_tokens": 6548.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 42.34,
+      "mean_per_user_decode_tok_s": 81.68,
+      "p50_per_user_decode_tok_s": 81.68,
+      "ttft_ms": {
+        "mean": 1466.232548999983,
+        "p50": 1466.232548999983,
+        "p95": 1466.232548999983
+      },
+      "tpot_ms": {
+        "mean": 12.242830251968522,
+        "p50": 12.242830251968522,
+        "p95": 12.242830251968522
+      },
+      "e2e_ms": {
+        "mean": 3021.130964000008,
+        "p50": 3021.130964000008,
+        "p95": 3021.130964000008
+      },
+      "itl_ms": {
+        "mean": 12.242830251968522,
+        "p50": 12.262298999985433,
+        "p95": 12.594744300054117,
+        "p99": 12.970089080029084,
+        "max": 13.426610000010442
+      }
+    },
+    {
+      "point": "ctx_8k_c4_cold",
+      "context_label": "ctx_8k",
+      "mode": "cold",
+      "concurrency": 4,
+      "needle_hits": 4,
+      "needle_total": 4,
+      "requests": 4,
+      "succeeded": 4,
+      "failed": 0,
+      "wall_seconds": 8.7458,
+      "mean_input_tokens": 6550.8,
+      "total_output_tokens": 512,
+      "aggregate_output_tok_s": 58.54,
+      "mean_per_user_decode_tok_s": 28.68,
+      "p50_per_user_decode_tok_s": 26.5,
+      "ttft_ms": {
+        "mean": 3790.729174249975,
+        "p50": 3799.819035999974,
+        "p95": 5598.931516349972
+      },
+      "tpot_ms": {
+        "mean": 38.437731074803494,
+        "p50": 38.426051779527995,
+        "p95": 52.184751523228705
+      },
+      "e2e_ms": {
+        "mean": 8672.407567749986,
+        "p50": 8680.012120000016,
+        "p95": 8736.796100649965
+      },
+      "itl_ms": {
+        "mean": 38.437731074803494,
+        "p50": 23.640552499955447,
+        "p95": 25.604894049996574,
+        "p99": 474.7613571699889,
+        "max": 491.8017100000043
+      }
+    },
+    {
+      "point": "ctx_8k_c1_warm_apc",
+      "context_label": "ctx_8k",
+      "mode": "warm_apc",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 1.6464,
+      "mean_input_tokens": 6549.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 77.75,
+      "mean_per_user_decode_tok_s": 81.72,
+      "p50_per_user_decode_tok_s": 81.72,
+      "ttft_ms": {
+        "mean": 90.55516000000807,
+        "p50": 90.55516000000807,
+        "p95": 90.55516000000807
+      },
+      "tpot_ms": {
+        "mean": 12.236279984251706,
+        "p50": 12.236279984251706,
+        "p95": 12.236279984251706
+      },
+      "e2e_ms": {
+        "mean": 1644.637074000002,
+        "p50": 1644.637074000002,
+        "p95": 1644.637074000002
+      },
+      "itl_ms": {
+        "mean": 12.236279984251706,
+        "p50": 12.253274999920905,
+        "p95": 12.551779700004317,
+        "p99": 12.710337700023047,
+        "max": 12.859499000001051
+      }
+    },
+    {
+      "point": "ctx_16k_c1_cold",
+      "context_label": "ctx_16k",
+      "mode": "cold",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 5.5695,
+      "mean_input_tokens": 13465.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 22.98,
+      "mean_per_user_decode_tok_s": 72.91,
+      "p50_per_user_decode_tok_s": 72.91,
+      "ttft_ms": {
+        "mean": 3822.8747109999404,
+        "p50": 3822.8747109999404,
+        "p95": 3822.8747109999404
+      },
+      "tpot_ms": {
+        "mean": 13.716198433070796,
+        "p50": 13.716198433070796,
+        "p95": 13.716198433070796
+      },
+      "e2e_ms": {
+        "mean": 5564.888426999914,
+        "p50": 5564.888426999914,
+        "p95": 5564.888426999914
+      },
+      "itl_ms": {
+        "mean": 13.716198433070796,
+        "p50": 13.756072999967728,
+        "p95": 14.070879099938338,
+        "p99": 14.158956759990815,
+        "max": 14.94272499996896
+      }
+    },
+    {
+      "point": "ctx_16k_c2_cold",
+      "context_label": "ctx_16k",
+      "mode": "cold",
+      "concurrency": 2,
+      "needle_hits": 2,
+      "needle_total": 2,
+      "requests": 2,
+      "succeeded": 2,
+      "failed": 0,
+      "wall_seconds": 10.1643,
+      "mean_input_tokens": 13462.5,
+      "total_output_tokens": 256,
+      "aggregate_output_tok_s": 25.19,
+      "mean_per_user_decode_tok_s": 35.93,
+      "p50_per_user_decode_tok_s": 35.93,
+      "ttft_ms": {
+        "mean": 5823.602287000029,
+        "p50": 5823.602287000029,
+        "p95": 7485.295919200057
+      },
+      "tpot_ms": {
+        "mean": 33.77079809842561,
+        "p50": 33.77079809842561,
+        "p95": 46.51686338937085
+      },
+      "e2e_ms": {
+        "mean": 10112.567062000096,
+        "p50": 10112.567062000096,
+        "p95": 10155.502858900098
+      },
+      "itl_ms": {
+        "mean": 33.77079809842561,
+        "p50": 20.058723999966332,
+        "p95": 20.90030370006275,
+        "p99": 582.4638754100158,
+        "max": 765.2266220000001
+      }
+    },
+    {
+      "point": "ctx_16k_c1_warm_apc",
+      "context_label": "ctx_16k",
+      "mode": "warm_apc",
+      "concurrency": 1,
+      "needle_hits": 1,
+      "needle_total": 1,
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 1.859,
+      "mean_input_tokens": 13466.0,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 68.86,
+      "mean_per_user_decode_tok_s": 73.09,
+      "p50_per_user_decode_tok_s": 73.09,
+      "ttft_ms": {
+        "mean": 116.83009899991248,
+        "p50": 116.83009899991248,
+        "p95": 116.83009899991248
+      },
+      "tpot_ms": {
+        "mean": 13.681094299212468,
+        "p50": 13.681094299212468,
+        "p95": 13.681094299212468
+      },
+      "e2e_ms": {
+        "mean": 1854.3839679999792,
+        "p50": 1854.3839679999792,
+        "p95": 1854.3839679999792
+      },
+      "itl_ms": {
+        "mean": 13.681094299212468,
+        "p50": 13.71803799997906,
+        "p95": 14.063840699952834,
+        "p99": 14.22446007996541,
+        "max": 14.252819000034833
+      }
+    }
+  ],
+  "stage2_kv_offload": {
+    "gpu_only_apc": {
+      "status": "ok",
+      "kv_cache_tokens": 75328,
+      "num_docs": 12,
+      "doc_tokens_target": 8000,
+      "recheck_docs": 3,
+      "pass1_cold_fill": {
+        "requests": 12,
+        "succeeded": 12,
+        "failed": 0,
+        "wall_seconds": 21.0404,
+        "mean_input_tokens": 6520.8,
+        "total_output_tokens": 288,
+        "aggregate_output_tok_s": 13.69,
+        "mean_per_user_decode_tok_s": 82.07,
+        "p50_per_user_decode_tok_s": 82.0,
+        "ttft_ms": {
+          "mean": 1471.72913833334,
+          "p50": 1472.2617850000006,
+          "p95": 1477.9997620000643
+        },
+        "tpot_ms": {
+          "mean": 12.185494706520505,
+          "p50": 12.194721369563348,
+          "p95": 12.21255372391135
+        },
+        "e2e_ms": {
+          "mean": 1752.065155583324,
+          "p50": 1752.8092529999526,
+          "p95": 1758.9511275000177
+        },
+        "itl_ms": {
+          "mean": 12.185494706520505,
+          "p50": 12.21766750001052,
+          "p95": 12.996127750056985,
+          "p99": 13.202141749985685,
+          "max": 13.343324999937067
+        }
+      },
+      "pass2_evicted_requery": {
+        "requests": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "wall_seconds": 3.3905,
+        "mean_input_tokens": 6528.3,
+        "total_output_tokens": 72,
+        "aggregate_output_tok_s": 21.24,
+        "mean_per_user_decode_tok_s": 82.08,
+        "p50_per_user_decode_tok_s": 82.11,
+        "ttft_ms": {
+          "mean": 848.413073666696,
+          "p50": 849.6132490000718,
+          "p95": 852.6295936000338
+        },
+        "tpot_ms": {
+          "mean": 12.183047000001128,
+          "p50": 12.179109434782731,
+          "p95": 12.19433344347823
+        },
+        "e2e_ms": {
+          "mean": 1128.671352000045,
+          "p50": 1130.1646310000706,
+          "p95": 1132.8476300000261
+        },
+        "itl_ms": {
+          "mean": 12.183047000001128,
+          "p50": 12.277433000008386,
+          "p95": 12.892433200022424,
+          "p99": 13.159302719959669,
+          "max": 13.161475999936556
+        }
+      },
+      "cold_early_docs_mean_ttft_ms": 1475.2,
+      "requery_evicted_mean_ttft_ms": 848.41,
+      "ttft_speedup_ratio": 1.739
+    },
+    "cpu_offload_apc": {
+      "status": "failed",
+      "error": "vLLM exited with code 1. Full log: /content/inference-lab/results/long_context_quality_l4/20261204_132210_206987/stage2_kv_offload/cpu_offload_apc/server.log\nEngineCore root-cause excerpt:\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ^\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py\", line 124, in __init__\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     kv_cache_config = self._initialize_kv_caches(vllm_config)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     return func(*args, **kwargs)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py\", line 280, in _initialize_kv_caches\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     self.model_executor.initialize_from_config(kv_cache_configs)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/executor/abstract.py\", line 117, in initialize_from_config\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     self.collective_rpc(\"initialize_from_config\", args=(kv_cache_configs,))\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/executor/uniproc_executor.py\", line 80, in collective_rpc\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     result = run_method(self.driver_worker, method, args, kwargs)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/serial_utils.py\", line 510, in run_method\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     return func(*args, **kwargs)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/worker/worker_base.py\", line 306, in initialize_from_config\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     self.worker.initialize_from_config(kv_cache_config)  # type: ignore\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     return func(*args, **kwargs)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/worker/gpu_worker.py\", line 527, in initialize_from_config\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ensure_kv_transfer_initialized(self.vllm_config, kv_cache_config)\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/distributed/kv_transfer/kv_transfer_state.py\", line 67, in ensure_kv_transfer_initialized\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     _KV_CONNECTOR_AGENT = KVConnectorFactory.create_connector(\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]         config=vllm_config,\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]         role=KVConnectorRole.WORKER,\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]         kv_cache_config=kv_cache_config,\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     )\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py\", line 59, in create_connector\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     raise ValueError(\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     ...<2 lines>...\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108]     )\n(EngineCore pid=5210) ERROR 12-04 13:37:11 [core.py:1108] ValueError: Connector OffloadingConnector does not support HMA but HMA is enabled. Please set `--disable-hybrid-kv-cache-manager`.\n(EngineCore pid=5210) ValueError: Connector OffloadingConnector does not support HMA but HMA is enabled. Please set `--disable-hybrid-kv-cache-manager`.\n\nTail of server.log:\n(APIServer pid=5137)     ...<6 lines>...\n(APIServer pid=5137)         client_index=client_index,\n(APIServer pid=5137)     )\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 225, in from_vllm_config\n(APIServer pid=5137)     return cls(\n(APIServer pid=5137)         vllm_config=vllm_config,\n(APIServer pid=5137)     ...<9 lines>...\n(APIServer pid=5137)         client_index=client_index,\n(APIServer pid=5137)     )\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py\", line 154, in __init__\n(APIServer pid=5137)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=5137)                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=5137)         vllm_config=vllm_config,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     ...<4 lines>...\n(APIServer pid=5137)         client_index=client_index,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     )\n(APIServer pid=5137)     ^\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=5137)     return func(*args, **kwargs)\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 130, in make_async_mp_client\n(APIServer pid=5137)     return AsyncMPClient(*client_args)\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=5137)     return func(*args, **kwargs)\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 887, in __init__\n(APIServer pid=5137)     super().__init__(\n(APIServer pid=5137)     ~~~~~~~~~~~~~~~~^\n(APIServer pid=5137)         asyncio_mode=True,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     ...<3 lines>...\n(APIServer pid=5137)         client_addresses=client_addresses,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     )\n(APIServer pid=5137)     ^\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py\", line 535, in __init__\n(APIServer pid=5137)     with launch_core_engines(\n(APIServer pid=5137)          ~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=5137)         vllm_config, executor_class, log_stats, addresses\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     ) as (engine_manager, coordinator, addresses, tensor_queue):\n(APIServer pid=5137)     ^\n(APIServer pid=5137)   File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n(APIServer pid=5137)     next(self.gen)\n(APIServer pid=5137)     ~~~~^^^^^^^^^^\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 998, in launch_core_engines\n(APIServer pid=5137)     wait_for_engine_startup(\n(APIServer pid=5137)     ~~~~~~~~~~~~~~~~~~~~~~~^\n(APIServer pid=5137)         handshake_socket,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     ...<6 lines>...\n(APIServer pid=5137)         coordinator.proc if coordinator else None,\n(APIServer pid=5137)         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=5137)     )\n(APIServer pid=5137)     ^\n(APIServer pid=5137)   File \"/content/inference-lab/.venv-vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1057, in wait_for_engine_startup\n(APIServer pid=5137)     raise RuntimeError(\n(APIServer pid=5137)     ...<3 lines>...\n(APIServer pid=5137)     )\n(APIServer pid=5137) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    }
+  },
+  "stage3_quality": {
+    "fp8_kv": {
+      "passed": 23,
+      "total": 24,
+      "pass_rate": 0.9583,
+      "by_category": {
+        "code": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0
+        },
+        "math": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875
+        },
+        "json": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 1.0
+        },
+        "niah": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 1.0
+        }
+      },
+      "tasks": [
+        {
+          "id": "code_is_prime",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 45,
+          "output_tokens": 108,
+          "ttft_ms": 58.51510100001178
+        },
+        {
+          "id": "code_merge_intervals",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 57,
+          "output_tokens": 131,
+          "ttft_ms": 65.77597000000424
+        },
+        {
+          "id": "code_rle_encode",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 49,
+          "output_tokens": 107,
+          "ttft_ms": 61.847389999911684
+        },
+        {
+          "id": "code_sliding_max",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 56,
+          "output_tokens": 170,
+          "ttft_ms": 57.663232999971115
+        },
+        {
+          "id": "code_topo_sort",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 77,
+          "output_tokens": 163,
+          "ttft_ms": 65.36232400003428
+        },
+        {
+          "id": "code_lis_length",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 48,
+          "output_tokens": 84,
+          "ttft_ms": 54.90438100002848
+        },
+        {
+          "id": "code_kv_bytes",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 68,
+          "output_tokens": 48,
+          "ttft_ms": 63.85423000006085
+        },
+        {
+          "id": "code_balanced_brackets",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 55,
+          "output_tokens": 82,
+          "ttft_ms": 59.34618599997066
+        },
+        {
+          "id": "math_kv_fp8",
+          "category": "math",
+          "passed": false,
+          "detail": "parsed=512 expected=49152",
+          "input_tokens": 69,
+          "output_tokens": 293,
+          "ttft_ms": 64.98086900000999
+        },
+        {
+          "id": "math_kv_slots",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=85333 expected=85333",
+          "input_tokens": 71,
+          "output_tokens": 212,
+          "ttft_ms": 70.53005700004178
+        },
+        {
+          "id": "math_roofline",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=150 expected=150",
+          "input_tokens": 61,
+          "output_tokens": 195,
+          "ttft_ms": 65.54681099999016
+        },
+        {
+          "id": "math_workday_cost",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=165 expected=165",
+          "input_tokens": 61,
+          "output_tokens": 82,
+          "ttft_ms": 63.58652699998402
+        },
+        {
+          "id": "math_modular",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=52 expected=52",
+          "input_tokens": 46,
+          "output_tokens": 251,
+          "ttft_ms": 59.09996799994133
+        },
+        {
+          "id": "math_combinatorics",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=220 expected=220",
+          "input_tokens": 41,
+          "output_tokens": 138,
+          "ttft_ms": 58.08334099992862
+        },
+        {
+          "id": "math_tokens_budget",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=720000 expected=720000",
+          "input_tokens": 63,
+          "output_tokens": 136,
+          "ttft_ms": 63.95264799994038
+        },
+        {
+          "id": "math_recurrence",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=37 expected=37",
+          "input_tokens": 73,
+          "output_tokens": 325,
+          "ttft_ms": 66.29246800002875
+        },
+        {
+          "id": "json_gpu_spec",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 74,
+          "output_tokens": 43,
+          "ttft_ms": 64.70865400001458
+        },
+        {
+          "id": "json_slo_policy",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 76,
+          "output_tokens": 53,
+          "ttft_ms": 66.71571099991525
+        },
+        {
+          "id": "json_moe_params",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 62,
+          "output_tokens": 39,
+          "ttft_ms": 64.07838500001617
+        },
+        {
+          "id": "json_rate_limits",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 63,
+          "output_tokens": 40,
+          "ttft_ms": 62.051047999943876
+        },
+        {
+          "id": "niah_8k_early",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 6538,
+          "output_tokens": 11,
+          "ttft_ms": 1497.4597189999486
+        },
+        {
+          "id": "niah_8k_late",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 6565,
+          "output_tokens": 11,
+          "ttft_ms": 1484.8626130000184
+        },
+        {
+          "id": "niah_16k_mid",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 13345,
+          "output_tokens": 13,
+          "ttft_ms": 3732.522357999983
+        },
+        {
+          "id": "niah_16k_late",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 13395,
+          "output_tokens": 12,
+          "ttft_ms": 3746.2052869999525
+        }
+      ]
+    },
+    "fp16_kv": {
+      "passed": 23,
+      "total": 24,
+      "pass_rate": 0.9583,
+      "by_category": {
+        "code": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0
+        },
+        "math": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875
+        },
+        "json": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 1.0
+        },
+        "niah": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 1.0
+        }
+      },
+      "tasks": [
+        {
+          "id": "code_is_prime",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 45,
+          "output_tokens": 108,
+          "ttft_ms": 55.77084199990168
+        },
+        {
+          "id": "code_merge_intervals",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 57,
+          "output_tokens": 131,
+          "ttft_ms": 65.43832900001689
+        },
+        {
+          "id": "code_rle_encode",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 49,
+          "output_tokens": 107,
+          "ttft_ms": 61.363557999811746
+        },
+        {
+          "id": "code_sliding_max",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 56,
+          "output_tokens": 147,
+          "ttft_ms": 57.55486599991855
+        },
+        {
+          "id": "code_topo_sort",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 77,
+          "output_tokens": 192,
+          "ttft_ms": 80.89596600007098
+        },
+        {
+          "id": "code_lis_length",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 48,
+          "output_tokens": 85,
+          "ttft_ms": 179.12546100001236
+        },
+        {
+          "id": "code_kv_bytes",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 68,
+          "output_tokens": 48,
+          "ttft_ms": 63.96288799987815
+        },
+        {
+          "id": "code_balanced_brackets",
+          "category": "code",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 55,
+          "output_tokens": 82,
+          "ttft_ms": 58.17114199999196
+        },
+        {
+          "id": "math_kv_fp8",
+          "category": "math",
+          "passed": false,
+          "detail": "parsed=1024 expected=49152",
+          "input_tokens": 69,
+          "output_tokens": 372,
+          "ttft_ms": 63.88012599995818
+        },
+        {
+          "id": "math_kv_slots",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=85333 expected=85333",
+          "input_tokens": 71,
+          "output_tokens": 210,
+          "ttft_ms": 65.05267000011372
+        },
+        {
+          "id": "math_roofline",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=150 expected=150",
+          "input_tokens": 61,
+          "output_tokens": 197,
+          "ttft_ms": 66.02503299995988
+        },
+        {
+          "id": "math_workday_cost",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=165 expected=165",
+          "input_tokens": 61,
+          "output_tokens": 154,
+          "ttft_ms": 63.57430600019143
+        },
+        {
+          "id": "math_modular",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=52 expected=52",
+          "input_tokens": 46,
+          "output_tokens": 251,
+          "ttft_ms": 56.86821099993722
+        },
+        {
+          "id": "math_combinatorics",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=220 expected=220",
+          "input_tokens": 41,
+          "output_tokens": 151,
+          "ttft_ms": 57.61816199992609
+        },
+        {
+          "id": "math_tokens_budget",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=720000 expected=720000",
+          "input_tokens": 63,
+          "output_tokens": 136,
+          "ttft_ms": 63.12933399999565
+        },
+        {
+          "id": "math_recurrence",
+          "category": "math",
+          "passed": true,
+          "detail": "parsed=37 expected=37",
+          "input_tokens": 73,
+          "output_tokens": 325,
+          "ttft_ms": 65.68348199994034
+        },
+        {
+          "id": "json_gpu_spec",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 74,
+          "output_tokens": 43,
+          "ttft_ms": 63.88042300000052
+        },
+        {
+          "id": "json_slo_policy",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 76,
+          "output_tokens": 53,
+          "ttft_ms": 66.21755499986648
+        },
+        {
+          "id": "json_moe_params",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 62,
+          "output_tokens": 39,
+          "ttft_ms": 63.00507600008132
+        },
+        {
+          "id": "json_rate_limits",
+          "category": "json",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 63,
+          "output_tokens": 40,
+          "ttft_ms": 61.203965000004246
+        },
+        {
+          "id": "niah_8k_early",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 6538,
+          "output_tokens": 11,
+          "ttft_ms": 1484.4635599999947
+        },
+        {
+          "id": "niah_8k_late",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 6565,
+          "output_tokens": 11,
+          "ttft_ms": 1473.2150199999978
+        },
+        {
+          "id": "niah_16k_mid",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 13345,
+          "output_tokens": 13,
+          "ttft_ms": 3624.5121370000106
+        },
+        {
+          "id": "niah_16k_late",
+          "category": "niah",
+          "passed": true,
+          "detail": "ok",
+          "input_tokens": 13395,
+          "output_tokens": 12,
+          "ttft_ms": 3639.9155330000212
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+workload,rank,category,count,total_ms,share_pct,mean_us,name
+solo_decode_c1,1,moe_awq_marlin_gemm,6144,291.0406,41.03,47.37,"void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 1, 8, 4, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, i"
+solo_decode_c1,2,dense_linear_gemm,64,156.1717,22.02,2440.18,"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorSt"
+solo_decode_c1,3,dense_linear_gemm,6048,138.8712,19.58,22.96,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*"
+solo_decode_c1,4,attention_kv_cache,3024,27.8625,3.93,9.21,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 2u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8_"
+solo_decode_c1,5,moe_routing_permute,3072,12.6273,1.78,4.11,"void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __half, (vllm::moe::ScoringFunc)0>(__half const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*)"
+solo_decode_c1,6,dense_linear_gemm,3024,12.456,1.76,4.12,"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorSt"
+solo_decode_c1,7,moe_routing_permute,3072,11.3006,1.59,3.68,"void vllm::moe::moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int*, int, int, int, int, unsigned long, int*, int, int, bool)"
+solo_decode_c1,8,norm_rope_elementwise,3072,9.6509,1.36,3.14,"void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::func_wrapper_t<c10::Half, at::native::sum_functor<c10::Half, float, c10::Half>::operator()(at::Te"
+solo_decode_c1,9,attention_kv_cache,3072,8.1277,1.15,2.65,"void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned char, (vllm::Fp8KVCacheDataType)1>(unsigned short const*, unsigned short const*, unsigned char*, unsigned char*, "
+solo_decode_c1,10,dense_linear_gemm,3008,6.1538,0.87,2.05,triton_red_fused__to_copy_add_marlin_gemm_mean_mul_pow_rsqrt_1
+solo_decode_c1,11,other_cuda_kernels,3072,5.6769,0.8,1.85,triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+solo_decode_c1,12,norm_rope_elementwise,3072,4.9785,0.7,1.62,"void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&)), true, t"
+solo_decode_c1,13,attention_kv_cache,3024,4.9292,0.69,1.63,"void flashinfer::PersistentVariableLengthMergeStatesKernel<8u, 16u, 8u, 4u, __half, __half, int>(__half*, float*, int*, __half*, float*, unsigned int, unsigned int*, unsigned int)"
+solo_decode_c1,14,other_cuda_kernels,3008,4.3569,0.61,1.45,triton_poi_fused_3
+solo_decode_c1,15,other_cuda_kernels,3072,4.0368,0.57,1.31,"void vllm::moe::count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, int*, unsigned long, int, int, int, bool)"
+solo_decode_c1,16,other_cuda_kernels,3008,3.7944,0.53,1.26,triton_red_fused_2
+solo_decode_c1,17,dense_linear_gemm,48,1.5277,0.22,31.83,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 3, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 cons"
+solo_decode_c1,18,dense_linear_gemm,48,1.1476,0.16,23.91,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 3, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const"
+solo_decode_c1,19,attention_kv_cache,48,0.6245,0.09,13.01,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8"
+solo_decode_c1,20,memcpy_memset_comm,643,0.5088,0.07,0.79,Memcpy HtoD (Pinned -> Device)
+solo_decode_c1,21,norm_rope_elementwise,64,0.4953,0.07,7.74,"void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float"
+solo_decode_c1,22,norm_rope_elementwise,64,0.2832,0.04,4.42,"void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long"
+solo_decode_c1,23,norm_rope_elementwise,128,0.258,0.04,2.02,void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lamb
+solo_decode_c1,24,dense_linear_gemm,48,0.2312,0.03,4.82,void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x2_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_128x2_tn_align8::Params)
+solo_decode_c1,25,memcpy_memset_comm,191,0.2196,0.03,1.15,Memcpy DtoD (Device -> Device)
+batched_decode_c8,1,moe_awq_marlin_gemm,6144,1204.8725,69.36,196.11,"void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 1, 8, 4, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, i"
+batched_decode_c8,2,dense_linear_gemm,3088,174.1941,10.03,56.41,void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)
+batched_decode_c8,3,dense_linear_gemm,6144,145.6756,8.39,23.71,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*"
+batched_decode_c8,4,moe_awq_marlin_gemm,96,52.4844,3.02,546.71,"void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 1, 8, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, "
+batched_decode_c8,5,attention_kv_cache,3072,40.2172,2.32,13.09,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 2u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8_"
+batched_decode_c8,6,moe_routing_permute,3120,16.4195,0.95,5.26,"void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __half, (vllm::moe::ScoringFunc)0>(__half const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*)"
+batched_decode_c8,7,norm_rope_elementwise,3120,13.5082,0.78,4.33,"void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::func_wrapper_t<c10::Half, at::native::sum_functor<c10::Half, float, c10::Half>::operator()(at::Te"
+batched_decode_c8,8,moe_routing_permute,3120,12.8123,0.74,4.11,"void vllm::moe::moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int*, int, int, int, int, unsigned long, int*, int, int, bool)"
+batched_decode_c8,9,attention_kv_cache,3120,9.3824,0.54,3.01,"void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned char, (vllm::Fp8KVCacheDataType)1>(unsigned short const*, unsigned short const*, unsigned char*, unsigned char*, "
+batched_decode_c8,10,dense_linear_gemm,3055,8.56,0.49,2.8,triton_red_fused__to_copy_add_marlin_gemm_mean_mul_pow_rsqrt_1
+batched_decode_c8,11,other_cuda_kernels,3120,7.6671,0.44,2.46,triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+batched_decode_c8,12,norm_rope_elementwise,3120,7.5064,0.43,2.41,"void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&)), true, t"
+batched_decode_c8,13,attention_kv_cache,3024,6.5052,0.37,2.15,"void flashinfer::PersistentVariableLengthMergeStatesKernel<8u, 16u, 8u, 4u, __half, __half, int>(__half*, float*, int*, __half*, float*, unsigned int, unsigned int*, unsigned int)"
+batched_decode_c8,14,dense_linear_gemm,96,6.0901,0.35,63.44,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 cons"
+batched_decode_c8,15,other_cuda_kernels,3055,5.5548,0.32,1.82,triton_poi_fused_3
+batched_decode_c8,16,dense_linear_gemm,3024,5.149,0.3,1.7,"void cublasLt::splitKreduce_kernel<32, 16, int, __half, __half, float, __half, false, __half, __half, __half, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __half"
+batched_decode_c8,17,other_cuda_kernels,3120,4.6437,0.27,1.49,"void vllm::moe::count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, int*, unsigned long, int, int, int, bool)"
+batched_decode_c8,18,other_cuda_kernels,3055,4.6147,0.27,1.51,triton_red_fused_2
+batched_decode_c8,19,dense_linear_gemm,1,2.4388,0.14,2438.78,"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorSt"
+batched_decode_c8,20,dense_linear_gemm,96,1.1325,0.07,11.8,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const"
+batched_decode_c8,21,attention_kv_cache,48,1.0281,0.06,21.42,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 64u, 1u, 8u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8_"
+batched_decode_c8,22,norm_rope_elementwise,65,0.895,0.05,13.77,void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lamb
+batched_decode_c8,23,norm_rope_elementwise,65,0.8678,0.05,13.35,"void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float"
+batched_decode_c8,24,attention_kv_cache,48,0.7381,0.04,15.38,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8"
+batched_decode_c8,25,dense_linear_gemm,48,0.6145,0.04,12.8,void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8::Params)
+prefill_4096_c1,1,moe_awq_marlin_gemm,192,335.245,46.4,1746.07,"void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*,"
+prefill_4096_c1,2,attention_kv_cache,96,145.6951,20.16,1517.66,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8"
+prefill_4096_c1,3,dense_linear_gemm,288,113.8296,15.75,395.24,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 cons"
+prefill_4096_c1,4,norm_rope_elementwise,240,28.8097,3.99,120.04,"void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::func_wrapper_t<c10::Half, at::native::sum_functor<c10::Half, float, c10::Half>::operator()(at::Te"
+prefill_4096_c1,5,norm_rope_elementwise,240,22.3418,3.09,93.09,"void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&)), true, t"
+prefill_4096_c1,6,moe_awq_marlin_gemm,288,12.7753,1.77,44.36,"void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 1, 8, 4, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, i"
+prefill_4096_c1,7,dense_linear_gemm,5,12.2183,1.69,2443.66,"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorSt"
+prefill_4096_c1,8,dense_linear_gemm,235,9.4383,1.31,40.16,triton_red_fused__to_copy_add_marlin_gemm_mean_mul_pow_rsqrt_1
+prefill_4096_c1,9,dense_linear_gemm,288,7.2588,1.0,25.2,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*"
+prefill_4096_c1,10,attention_kv_cache,240,5.715,0.79,23.81,"void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned char, (vllm::Fp8KVCacheDataType)1>(unsigned short const*, unsigned short const*, unsigned char*, unsigned char*, "
+prefill_4096_c1,11,other_cuda_kernels,235,5.4146,0.75,23.04,triton_poi_fused_3
+prefill_4096_c1,12,other_cuda_kernels,240,5.1027,0.71,21.26,triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+prefill_4096_c1,13,attention_kv_cache,144,4.4159,0.61,30.67,"void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 2u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8_"
+prefill_4096_c1,14,other_cuda_kernels,235,2.7237,0.38,11.59,triton_red_fused_2
+prefill_4096_c1,15,moe_routing_permute,240,1.9381,0.27,8.08,"void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __half, (vllm::moe::ScoringFunc)0>(__half const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*)"
+prefill_4096_c1,16,dense_linear_gemm,48,1.8906,0.26,39.39,ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_32x6_tn
+prefill_4096_c1,17,moe_routing_permute,240,1.7004,0.24,7.09,"void vllm::moe::moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int*, int, int, int, int, unsigned long, int*, int, int, bool)"
+prefill_4096_c1,18,dense_linear_gemm,96,1.5626,0.22,16.28,"void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const"
+prefill_4096_c1,19,dense_linear_gemm,48,1.2582,0.17,26.21,ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64x5_tn
+prefill_4096_c1,20,other_cuda_kernels,240,1.1402,0.16,4.75,"void vllm::moe::count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, int*, unsigned long, int, int, int, bool)"
+prefill_4096_c1,21,dense_linear_gemm,144,0.7148,0.1,4.96,"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorSt"
+prefill_4096_c1,22,attention_kv_cache,144,0.6007,0.08,4.17,"void flashinfer::PersistentVariableLengthMergeStatesKernel<8u, 16u, 8u, 4u, __half, __half, int>(__half*, float*, int*, __half*, float*, unsigned int, unsigned int*, unsigned int)"
+prefill_4096_c1,23,other_cuda_kernels,5,0.1794,0.02,35.88,triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_1
+prefill_4096_c1,24,other_cuda_kernels,5,0.1196,0.02,23.93,triton_poi_fused_2
+prefill_4096_c1,25,other_cuda_kernels,5,0.0633,0.01,12.66,triton_red_fused_1

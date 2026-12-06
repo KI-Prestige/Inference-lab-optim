@@ -1,0 +1,8 @@
+{
+  "tag": "b12977",
+  "server_bin": "/content/inference-lab/.llama-cpp-b12977/llama-b12977/llama-server",
+  "lib_dirs": [
+    "/content/inference-lab/.llama-cpp-b12977/cudart-llama-b12977-bin-ubuntu-cuda-12.8-x64",
+    "/content/inference-lab/.llama-cpp-b12977/llama-b12977"
+  ]
+}

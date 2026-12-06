@@ -1,0 +1,12 @@
+{
+  "model_id": "ELVISIO/Qwen3-30B-A3B-AWQ",
+  "revision": "834359b0faf39073052b60d5775f1134cd2ed494",
+  "vllm": "0.19.1",
+  "max_model_len": 16896,
+  "max_num_seqs": 32,
+  "gpu_memory_utilization": 0.9,
+  "offload_size_gib": 8,
+  "skip_sweep": false,
+  "skip_offload": false,
+  "skip_fp16_quality": false
+}

@@ -1,0 +1,11 @@
+{
+  "name": "vllm_qwen4_base",
+  "label": "Qwen4-35B-A3B vLLM (W4A16-g128, FP8-PLE, no MTP)",
+  "model_path": "/content/inference-lab/models/custom--Qwen4-35B-A3B-W4A16-g128-L4",
+  "kv_cache_dtype": "fp8",
+  "gpu_memory_utilization": 0.94,
+  "cpu_offload_gb": 0.0,
+  "max_num_seqs": 16,
+  "mtp_tokens": 0,
+  "run_quality": true
+}

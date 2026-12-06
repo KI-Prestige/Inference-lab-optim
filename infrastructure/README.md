@@ -5,16 +5,23 @@ Reproducible deployment templates for one NVIDIA L4 (24 GB) Linux server running
 - **Gateway:** `gateway.server` on port `8080` (auth, quotas, `enable_thinking=False` default policy, SQLite usage ledger, `/metrics`).
 - **Observability:** Prometheus (`127.0.0.1:9090`) + Grafana (`127.0.0.1:3000`).
 
-## Option A — Docker Compose (recommended on rented Linux L4)
+## Option A — Docker Compose + Automatic TLS (recommended on rented Linux L4)
 
 1. Verify and place the pinned checkpoint on local SSD (`MODEL_HOST_DIR`).
-2. Create `gateway/pilot_config.json` from `gateway/pilot_config.example.json` (set `upstream_url` to `http://vllm:8000` for Docker Compose networking and replace placeholder `key_sha256` hashes).
-3. Export `MODEL_HOST_DIR` and `GRAFANA_ADMIN_PASSWORD`, then run:
+2. Provision hashed API keys with the stdlib CLI (`gateway/keys_cli.py`) — never commit plaintext keys:
+   ```bash
+   python3 -m gateway.keys_cli init --config gateway/pilot_config.json --upstream-url http://vllm:8000
+   python3 -m gateway.keys_cli add-user --config gateway/pilot_config.json --user-id researcher-1 --team research
+   python3 -m gateway.keys_cli validate --config gateway/pilot_config.json
+   ```
+3. Export `MODEL_HOST_DIR`, `INFERENCE_DOMAIN`, and `GRAFANA_ADMIN_PASSWORD`, then run with the Caddy TLS overlay (`Caddyfile` + `docker-compose.tls.yml`, which flushes SSE immediately and blocks external `/metrics`):
 
 ```bash
 cd infrastructure
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d --build
 ```
+
+For full firewall, checkpoint SHA-256 verification, live `gateway.pilot_verify` gating, and workday cost scheduling (`workday_schedule.sh` + `systemd/inference-workday-*.timer`), follow [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md).
 
 ## Option B — Bare-metal Linux + systemd
 

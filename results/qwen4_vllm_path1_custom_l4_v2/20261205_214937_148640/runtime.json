@@ -1,0 +1,28 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "vllm": "0.35.0rc1.dev323+ga8dd4f537",
+  "transformers": "5.27.0.dev0",
+  "gpu": "NVIDIA L4",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "memory": [
+    23455727616,
+    23659151360
+  ],
+  "qwen4_archs": [
+    "Qwen4ExpForCausalLM",
+    "Qwen4ExpForConditionalGeneration",
+    "Qwen4ExpMTP",
+    "Qwen4MoeForConditionalGeneration"
+  ],
+  "supported_opt_flags": [
+    "--enable-mamba-cache-stochastic-rounding",
+    "--mamba-cache-dtype",
+    "--mamba-ssm-cache-dtype",
+    "--max-num-batched-tokens"
+  ]
+}

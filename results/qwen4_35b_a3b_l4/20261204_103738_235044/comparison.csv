@@ -1,0 +1,5 @@
+arm,label,quant,mtp_n_max,status,server_ready_seconds,solo_gen_tok_s,solo_gen_tpot_p50_ms,solo_gen_mtp_accept_rate,solo_grounded_tok_s,c2_agg_tok_s,c4_agg_tok_s,c8_user_tok_s,c8_agg_tok_s,long_8k_ttft_ms,long_8k_tok_s,long_16k_ttft_ms,long_16k_tok_s,quality_passed,quality_total,error
+qwen3_30b_a3b_awq_ref,"ELVISIO/Qwen3-30B-A3B-AWQ (vLLM 0.19.1, FP8 KV, APC)",AWQ-INT4,0,archived_ref,,93.2,,,91.3,163.9,219.2,,274.2,,,,,,,
+qwen4_iq4xs_base,"Qwen4-35B-A3B UD-IQ4_XS (PLE->CPU, no MTP)",UD-IQ4_XS,0,ok,72.04,61.78,16.194,,60.24,74.22,113.63,17.35,131.71,3456.068,56.95,6994.633,54.41,,,
+qwen4_iq4xs_mtp2,"Qwen4-35B-A3B UD-IQ4_XS (PLE->CPU, MTP k=2)",UD-IQ4_XS,2,ok,8.73,79.72,12.494,0.6512,85.68,97.82,126.29,24.47,173.6,3693.637,70.59,7470.221,70.8,23,24,
+qwen4_iq4xs_mtp4,"Qwen4-35B-A3B UD-IQ4_XS (PLE->CPU, MTP k=4)",UD-IQ4_XS,4,ok,9.25,66.15,15.389,0.3557,73.09,88.21,118.01,20.87,145.47,3699.269,62.42,7457.365,58.62,,,

@@ -1,0 +1,582 @@
+{
+  "arm": "qwen4_iq4xs_mtp2",
+  "label": "Qwen4-35B-A3B UD-IQ4_XS (PLE->CPU, MTP k=2)",
+  "quant": "UD-IQ4_XS",
+  "mtp_n_max": 2,
+  "status": "ok",
+  "server_ready_seconds": 8.733988389999922,
+  "solo_general": {
+    "requests": 8,
+    "succeeded": 8,
+    "failed": 0,
+    "wall_seconds": 27.2054,
+    "total_input_tokens": 508,
+    "total_output_tokens": 2048,
+    "aggregate_output_tok_s": 75.28,
+    "mean_per_user_decode_tok_s": 79.72,
+    "p50_per_user_decode_tok_s": 80.04,
+    "mean_server_predicted_tok_s": 79.72,
+    "ttft_ms": {
+      "mean": 196.796,
+      "p50": 210.143,
+      "p95": 222.931,
+      "p99": 225.232,
+      "max": 225.807
+    },
+    "tpot_ms": {
+      "mean": 12.556,
+      "p50": 12.494,
+      "p95": 13.216,
+      "p99": 13.326,
+      "max": 13.353
+    },
+    "e2e_ms": {
+      "mean": 3398.797,
+      "p50": 3379.258,
+      "p95": 3580.008,
+      "p99": 3607.342,
+      "max": 3614.175
+    },
+    "itl_ms": {
+      "mean": 12.594,
+      "p50": 0.046,
+      "p95": 29.387,
+      "p99": 38.316,
+      "max": 56.183
+    },
+    "mtp_draft_tokens": 1769,
+    "mtp_accepted_tokens": 1152,
+    "mtp_acceptance_rate": 0.6512
+  },
+  "solo_grounded": {
+    "requests": 6,
+    "succeeded": 6,
+    "failed": 0,
+    "wall_seconds": 21.6253,
+    "total_input_tokens": 4709,
+    "total_output_tokens": 1536,
+    "aggregate_output_tok_s": 71.03,
+    "mean_per_user_decode_tok_s": 85.68,
+    "p50_per_user_decode_tok_s": 85.42,
+    "mean_server_predicted_tok_s": 85.68,
+    "ttft_ms": {
+      "mean": 624.332,
+      "p50": 620.949,
+      "p95": 669.437,
+      "p99": 676.713,
+      "max": 678.532
+    },
+    "tpot_ms": {
+      "mean": 11.679,
+      "p50": 11.707,
+      "p95": 12.02,
+      "p99": 12.055,
+      "max": 12.064
+    },
+    "e2e_ms": {
+      "mean": 3602.529,
+      "p50": 3607.659,
+      "p95": 3699.326,
+      "p99": 3714.749,
+      "max": 3718.605
+    },
+    "itl_ms": {
+      "mean": 11.679,
+      "p50": 0.042,
+      "p95": 30.272,
+      "p99": 37.31,
+      "max": 41.903
+    },
+    "mtp_draft_tokens": 1192,
+    "mtp_accepted_tokens": 931,
+    "mtp_acceptance_rate": 0.781
+  },
+  "concurrencies": {
+    "2": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 41.8718,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 97.82,
+      "mean_per_user_decode_tok_s": 53.34,
+      "p50_per_user_decode_tok_s": 54.45,
+      "mean_server_predicted_tok_s": 53.34,
+      "ttft_ms": {
+        "mean": 282.125,
+        "p50": 304.278,
+        "p95": 409.187,
+        "p99": 410.651,
+        "max": 411.017
+      },
+      "tpot_ms": {
+        "mean": 19.249,
+        "p50": 18.367,
+        "p95": 27.145,
+        "p99": 27.988,
+        "max": 28.199
+      },
+      "e2e_ms": {
+        "mean": 5190.818,
+        "p50": 4967.895,
+        "p95": 7098.971,
+        "p99": 7335.117,
+        "max": 7394.154
+      },
+      "itl_ms": {
+        "mean": 19.339,
+        "p50": 0.054,
+        "p95": 71.412,
+        "p99": 73.635,
+        "max": 226.46
+      },
+      "mtp_draft_tokens": 3371,
+      "mtp_accepted_tokens": 2386,
+      "mtp_acceptance_rate": 0.7078
+    },
+    "4": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 32.4335,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 126.29,
+      "mean_per_user_decode_tok_s": 34.35,
+      "p50_per_user_decode_tok_s": 34.7,
+      "mean_server_predicted_tok_s": 34.35,
+      "ttft_ms": {
+        "mean": 447.508,
+        "p50": 425.703,
+        "p95": 719.704,
+        "p99": 720.392,
+        "max": 720.564
+      },
+      "tpot_ms": {
+        "mean": 29.39,
+        "p50": 28.82,
+        "p95": 34.103,
+        "p99": 34.685,
+        "max": 34.831
+      },
+      "e2e_ms": {
+        "mean": 7941.959,
+        "p50": 7917.671,
+        "p95": 9233.331,
+        "p99": 9526.441,
+        "max": 9599.718
+      },
+      "itl_ms": {
+        "mean": 29.419,
+        "p50": 0.047,
+        "p95": 74.237,
+        "p99": 137.573,
+        "max": 432.413
+      },
+      "mtp_draft_tokens": 3411,
+      "mtp_accepted_tokens": 2362,
+      "mtp_acceptance_rate": 0.6925
+    },
+    "8": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 23.5945,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 173.6,
+      "mean_per_user_decode_tok_s": 24.47,
+      "p50_per_user_decode_tok_s": 24.77,
+      "mean_server_predicted_tok_s": 24.47,
+      "ttft_ms": {
+        "mean": 775.178,
+        "p50": 710.552,
+        "p95": 1258.888,
+        "p99": 1261.178,
+        "max": 1261.751
+      },
+      "tpot_ms": {
+        "mean": 41.099,
+        "p50": 40.382,
+        "p95": 46.609,
+        "p99": 47.82,
+        "max": 48.123
+      },
+      "e2e_ms": {
+        "mean": 11255.54,
+        "p50": 10743.69,
+        "p95": 13138.889,
+        "p99": 13450.019,
+        "max": 13527.801
+      },
+      "itl_ms": {
+        "mean": 41.139,
+        "p50": 0.053,
+        "p95": 100.086,
+        "p99": 250.975,
+        "max": 395.661
+      },
+      "mtp_draft_tokens": 3425,
+      "mtp_accepted_tokens": 2358,
+      "mtp_acceptance_rate": 0.6885
+    }
+  },
+  "long_context": {
+    "ctx_8k": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 5.4944,
+      "total_input_tokens": 7299,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 23.3,
+      "mean_per_user_decode_tok_s": 70.59,
+      "p50_per_user_decode_tok_s": 70.59,
+      "mean_server_predicted_tok_s": 70.59,
+      "ttft_ms": {
+        "mean": 3693.637,
+        "p50": 3693.637,
+        "p95": 3693.637,
+        "p99": 3693.637,
+        "max": 3693.637
+      },
+      "tpot_ms": {
+        "mean": 14.166,
+        "p50": 14.166,
+        "p95": 14.166,
+        "p99": 14.166,
+        "max": 14.166
+      },
+      "e2e_ms": {
+        "mean": 5493.18,
+        "p50": 5493.18,
+        "p95": 5493.18,
+        "p99": 5493.18,
+        "max": 5493.18
+      },
+      "itl_ms": {
+        "mean": 14.166,
+        "p50": 0.044,
+        "p95": 30.714,
+        "p99": 38.897,
+        "max": 50.661
+      },
+      "mtp_draft_tokens": 116,
+      "mtp_accepted_tokens": 68,
+      "mtp_acceptance_rate": 0.5862
+    },
+    "ctx_16k": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 9.2661,
+      "total_input_tokens": 14379,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 13.81,
+      "mean_per_user_decode_tok_s": 70.8,
+      "p50_per_user_decode_tok_s": 70.8,
+      "mean_server_predicted_tok_s": 70.8,
+      "ttft_ms": {
+        "mean": 7470.221,
+        "p50": 7470.221,
+        "p95": 7470.221,
+        "p99": 7470.221,
+        "max": 7470.221
+      },
+      "tpot_ms": {
+        "mean": 14.125,
+        "p50": 14.125,
+        "p95": 14.125,
+        "p99": 14.125,
+        "max": 14.125
+      },
+      "e2e_ms": {
+        "mean": 9264.844,
+        "p50": 9264.844,
+        "p95": 9264.844,
+        "p99": 9264.844,
+        "max": 9264.844
+      },
+      "itl_ms": {
+        "mean": 14.125,
+        "p50": 0.057,
+        "p95": 31.94,
+        "p99": 32.363,
+        "max": 43.297
+      },
+      "mtp_draft_tokens": 114,
+      "mtp_accepted_tokens": 70,
+      "mtp_acceptance_rate": 0.614
+    }
+  },
+  "quality": {
+    "passed": 23,
+    "total": 24,
+    "pass_rate": 0.9583,
+    "by_category": {
+      "code": {
+        "passed": 8,
+        "total": 8,
+        "pass_rate": 1.0
+      },
+      "math": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      },
+      "json": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      },
+      "niah": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "tasks": [
+      {
+        "id": "code_is_prime",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 56,
+        "output_tokens": 114,
+        "ttft_ms": 321.337,
+        "preview": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or "
+      },
+      {
+        "id": "code_merge_intervals",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 68,
+        "output_tokens": 130,
+        "ttft_ms": 210.911,
+        "preview": "```python\ndef merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_interval"
+      },
+      {
+        "id": "code_rle_encode",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 60,
+        "output_tokens": 117,
+        "ttft_ms": 206.782,
+        "preview": "```python\ndef rle_encode(s: str) -> list[tuple[str, int]]:\n    if not s:\n        return []\n    result = []\n    current_char = s[0]\n    count = 1\n    for char in s[1:]:\n        if char == current_char:\n            count +"
+      },
+      {
+        "id": "code_sliding_max",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 67,
+        "output_tokens": 161,
+        "ttft_ms": 210.122,
+        "preview": "```python\nfrom collections import deque\n\ndef sliding_window_max(nums: list[int], k: int) -> list[int]:\n    result = []\n    dq = deque()  # stores indices, values in decreasing order\n\n    for i in range(len(nums)):\n      "
+      },
+      {
+        "id": "code_topo_sort",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 88,
+        "output_tokens": 192,
+        "ttft_ms": 222.87,
+        "preview": "```python\nimport heapq\nfrom collections import deque\n\ndef topo_sort(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    adj = [[] for _ in range(n)]\n    in_degree = [0] * n\n\n    for u, v in edges:\n        adj[u].appe"
+      },
+      {
+        "id": "code_lis_length",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 59,
+        "output_tokens": 82,
+        "ttft_ms": 207.815,
+        "preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    import bisect\n    tails = []\n    for num in nums:\n        pos = bisect.bisect_left(tails, num)\n        if pos == len(tails):\n            tails.append(num)\n        els"
+      },
+      {
+        "id": "code_kv_bytes",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 79,
+        "output_tokens": 49,
+        "ttft_ms": 215.565,
+        "preview": "```python\ndef kv_bytes_per_token(layers: int, kv_heads: int, head_dim: int, elem_bytes: int) -> int:\n    return 2 * layers * kv_heads * head_dim * elem_bytes\n```"
+      },
+      {
+        "id": "code_balanced_brackets",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 66,
+        "output_tokens": 91,
+        "ttft_ms": 212.792,
+        "preview": "```python\ndef is_balanced(s: str) -> bool:\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            "
+      },
+      {
+        "id": "math_kv_fp8",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=49152 expected=49152",
+        "input_tokens": 80,
+        "output_tokens": 248,
+        "ttft_ms": 220.136,
+        "preview": "# KV Cache Size Per Token (FP8)\n\n## Setting Up the Calculation\n\nFor each layer, the KV cache stores both **K** and **V** tensors. Each has shape determined by the number of KV heads and the head dimension.\n\n**Per layer, "
+      },
+      {
+        "id": "math_kv_slots",
+        "category": "math",
+        "passed": false,
+        "detail": "no match for 85333",
+        "input_tokens": 82,
+        "output_tokens": 384,
+        "ttft_ms": 222.994,
+        "preview": "I need to find how many tokens fit in the available VRAM for KV cache.\n\n**Given:**\n- Total VRAM available: 4,194,304,000 bytes\n- Bytes per token: 49,152 bytes\n\n**Calculation:**\n\nI need to compute: 4,194,304,000 \u00f7 49,152\n"
+      },
+      {
+        "id": "math_roofline",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=150 expected=150",
+        "input_tokens": 72,
+        "output_tokens": 155,
+        "ttft_ms": 217.631,
+        "preview": "## Calculating Theoretical Token Generation Ceiling\n\nThe theoretical ceiling for token generation is determined by how fast the GPU can read the model weights from memory during each decode step.\n\n**Formula:**\n\n$$\\text{T"
+      },
+      {
+        "id": "math_workday_cost",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=165 expected=165",
+        "input_tokens": 72,
+        "output_tokens": 236,
+        "ttft_ms": 213.629,
+        "preview": "To find the monthly cost, we need to calculate the total hours worked in a month and multiply that by the hourly rate.\n\n**Step 1: Calculate the total hours per month.**\nThe GPU runs for 10 hours per day for 22 workdays.\n"
+      },
+      {
+        "id": "math_modular",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=52 expected=52",
+        "input_tokens": 57,
+        "output_tokens": 193,
+        "ttft_ms": 205.293,
+        "preview": "We need to compute $(17^3 + 29 \\cdot 13) \\mod 97$.\n\n**Step 1: Compute $17^3$**\n\n$17^2 = 289$\n\n$17^3 = 17 \\cdot 289 = 4913$\n\n**Step 2: Compute $29 \\cdot 13$**\n\n$29 \\cdot 13 = 377$\n\n**Step 3: Add them**\n\n$4913 + 377 = 5290"
+      },
+      {
+        "id": "math_combinatorics",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=220 expected=220",
+        "input_tokens": 52,
+        "output_tokens": 382,
+        "ttft_ms": 209.329,
+        "preview": "To determine the number of ways to choose 3 distinct experts out of 12, we need to check if the order of selection matters. Since we are simply choosing a group of experts without assigning specific roles or ranks, the o"
+      },
+      {
+        "id": "math_tokens_budget",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=720000 expected=720000",
+        "input_tokens": 74,
+        "output_tokens": 33,
+        "ttft_ms": 219.575,
+        "preview": "20 \u00d7 150 \u00d7 240 = 720,000\n\nANSWER: 720000"
+      },
+      {
+        "id": "math_recurrence",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=37 expected=37",
+        "input_tokens": 84,
+        "output_tokens": 203,
+        "ttft_ms": 216.637,
+        "preview": "I need to find a_5 using the recurrence relation a_n = 2*a_{n-1} - a_{n-2} + 2.\n\nStarting with a_0 = 2, a_1 = 5:\n\n**a_2** = 2*a_1 - a_0 + 2 = 2(5) - 2 + 2 = 10\n\n**a_3** = 2*a_2 - a_1 + 2 = 2(10) - 5 + 2 = 17\n\n**a_4** = 2"
+      },
+      {
+        "id": "json_gpu_spec",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 85,
+        "output_tokens": 31,
+        "ttft_ms": 222.657,
+        "preview": "{\"gpu\":\"NVIDIA L4\",\"vram_gb\":24,\"fp8_native\":true,\"bandwidth_gbs\":300}"
+      },
+      {
+        "id": "json_slo_policy",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 87,
+        "output_tokens": 63,
+        "ttft_ms": 221.107,
+        "preview": "```json\n{\n  \"ttft_ms\": 2000,\n  \"e2e_ms\": 15000,\n  \"enable_thinking\": false,\n  \"tags\": [\"l4\", \"fp8\", \"apc\"]\n}\n```"
+      },
+      {
+        "id": "json_moe_params",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 73,
+        "output_tokens": 48,
+        "ttft_ms": 215.413,
+        "preview": "```json\n{\n  \"total_experts\": 128,\n  \"active_experts\": 8,\n  \"layers\": 48,\n  \"kv_heads\": 4\n}\n```"
+      },
+      {
+        "id": "json_rate_limits",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 74,
+        "output_tokens": 39,
+        "ttft_ms": 216.26,
+        "preview": "```json\n{\"rpm\": 30, \"max_concurrent\": 8, \"daily_tokens\": 500000, \"role\": \"user\"}\n```"
+      },
+      {
+        "id": "niah_8k_early",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 7026,
+        "output_tokens": 11,
+        "ttft_ms": 3579.882,
+        "preview": "ORION-8192-ALPHA"
+      },
+      {
+        "id": "niah_8k_late",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 7062,
+        "output_tokens": 11,
+        "ttft_ms": 3628.387,
+        "preview": "VEGA-8192-OMEGA"
+      },
+      {
+        "id": "niah_16k_mid",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 14322,
+        "output_tokens": 13,
+        "ttft_ms": 7364.465,
+        "preview": "CYGNUS-16384-DELTA"
+      },
+      {
+        "id": "niah_16k_late",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 14368,
+        "output_tokens": 12,
+        "ttft_ms": 7455.033,
+        "preview": "LYRA-16384-SIGMA"
+      }
+    ]
+  }
+}

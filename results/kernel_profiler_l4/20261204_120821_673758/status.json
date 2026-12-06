@@ -1,0 +1,4 @@
+{
+  "status": "completed_measurements_plot_regenerated_locally",
+  "note": "All Stage 1 Kineto traces and all 5 Stage 2 ablation arms completed on Colab L4; metrics.png was generated locally because Colab exported MPLBACKEND=module://matplotlib_inline.backend_inline."
+}

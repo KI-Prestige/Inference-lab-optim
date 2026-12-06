@@ -1,0 +1,62 @@
+{
+  "model_load_gib": 19.08,
+  "available_kv_gib": 1.92,
+  "attention_block_size": 1088,
+  "kv_cache_tokens": 19456,
+  "kv_error": null,
+  "mtp_audit": {
+    "eagle_cls": "Qwen4ExpMTP",
+    "has_own_embed": false,
+    "has_own_lm_head": false,
+    "embed_shared": true,
+    "lm_head_shared": true,
+    "cuda_alloc_before_gib": 20.55,
+    "cuda_alloc_after_gib": 19.121,
+    "explicitly_freed_mib": 1462.58,
+    "freed_tensors": [
+      "old_embed.weight:970.0MiB",
+      "old_lm_head.weight_packed:485.0MiB",
+      "old_lm_head.weight_scale:7.58MiB"
+    ],
+    "draft_unique_mib": 468.03,
+    "orphans_gt16mib": [
+      [
+        19531.69,
+        [
+          160003584,
+          128
+        ],
+        "torch.float8_e4m3fn",
+        [
+          "list",
+          "dict"
+        ]
+      ],
+      [
+        32.0,
+        [
+          2048,
+          8192
+        ],
+        "torch.bfloat16",
+        [
+          "list",
+          "dict"
+        ]
+      ],
+      [
+        32.0,
+        [
+          2048,
+          8192
+        ],
+        "torch.bfloat16",
+        [
+          "list",
+          "dict"
+        ]
+      ]
+    ]
+  },
+  "server_ready_seconds": 286.0610248090002
+}

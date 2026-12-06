@@ -1,0 +1,33 @@
+{
+  "profile": "l4_v2",
+  "source_repo": "Qwen/Qwen4-35B-A3B-FP8",
+  "source_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "group_size": 128,
+  "quantize_lm_head_bits": 8,
+  "quantize_embed_bits": null,
+  "vllm_probe": {
+    "vllm_available": true,
+    "lm_head_w8_supported": true,
+    "embed_tokens_w4_supported": false,
+    "embed_tokens_w8_supported": false,
+    "details": [
+      "qwen4_source_wiring: lm_head=True, embed_tokens=False (q4_root=True)",
+      "ParallelLMHead(W8A16) -> CompressedTensorsLinearMethod (scheme=NoneType)"
+    ]
+  },
+  "keep_visual": false,
+  "reused_v1_shards": 30,
+  "quantized_w4_tensors": 1744,
+  "quantized_w8_tensors": 45,
+  "quantized_tensors": 1789,
+  "copied_ple_tensors": 0,
+  "copied_bf16_tensors": 655,
+  "skipped_visual_tensors": 326,
+  "gpu_weight_bytes": 20301041720,
+  "ple_weight_bytes": 20480478730,
+  "max_rel_rmse": 0.19739,
+  "total_disk_gib": 37.993,
+  "gpu_weight_gib": 18.907,
+  "ple_weight_gib": 19.074,
+  "elapsed_seconds": 587.1
+}

@@ -1,0 +1,7 @@
+{
+  "name": "baseline_fp8_default",
+  "label": "Default FP8 KV (FlashInfer)",
+  "kv_cache_dtype": "fp8",
+  "max_num_batched_tokens": null,
+  "extra_args": []
+}

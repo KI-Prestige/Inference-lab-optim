@@ -1,0 +1,40 @@
+{
+  "requests": 16,
+  "succeeded": 16,
+  "failed": 0,
+  "wall_seconds": 15.6362,
+  "total_input_tokens": 5358,
+  "total_output_tokens": 4096,
+  "aggregate_output_tok_s": 261.96,
+  "mean_per_user_decode_tok_s": 35.4,
+  "p50_per_user_decode_tok_s": 35.87,
+  "ttft_ms": {
+    "mean": 592.0190436249868,
+    "p50": 374.34722249997776,
+    "p95": 968.4270727499894
+  },
+  "tpot_ms": {
+    "mean": 28.277280039460784,
+    "p50": 27.885092029411375,
+    "p95": 29.795010554901896
+  },
+  "e2e_ms": {
+    "mean": 7802.771820562498,
+    "p50": 7797.838177500012,
+    "p95": 8223.912867750016
+  },
+  "itl_ms": {
+    "mean": 28.277280039460784,
+    "p50": 28.032255500079373,
+    "p95": 28.93887969999014,
+    "p99": 29.37726235997161,
+    "max": 331.5849100001742
+  },
+  "spec_decode": {
+    "drafts": 0.0,
+    "draft_tokens": 0.0,
+    "accepted_tokens": 0.0,
+    "acceptance_rate": null,
+    "mean_accepted_tokens_per_step": null
+  }
+}

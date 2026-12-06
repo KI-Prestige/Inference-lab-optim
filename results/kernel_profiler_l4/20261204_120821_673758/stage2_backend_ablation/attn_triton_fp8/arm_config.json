@@ -1,0 +1,10 @@
+{
+  "name": "attn_triton_fp8",
+  "label": "FP8 KV + TRITON_ATTN",
+  "kv_cache_dtype": "fp8",
+  "max_num_batched_tokens": null,
+  "extra_args": [
+    "--attention-config",
+    "{\"backend\": \"TRITON_ATTN\"}"
+  ]
+}

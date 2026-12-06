@@ -1,0 +1,32 @@
+# Production TLS overlay for docker-compose.yml.
+# Usage:
+#   export INFERENCE_DOMAIN=llm.your-domain.example
+#   docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d --build
+#
+# This overlay binds the gateway to loopback only on the host and terminates TLS
+# on ports 80/443 via Caddy with immediate SSE flushing.
+
+services:
+  gateway:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    depends_on:
+      - gateway
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - INFERENCE_DOMAIN=${INFERENCE_DOMAIN:?Set INFERENCE_DOMAIN to your DNS hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

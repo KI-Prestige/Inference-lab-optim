@@ -1,0 +1,104 @@
+arm,label,status,kv_cache_tokens,server_ready_seconds,solo_gen_tok_s,solo_gen_tpot_p50_ms,solo_gen_accept_len,solo_grounded_tok_s,c2_agg_tok_s,c4_agg_tok_s,c8_user_tok_s,c8_agg_tok_s,long_8k_cold_ttft_ms,long_8k_warm_ttft_ms,long_8k_tok_s,long_16k_cold_ttft_ms,long_16k_warm_ttft_ms,long_16k_tok_s,quality_passed,quality_total,error
+ref_qwen3_vllm_l4,"Qwen3-30B-A3B-AWQ (vLLM 0.19.1, FP8 KV, L4)",archived_ref,,,93.2,,,91.3,163.9,219.2,,274.2,,,81.7,,,73.1,23,24,
+ref_qwen4_llamacpp_l4,"Qwen4-35B-A3B UD-IQ4_XS (llama.cpp MTP k=2, L4)",archived_ref,,,79.7,,,85.7,97.8,126.3,,173.6,,,70.6,,,70.8,23,24,
+ref_qwen4_vllm_l4_v1,"Qwen4-35B-A3B Custom vLLM v1 (disk PLE, no MTP, L4)",archived_ref,,,48.84,,,55.97,82.67,131.77,,135.28,,,49.49,,,51.7,20,24,
+vllm_qwen4_mtp1,"Qwen4-35B-A3B vLLM (L4-v2 mixed W4/W8, RAM-PLE, MTP k=1)",ok,19456,286.06,97.72,10.130023352941826,1.8143872113676731,103.53,151.42,181.09,69.93,182.54,1708.609568000611,263.28988499972183,94.3,3364.333565000379,193.77119900036632,77.91,,,
+vllm_qwen4_mtp2,"Qwen4-35B-A3B vLLM (L4-v2 mixed W4/W8, RAM-PLE, MTP k=2)",failed,,,,,,,,,,,,,,,,,,,"vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path1_custom_l4_v2/20261206_172504_345488/vllm_qwen4_mtp2/server.log
+EngineCore root-cause excerpt:
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     )
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/core.py"", line 183, in __init__
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py"", line 172, in sync_wrapper
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     return func(*args, **kwargs)
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/core.py"", line 415, in _initialize_kv_caches
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     num_blocks = finalize_extensible_kv_cache(
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         vllm_config,
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ...<2 lines>...
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         compilation_times,
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     )
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 1686, in finalize_extensible_kv_cache
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     shrink_kv_cache_configs(
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         vllm_config, kv_cache_configs + [scheduler_kv_cache_config], num_blocks
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     )
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 1639, in shrink_kv_cache_configs
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     _check_enough_kv_cache_memory(
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         builder,
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         ^^^^^^^^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ...<4 lines>...
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         after_warmup=True,
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]         ^^^^^^^^^^^^^^^^^^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     )
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ^
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 129, in _check_enough_kv_cache_memory
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     raise ValueError(
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     ...<8 lines>...
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827]     )
+(EngineCore pid=21068) ERROR 12-06 17:37:23 [core.py:1827] ValueError: To serve at least one request with the model's max seq len (16896), (0.46 GiB KV cache is needed, which is larger than the available KV cache memory (0.36 GiB). Based on the available memory, the estimated maximum model length is 8064. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.995; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.
+
+Tail of server.log:
+File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 1686, in finalize_extensible_kv_cache
+    shrink_kv_cache_configs(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        vllm_config, kv_cache_configs + [scheduler_kv_cache_config], num_blocks
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 1639, in shrink_kv_cache_configs
+    _check_enough_kv_cache_memory(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        builder,
+        ^^^^^^^^
+    ...<4 lines>...
+        after_warmup=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/core/kv_cache_planning.py"", line 129, in _check_enough_kv_cache_memory
+    raise ValueError(
+    ...<8 lines>...
+    )
+ValueError: To serve at least one request with the model's max seq len (16896), (0.46 GiB KV cache is needed, which is larger than the available KV cache memory (0.36 GiB). Based on the available memory, the estimated maximum model length is 8064. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.995; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.
+Traceback (most recent call last):
+  File ""/content/inference-lab/.venv-vllm-qwen4/bin/vllm"", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py"", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 153, in cmd
+    run_multi_api_server(args)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 358, in run_multi_api_server
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File ""/usr/lib/python3.13/contextlib.py"", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[0;36m(RustFrontend pid=21069)[0m [32mINFO[0m [90m12-06 17:37:25[0m [90m[cmd/src/main.rs:82][0m received shutdown signal (SIGTERM), shutting down...
+[0;36m(RustFrontend pid=21069)[0m [33mWARNING[0m [90m12-06 17:37:25[0m  Could not delete unix socket at /tmp/1b4a2b3a-66d0-4b31-9f69-abfb41539b43: background task failed
+(MainProcess pid=20957) INFO 12-06 17:37:25 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"

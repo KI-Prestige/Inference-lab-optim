@@ -1,0 +1,8 @@
+[Unit]
+Description=Stop Inference Lab L4 stack on weekday evenings
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/inference-lab/infrastructure
+ExecStart=/opt/inference-lab/infrastructure/workday_schedule.sh stop --mode compose --tls

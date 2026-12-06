@@ -1,0 +1,5 @@
+{
+  "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "llama_cpp_tag": "b12977"
+}

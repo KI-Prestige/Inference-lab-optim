@@ -1,0 +1,9 @@
+[Unit]
+Description=Schedule Inference Lab L4 start (Mon-Fri 08:00 local time)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

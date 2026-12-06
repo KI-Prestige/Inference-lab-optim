@@ -1,0 +1,10 @@
+{
+  "name": "fp16_kv_flash_attn",
+  "label": "FP16 KV + FLASH_ATTN (control)",
+  "kv_cache_dtype": "auto",
+  "max_num_batched_tokens": null,
+  "extra_args": [
+    "--attention-config",
+    "{\"backend\": \"FLASH_ATTN\"}"
+  ]
+}

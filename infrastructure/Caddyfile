@@ -1,0 +1,35 @@
+# Automatic TLS reverse proxy for the Inference Lab Gateway.
+# Set INFERENCE_DOMAIN in .env (e.g. llm.internal.example.com) and run:
+#   docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d
+#
+# Direct access to vLLM (:8000), Prometheus (:9090), and Grafana (:3000) stays
+# restricted to Docker internal network / loopback.
+
+{$INFERENCE_DOMAIN} {
+	encode zstd gzip
+
+	# Protect against oversized payloads while supporting 16k-token prompts.
+	request_body {
+		max_size 2MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# Block external scraping of Prometheus metrics; keep /metrics internal only.
+	@metrics path /metrics
+	respond @metrics "Forbidden" 403
+
+	# Stream SSE token chunks immediately without buffering.
+	reverse_proxy gateway:8080 {
+		flush_interval -1
+		transport http {
+			read_timeout 240s
+			write_timeout 240s
+		}
+	}
+}

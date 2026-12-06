@@ -1,0 +1,7 @@
+{
+  "name": "chunk_batched_2048",
+  "label": "FP8 KV + batched_tokens=2048",
+  "kv_cache_dtype": "fp8",
+  "max_num_batched_tokens": 2048,
+  "extra_args": []
+}

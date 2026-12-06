@@ -1,0 +1,302 @@
+{
+  "workload": "prefill_4096_c1",
+  "label": "Cold ~4k Prefill (c=1, 4 tok)",
+  "concurrency": 1,
+  "request_summary": {
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "wall_seconds": 0.8904,
+    "total_input_tokens": 3786,
+    "total_output_tokens": 4,
+    "aggregate_output_tok_s": 4.49,
+    "mean_per_user_decode_tok_s": 84.95,
+    "p50_per_user_decode_tok_s": 84.95,
+    "ttft_ms": {
+      "mean": 854.1066380000757,
+      "p50": 854.1066380000757,
+      "p95": 854.1066380000757
+    },
+    "tpot_ms": {
+      "mean": 11.771244333317554,
+      "p50": 11.771244333317554,
+      "p95": 11.771244333317554
+    },
+    "e2e_ms": {
+      "mean": 889.4887970000127,
+      "p50": 889.4887970000127,
+      "p95": 889.4887970000127
+    },
+    "itl_ms": {
+      "mean": 11.771244333317554,
+      "p50": 12.758681000036631,
+      "p95": 12.763192700003856,
+      "p99": 12.763593740000942,
+      "max": 12.763694000000214
+    }
+  },
+  "trace_file": "dp0_pp0_tp0_dcp0_ep0_rank0.1796386879978773556.pt.trace.json.gz",
+  "kernel_events": 4337,
+  "total_gpu_kernel_ms": 722.554,
+  "trace_wall_span_ms": 863.35,
+  "gpu_active_ratio": 0.8369,
+  "generated_tokens": null,
+  "gpu_kernel_ms_per_token": null,
+  "categories": [
+    {
+      "category": "moe_awq_marlin_gemm",
+      "count": 480,
+      "total_ms": 348.0203,
+      "share_pct": 48.17,
+      "mean_us": 725.04
+    },
+    {
+      "category": "attention_kv_cache",
+      "count": 624,
+      "total_ms": 156.4267,
+      "share_pct": 21.65,
+      "mean_us": 250.68
+    },
+    {
+      "category": "dense_linear_gemm",
+      "count": 1157,
+      "total_ms": 148.2284,
+      "share_pct": 20.51,
+      "mean_us": 128.11
+    },
+    {
+      "category": "norm_rope_elementwise",
+      "count": 540,
+      "total_ms": 51.3645,
+      "share_pct": 7.11,
+      "mean_us": 95.12
+    },
+    {
+      "category": "other_cuda_kernels",
+      "count": 975,
+      "total_ms": 14.7761,
+      "share_pct": 2.04,
+      "mean_us": 15.16
+    },
+    {
+      "category": "moe_routing_permute",
+      "count": 480,
+      "total_ms": 3.6386,
+      "share_pct": 0.5,
+      "mean_us": 7.58
+    },
+    {
+      "category": "memcpy_memset_comm",
+      "count": 81,
+      "total_ms": 0.0998,
+      "share_pct": 0.01,
+      "mean_us": 1.23
+    }
+  ],
+  "top_kernels": [
+    {
+      "name": "void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*,",
+      "category": "moe_awq_marlin_gemm",
+      "count": 192,
+      "total_ms": 335.245,
+      "share_pct": 46.4,
+      "mean_us": 1746.07
+    },
+    {
+      "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 4u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8",
+      "category": "attention_kv_cache",
+      "count": 96,
+      "total_ms": 145.6951,
+      "share_pct": 20.16,
+      "mean_us": 1517.66
+    },
+    {
+      "name": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 cons",
+      "category": "dense_linear_gemm",
+      "count": 288,
+      "total_ms": 113.8296,
+      "share_pct": 15.75,
+      "mean_us": 395.24
+    },
+    {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::func_wrapper_t<c10::Half, at::native::sum_functor<c10::Half, float, c10::Half>::operator()(at::Te",
+      "category": "norm_rope_elementwise",
+      "count": 240,
+      "total_ms": 28.8097,
+      "share_pct": 3.99,
+      "mean_us": 120.04
+    },
+    {
+      "name": "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&)), true, t",
+      "category": "norm_rope_elementwise",
+      "count": 240,
+      "total_ms": 22.3418,
+      "share_pct": 3.09,
+      "mean_us": 93.09
+    },
+    {
+      "name": "void marlin_moe_wna16::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 128, 1, 8, 4, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, i",
+      "category": "moe_awq_marlin_gemm",
+      "count": 288,
+      "total_ms": 12.7753,
+      "share_pct": 1.77,
+      "mean_us": 44.36
+    },
+    {
+      "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorSt",
+      "category": "dense_linear_gemm",
+      "count": 5,
+      "total_ms": 12.2183,
+      "share_pct": 1.69,
+      "mean_us": 2443.66
+    },
+    {
+      "name": "triton_red_fused__to_copy_add_marlin_gemm_mean_mul_pow_rsqrt_1",
+      "category": "dense_linear_gemm",
+      "count": 235,
+      "total_ms": 9.4383,
+      "share_pct": 1.31,
+      "mean_us": 40.16
+    },
+    {
+      "name": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*",
+      "category": "dense_linear_gemm",
+      "count": 288,
+      "total_ms": 7.2588,
+      "share_pct": 1.0,
+      "mean_us": 25.2
+    },
+    {
+      "name": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned char, (vllm::Fp8KVCacheDataType)1>(unsigned short const*, unsigned short const*, unsigned char*, unsigned char*, ",
+      "category": "attention_kv_cache",
+      "count": 240,
+      "total_ms": 5.715,
+      "share_pct": 0.79,
+      "mean_us": 23.81
+    },
+    {
+      "name": "triton_poi_fused_3",
+      "category": "other_cuda_kernels",
+      "count": 235,
+      "total_ms": 5.4146,
+      "share_pct": 0.75,
+      "mean_us": 23.04
+    },
+    {
+      "name": "triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0",
+      "category": "other_cuda_kernels",
+      "count": 240,
+      "total_ms": 5.1027,
+      "share_pct": 0.71,
+      "mean_us": 21.26
+    },
+    {
+      "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 2u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __half, __nv_fp8_",
+      "category": "attention_kv_cache",
+      "count": 144,
+      "total_ms": 4.4159,
+      "share_pct": 0.61,
+      "mean_us": 30.67
+    },
+    {
+      "name": "triton_red_fused_2",
+      "category": "other_cuda_kernels",
+      "count": 235,
+      "total_ms": 2.7237,
+      "share_pct": 0.38,
+      "mean_us": 11.59
+    },
+    {
+      "name": "void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __half, (vllm::moe::ScoringFunc)0>(__half const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*)",
+      "category": "moe_routing_permute",
+      "count": 240,
+      "total_ms": 1.9381,
+      "share_pct": 0.27,
+      "mean_us": 8.08
+    },
+    {
+      "name": "ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_32x6_tn",
+      "category": "dense_linear_gemm",
+      "count": 48,
+      "total_ms": 1.8906,
+      "share_pct": 0.26,
+      "mean_us": 39.39
+    },
+    {
+      "name": "void vllm::moe::moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int*, int, int, int, int, unsigned long, int*, int, int, bool)",
+      "category": "moe_routing_permute",
+      "count": 240,
+      "total_ms": 1.7004,
+      "share_pct": 0.24,
+      "mean_us": 7.09
+    },
+    {
+      "name": "void marlin::Marlin<1125899906910725l, 1125899906843648l, 1125899906910725l, 1125899906910725l, 256, 1, 8, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const",
+      "category": "dense_linear_gemm",
+      "count": 96,
+      "total_ms": 1.5626,
+      "share_pct": 0.22,
+      "mean_us": 16.28
+    },
+    {
+      "name": "ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64x5_tn",
+      "category": "dense_linear_gemm",
+      "count": 48,
+      "total_ms": 1.2582,
+      "share_pct": 0.17,
+      "mean_us": 26.21
+    },
+    {
+      "name": "void vllm::moe::count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, int*, unsigned long, int, int, int, bool)",
+      "category": "other_cuda_kernels",
+      "count": 240,
+      "total_ms": 1.1402,
+      "share_pct": 0.16,
+      "mean_us": 4.75
+    },
+    {
+      "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorSt",
+      "category": "dense_linear_gemm",
+      "count": 144,
+      "total_ms": 0.7148,
+      "share_pct": 0.1,
+      "mean_us": 4.96
+    },
+    {
+      "name": "void flashinfer::PersistentVariableLengthMergeStatesKernel<8u, 16u, 8u, 4u, __half, __half, int>(__half*, float*, int*, __half*, float*, unsigned int, unsigned int*, unsigned int)",
+      "category": "attention_kv_cache",
+      "count": 144,
+      "total_ms": 0.6007,
+      "share_pct": 0.08,
+      "mean_us": 4.17
+    },
+    {
+      "name": "triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_1",
+      "category": "other_cuda_kernels",
+      "count": 5,
+      "total_ms": 0.1794,
+      "share_pct": 0.02,
+      "mean_us": 35.88
+    },
+    {
+      "name": "triton_poi_fused_2",
+      "category": "other_cuda_kernels",
+      "count": 5,
+      "total_ms": 0.1196,
+      "share_pct": 0.02,
+      "mean_us": 23.93
+    },
+    {
+      "name": "triton_red_fused_1",
+      "category": "other_cuda_kernels",
+      "count": 5,
+      "total_ms": 0.0633,
+      "share_pct": 0.01,
+      "mean_us": 12.66
+    }
+  ],
+  "all_trace_files": [
+    "dp0_pp0_tp0_dcp0_ep0_rank0.1796386879978773556.pt.trace.json.gz",
+    "f3b164839db3_3599.async_llm.1796386879836489007.pt.trace.json.gz"
+  ]
+}

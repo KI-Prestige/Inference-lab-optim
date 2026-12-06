@@ -1,0 +1,245 @@
+{
+  "passed": 20,
+  "total": 24,
+  "pass_rate": 0.8333,
+  "by_category": {
+    "code": {
+      "passed": 6,
+      "total": 8,
+      "pass_rate": 0.75
+    },
+    "math": {
+      "passed": 6,
+      "total": 8,
+      "pass_rate": 0.75
+    },
+    "json": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1.0
+    },
+    "niah": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "code_is_prime",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 56,
+      "output_tokens": 94,
+      "ttft_ms": 184.8513009999806
+    },
+    {
+      "id": "code_merge_intervals",
+      "category": "code",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax",
+      "input_tokens": 68,
+      "output_tokens": 130,
+      "ttft_ms": 179.11952600002223
+    },
+    {
+      "id": "code_rle_encode",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 60,
+      "output_tokens": 117,
+      "ttft_ms": 175.0662279998778
+    },
+    {
+      "id": "code_sliding_max",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 67,
+      "output_tokens": 154,
+      "ttft_ms": 175.9655839998686
+    },
+    {
+      "id": "code_topo_sort",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 88,
+      "output_tokens": 192,
+      "ttft_ms": 177.23206899995603
+    },
+    {
+      "id": "code_lis_length",
+      "category": "code",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax",
+      "input_tokens": 59,
+      "output_tokens": 84,
+      "ttft_ms": 177.01347199999873
+    },
+    {
+      "id": "code_kv_bytes",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 79,
+      "output_tokens": 49,
+      "ttft_ms": 180.20413299996108
+    },
+    {
+      "id": "code_balanced_brackets",
+      "category": "code",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 66,
+      "output_tokens": 95,
+      "ttft_ms": 181.0006829998656
+    },
+    {
+      "id": "math_kv_fp8",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=49152 expected=49152",
+      "input_tokens": 80,
+      "output_tokens": 199,
+      "ttft_ms": 176.96698700001434
+    },
+    {
+      "id": "math_kv_slots",
+      "category": "math",
+      "passed": false,
+      "detail": "no match for 85333",
+      "input_tokens": 82,
+      "output_tokens": 384,
+      "ttft_ms": 186.79531299994778
+    },
+    {
+      "id": "math_roofline",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=150 expected=150",
+      "input_tokens": 72,
+      "output_tokens": 178,
+      "ttft_ms": 177.61106499983725
+    },
+    {
+      "id": "math_workday_cost",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=165 expected=165",
+      "input_tokens": 72,
+      "output_tokens": 95,
+      "ttft_ms": 187.34792999998717
+    },
+    {
+      "id": "math_modular",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=52 expected=52",
+      "input_tokens": 57,
+      "output_tokens": 95,
+      "ttft_ms": 186.18301399988013
+    },
+    {
+      "id": "math_combinatorics",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=220 expected=220",
+      "input_tokens": 52,
+      "output_tokens": 259,
+      "ttft_ms": 188.2478469999569
+    },
+    {
+      "id": "math_tokens_budget",
+      "category": "math",
+      "passed": true,
+      "detail": "parsed=720000 expected=720000",
+      "input_tokens": 74,
+      "output_tokens": 135,
+      "ttft_ms": 185.6919949998428
+    },
+    {
+      "id": "math_recurrence",
+      "category": "math",
+      "passed": false,
+      "detail": "no match for 37",
+      "input_tokens": 84,
+      "output_tokens": 384,
+      "ttft_ms": 186.09788300000218
+    },
+    {
+      "id": "json_gpu_spec",
+      "category": "json",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 85,
+      "output_tokens": 37,
+      "ttft_ms": 177.72618000003604
+    },
+    {
+      "id": "json_slo_policy",
+      "category": "json",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 87,
+      "output_tokens": 52,
+      "ttft_ms": 191.0146079999322
+    },
+    {
+      "id": "json_moe_params",
+      "category": "json",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 73,
+      "output_tokens": 48,
+      "ttft_ms": 191.8825929999457
+    },
+    {
+      "id": "json_rate_limits",
+      "category": "json",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 74,
+      "output_tokens": 34,
+      "ttft_ms": 191.48806999987755
+    },
+    {
+      "id": "niah_8k_early",
+      "category": "niah",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 7026,
+      "output_tokens": 11,
+      "ttft_ms": 1562.9211419998228
+    },
+    {
+      "id": "niah_8k_late",
+      "category": "niah",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 7062,
+      "output_tokens": 11,
+      "ttft_ms": 1572.5314989999788
+    },
+    {
+      "id": "niah_16k_mid",
+      "category": "niah",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 14322,
+      "output_tokens": 13,
+      "ttft_ms": 3211.238102999914
+    },
+    {
+      "id": "niah_16k_late",
+      "category": "niah",
+      "passed": true,
+      "detail": "ok",
+      "input_tokens": 14368,
+      "output_tokens": 12,
+      "ttft_ms": 3211.656787000038
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "point": "ctx_8k_c1_warm_apc",
+  "context_label": "ctx_8k",
+  "mode": "warm_apc",
+  "concurrency": 1,
+  "needle_hits": 1,
+  "needle_total": 1,
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "wall_seconds": 1.6464,
+  "mean_input_tokens": 6549.0,
+  "total_output_tokens": 128,
+  "aggregate_output_tok_s": 77.75,
+  "mean_per_user_decode_tok_s": 81.72,
+  "p50_per_user_decode_tok_s": 81.72,
+  "ttft_ms": {
+    "mean": 90.55516000000807,
+    "p50": 90.55516000000807,
+    "p95": 90.55516000000807
+  },
+  "tpot_ms": {
+    "mean": 12.236279984251706,
+    "p50": 12.236279984251706,
+    "p95": 12.236279984251706
+  },
+  "e2e_ms": {
+    "mean": 1644.637074000002,
+    "p50": 1644.637074000002,
+    "p95": 1644.637074000002
+  },
+  "itl_ms": {
+    "mean": 12.236279984251706,
+    "p50": 12.253274999920905,
+    "p95": 12.551779700004317,
+    "p99": 12.710337700023047,
+    "max": 12.859499000001051
+  }
+}

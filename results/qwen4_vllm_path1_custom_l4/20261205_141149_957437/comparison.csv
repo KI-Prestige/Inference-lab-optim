@@ -1,0 +1,202 @@
+arm,label,status,kv_cache_tokens,server_ready_seconds,solo_gen_tok_s,solo_gen_tpot_p50_ms,solo_gen_accept_len,solo_grounded_tok_s,c2_agg_tok_s,c4_agg_tok_s,c8_user_tok_s,c8_agg_tok_s,long_8k_cold_ttft_ms,long_8k_warm_ttft_ms,long_8k_tok_s,long_16k_cold_ttft_ms,long_16k_warm_ttft_ms,long_16k_tok_s,quality_passed,quality_total,error
+ref_qwen3_vllm_l4,"Qwen3-30B-A3B-AWQ (vLLM 0.19.1, FP8 KV, L4)",archived_ref,,,93.2,,,91.3,163.9,219.2,,274.2,,,81.7,,,73.1,23,24,
+ref_qwen4_llamacpp_l4,"Qwen4-35B-A3B UD-IQ4_XS (llama.cpp MTP k=2, L4)",archived_ref,,,79.7,,,85.7,97.8,126.3,,173.6,,,70.6,,,70.8,23,24,
+vllm_qwen4_base,"Qwen4-35B-A3B vLLM (W4A16-g128, FP8-PLE, no MTP)",ok,20918,424.08,48.84,20.536342709803257,,55.97,82.67,131.77,35.98,135.28,22342.68850700005,346.5418180001052,49.49,16201.159987999972,549.7116559999995,51.7,20,24,
+vllm_qwen4_mtp1,"Qwen4-35B-A3B vLLM (W4A16-g128, FP8-PLE, MTP k=1)",failed,,,,,,,,,,,,,,,,,,,"vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path1_custom_l4/20261205_141149_957437/vllm_qwen4_mtp1/server.log
+EngineCore root-cause excerpt:
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     )
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ^
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py"", line 172, in sync_wrapper
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     return func(*args, **kwargs)
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py"", line 179, in load_model
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     process_weights_after_loading(model, model_config, target_device)
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/utils.py"", line 205, in process_weights_after_loading
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     quant_method.process_weights_after_loading(module)
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py"", line 398, in process_weights_after_loading
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     converted = convert_to_wna16_moe_kernel_format(
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         backend=self.wna16_backend,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ...<9 lines>...
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         w2_bias=getattr(layer, ""w2_bias"", None),
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     )
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 1807, in convert_to_wna16_moe_kernel_format
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     return _process_weights_marlin(
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         layer,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ...<10 lines>...
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         w2_bias,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     )
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 781, in _process_weights_marlin
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     marlin_w13_qweight = ops.gptq_marlin_moe_repack(
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         marlin_w13_qweight,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     ...<2 lines>...
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         num_bits,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     )
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/_custom_ops.py"", line 1179, in gptq_marlin_moe_repack
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     output = torch.empty(
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         (num_experts, size_k // 16, size_n * (num_bits // 2)),
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         device=b_q_weight.device,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]         dtype=b_q_weight.dtype,
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827]     )
+(EngineCore pid=8858) ERROR 12-05 14:41:41 [core.py:1827] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 27.12 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 21.74 GiB is allocated by PyTorch, and 17.67 MiB is reserved by PyTorch but unallocated.
+
+Tail of server.log:
+...<9 lines>...
+        w2_bias=getattr(layer, ""w2_bias"", None),
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 1807, in convert_to_wna16_moe_kernel_format
+    return _process_weights_marlin(
+        layer,
+    ...<10 lines>...
+        w2_bias,
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 781, in _process_weights_marlin
+    marlin_w13_qweight = ops.gptq_marlin_moe_repack(
+        marlin_w13_qweight,
+    ...<2 lines>...
+        num_bits,
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/_custom_ops.py"", line 1179, in gptq_marlin_moe_repack
+    output = torch.empty(
+        (num_experts, size_k // 16, size_n * (num_bits // 2)),
+        device=b_q_weight.device,
+        dtype=b_q_weight.dtype,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 27.12 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 21.74 GiB is allocated by PyTorch, and 17.67 MiB is reserved by PyTorch but unallocated.
+Traceback (most recent call last):
+  File ""/content/inference-lab/.venv-vllm-qwen4/bin/vllm"", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py"", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 153, in cmd
+    run_multi_api_server(args)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 358, in run_multi_api_server
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File ""/usr/lib/python3.13/contextlib.py"", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[0;36m(RustFrontend pid=8859)[0m [32mINFO[0m [90m12-05 14:41:41[0m [90m[cmd/src/main.rs:82][0m received shutdown signal (SIGTERM), shutting down...
+[0;36m(RustFrontend pid=8859)[0m [33mWARNING[0m [90m12-05 14:41:41[0m  Could not delete unix socket at /tmp/d93ec589-1b75-41cd-aae5-ffcd33278f78: background task failed
+(MainProcess pid=8666) INFO 12-05 14:41:41 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"
+vllm_qwen4_mtp2,"Qwen4-35B-A3B vLLM (W4A16-g128, FP8-PLE, MTP k=2)",failed,,,,,,,,,,,,,,,,,,,"vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path1_custom_l4/20261205_141149_957437/vllm_qwen4_mtp2/server.log
+EngineCore root-cause excerpt:
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     )
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ^
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py"", line 172, in sync_wrapper
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     return func(*args, **kwargs)
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py"", line 179, in load_model
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     process_weights_after_loading(model, model_config, target_device)
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/utils.py"", line 205, in process_weights_after_loading
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     quant_method.process_weights_after_loading(module)
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py"", line 398, in process_weights_after_loading
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     converted = convert_to_wna16_moe_kernel_format(
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         backend=self.wna16_backend,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ...<9 lines>...
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         w2_bias=getattr(layer, ""w2_bias"", None),
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     )
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 1807, in convert_to_wna16_moe_kernel_format
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     return _process_weights_marlin(
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         layer,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ...<10 lines>...
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         w2_bias,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     )
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 781, in _process_weights_marlin
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     marlin_w13_qweight = ops.gptq_marlin_moe_repack(
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         marlin_w13_qweight,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     ...<2 lines>...
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         num_bits,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     )
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]   File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/_custom_ops.py"", line 1179, in gptq_marlin_moe_repack
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     output = torch.empty(
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         (num_experts, size_k // 16, size_n * (num_bits // 2)),
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         device=b_q_weight.device,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]         dtype=b_q_weight.dtype,
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827]     )
+(EngineCore pid=9268) ERROR 12-05 14:42:43 [core.py:1827] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 27.12 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 21.74 GiB is allocated by PyTorch, and 17.67 MiB is reserved by PyTorch but unallocated.
+
+Tail of server.log:
+backend=self.wna16_backend,
+    ...<9 lines>...
+        w2_bias=getattr(layer, ""w2_bias"", None),
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 1807, in convert_to_wna16_moe_kernel_format
+    return _process_weights_marlin(
+        layer,
+    ...<10 lines>...
+        w2_bias,
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py"", line 781, in _process_weights_marlin
+    marlin_w13_qweight = ops.gptq_marlin_moe_repack(
+        marlin_w13_qweight,
+    ...<2 lines>...
+        num_bits,
+    )
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/_custom_ops.py"", line 1179, in gptq_marlin_moe_repack
+    output = torch.empty(
+        (num_experts, size_k // 16, size_n * (num_bits // 2)),
+        device=b_q_weight.device,
+        dtype=b_q_weight.dtype,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 27.12 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 21.74 GiB is allocated by PyTorch, and 17.67 MiB is reserved by PyTorch but unallocated.
+Traceback (most recent call last):
+  File ""/content/inference-lab/.venv-vllm-qwen4/bin/vllm"", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py"", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 153, in cmd
+    run_multi_api_server(args)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py"", line 358, in run_multi_api_server
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File ""/usr/lib/python3.13/contextlib.py"", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File ""/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py"", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[0;36m(RustFrontend pid=9269)[0m [32mINFO[0m [90m12-05 14:42:43[0m [90m[cmd/src/main.rs:82][0m received shutdown signal (SIGTERM), shutting down...
+(MainProcess pid=9175) INFO 12-05 14:42:43 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"
