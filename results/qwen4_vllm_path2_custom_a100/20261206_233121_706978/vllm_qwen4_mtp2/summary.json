@@ -1,0 +1,693 @@
+{
+  "arm": "vllm_qwen4_mtp2",
+  "label": "Qwen4-35B-A3B vLLM (A100 custom v2-lm8, RAM-PLE, MTP k=2)",
+  "status": "ok",
+  "server_ready_seconds": 104.02446638099991,
+  "kv_cache_tokens": 1375533,
+  "server_memory": {
+    "model_load_gib": 19.08,
+    "available_kv_gib": 52.86,
+    "attention_block_size": 576,
+    "kv_cache_tokens": 1375533,
+    "kv_error": null,
+    "mtp_audit": {
+      "eagle_cls": "Qwen4ExpMTP",
+      "has_own_embed": false,
+      "has_own_lm_head": false,
+      "embed_shared": true,
+      "lm_head_shared": true,
+      "cuda_alloc_before_gib": 20.55,
+      "cuda_alloc_after_gib": 19.121,
+      "explicitly_freed_mib": 1462.58,
+      "freed_tensors": [
+        "old_embed.weight:970.0MiB",
+        "old_lm_head.weight_packed:485.0MiB",
+        "old_lm_head.weight_scale:7.58MiB"
+      ],
+      "draft_unique_mib": 468.03,
+      "orphans_gt16mib": [
+        [
+          19531.69,
+          [
+            160003584,
+            128
+          ],
+          "torch.float8_e4m3fn",
+          [
+            "list",
+            "dict"
+          ]
+        ],
+        [
+          32.0,
+          [
+            2048,
+            8192
+          ],
+          "torch.bfloat16",
+          [
+            "list",
+            "dict"
+          ]
+        ],
+        [
+          32.0,
+          [
+            2048,
+            8192
+          ],
+          "torch.bfloat16",
+          [
+            "list",
+            "dict"
+          ]
+        ]
+      ]
+    }
+  },
+  "solo_general": {
+    "requests": 8,
+    "succeeded": 8,
+    "failed": 0,
+    "wall_seconds": 8.1958,
+    "total_input_tokens": 508,
+    "total_output_tokens": 2048,
+    "aggregate_output_tok_s": 249.88,
+    "mean_per_user_decode_tok_s": 268.49,
+    "p50_per_user_decode_tok_s": 269.87,
+    "ttft_ms": {
+      "mean": 71.7848731250399,
+      "p50": 71.68071000000964,
+      "p95": 75.05365025010633
+    },
+    "tpot_ms": {
+      "mean": 3.731547121078152,
+      "p50": 3.7057257862742,
+      "p95": 3.9477766680389483
+    },
+    "e2e_ms": {
+      "mean": 1023.3739385000149,
+      "p50": 1017.3974585001133,
+      "p95": 1077.884899250023
+    },
+    "itl_ms": {
+      "mean": 3.731547121078152,
+      "p50": 2.8476733333112256,
+      "p95": 8.438239050042284,
+      "p99": 8.54930939001406,
+      "max": 9.543270999984088
+    },
+    "spec_decode": {
+      "drafts": 902.0,
+      "draft_tokens": 1804.0,
+      "accepted_tokens": 1145.0,
+      "acceptance_rate": 0.63470066518847,
+      "mean_accepted_tokens_per_step": 2.2694013303769403
+    }
+  },
+  "solo_grounded": {
+    "requests": 6,
+    "succeeded": 6,
+    "failed": 0,
+    "wall_seconds": 6.0202,
+    "total_input_tokens": 4709,
+    "total_output_tokens": 1536,
+    "aggregate_output_tok_s": 255.14,
+    "mean_per_user_decode_tok_s": 313.44,
+    "p50_per_user_decode_tok_s": 309.96,
+    "ttft_ms": {
+      "mean": 188.36498783332445,
+      "p50": 186.05832699995517,
+      "p95": 197.92632824993458
+    },
+    "tpot_ms": {
+      "mean": 3.1915480797389,
+      "p50": 3.226263123529665,
+      "p95": 3.2330492049020587
+    },
+    "e2e_ms": {
+      "mean": 1002.2506443333441,
+      "p50": 1009.1753770000196,
+      "p95": 1021.9112342498988
+    },
+    "itl_ms": {
+      "mean": 3.1915480797389,
+      "p50": 2.856558999989526,
+      "p95": 4.3212888749451395,
+      "p99": 4.587417999914578,
+      "max": 8.687042000019574
+    },
+    "spec_decode": {
+      "drafts": 575.0,
+      "draft_tokens": 1150.0,
+      "accepted_tokens": 960.0,
+      "acceptance_rate": 0.8347826086956521,
+      "mean_accepted_tokens_per_step": 2.6695652173913045
+    }
+  },
+  "concurrencies": {
+    "2": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 9.6328,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 425.21,
+      "mean_per_user_decode_tok_s": 238.05,
+      "p50_per_user_decode_tok_s": 235.29,
+      "ttft_ms": {
+        "mean": 119.68910462502436,
+        "p50": 100.57239000002482,
+        "p95": 208.3609747500077
+      },
+      "tpot_ms": {
+        "mean": 4.228964663725693,
+        "p50": 4.25291355490224,
+        "p95": 4.78927384313746
+      },
+      "e2e_ms": {
+        "mean": 1198.1163831250255,
+        "p50": 1208.187597500114,
+        "p95": 1318.9389350000056
+      },
+      "itl_ms": {
+        "mean": 4.228964663725693,
+        "p50": 3.169998500008357,
+        "p95": 9.270838099985212,
+        "p99": 9.547129900015534,
+        "max": 96.88711899991631
+      },
+      "spec_decode": {
+        "drafts": 1720.0,
+        "draft_tokens": 3440.0,
+        "accepted_tokens": 2374.0,
+        "acceptance_rate": 0.6901162790697675,
+        "mean_accepted_tokens_per_step": 2.380232558139535
+      }
+    },
+    "4": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 6.2285,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 657.62,
+      "mean_per_user_decode_tok_s": 189.19,
+      "p50_per_user_decode_tok_s": 186.02,
+      "ttft_ms": {
+        "mean": 153.12587649998477,
+        "p50": 158.6060689999158,
+        "p95": 211.73517875007522
+      },
+      "tpot_ms": {
+        "mean": 5.336606864460858,
+        "p50": 5.376789056862988,
+        "p95": 6.0651022568623265
+      },
+      "e2e_ms": {
+        "mean": 1514.0043426249717,
+        "p50": 1527.0241219999434,
+        "p95": 1725.8572674999753
+      },
+      "itl_ms": {
+        "mean": 5.336606864460858,
+        "p50": 3.7686910000047646,
+        "p95": 11.039169999855858,
+        "p99": 29.027264666638075,
+        "max": 96.95739599999342
+      },
+      "spec_decode": {
+        "drafts": 1707.0,
+        "draft_tokens": 3414.0,
+        "accepted_tokens": 2386.0,
+        "acceptance_rate": 0.6988869361452841,
+        "mean_accepted_tokens_per_step": 2.397773872290568
+      }
+    },
+    "8": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 4.0517,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 1010.94,
+      "mean_per_user_decode_tok_s": 153.18,
+      "p50_per_user_decode_tok_s": 155.43,
+      "ttft_ms": {
+        "mean": 227.40217593754153,
+        "p50": 264.97802300002604,
+        "p95": 283.95501674998513
+      },
+      "tpot_ms": {
+        "mean": 6.695087033087996,
+        "p50": 6.436434784313414,
+        "p95": 8.612232683333332
+      },
+      "e2e_ms": {
+        "mean": 1934.6935033750299,
+        "p50": 1916.8379629999208,
+        "p95": 2461.0962872500295
+      },
+      "itl_ms": {
+        "mean": 6.695087033087996,
+        "p50": 4.526266666668259,
+        "p95": 13.014066850075778,
+        "p99": 64.075318666634,
+        "max": 197.914566999998
+      },
+      "spec_decode": {
+        "drafts": 1700.0,
+        "draft_tokens": 3400.0,
+        "accepted_tokens": 2389.0,
+        "acceptance_rate": 0.7026470588235294,
+        "mean_accepted_tokens_per_step": 2.405294117647059
+      }
+    },
+    "16": {
+      "requests": 16,
+      "succeeded": 16,
+      "failed": 0,
+      "wall_seconds": 2.2178,
+      "total_input_tokens": 5358,
+      "total_output_tokens": 4096,
+      "aggregate_output_tok_s": 1846.86,
+      "mean_per_user_decode_tok_s": 149.08,
+      "p50_per_user_decode_tok_s": 147.58,
+      "ttft_ms": {
+        "mean": 277.6747398749677,
+        "p50": 278.2095219999974,
+        "p95": 281.2967342500201
+      },
+      "tpot_ms": {
+        "mean": 6.743881758333491,
+        "p50": 6.776677468627556,
+        "p95": 7.530961690196025
+      },
+      "e2e_ms": {
+        "mean": 1997.4056116874976,
+        "p50": 2009.1957270000194,
+        "p95": 2200.7519839999645
+      },
+      "itl_ms": {
+        "mean": 6.743881758333491,
+        "p50": 5.614247666623366,
+        "p95": 12.782844749983724,
+        "p99": 16.849969539957783,
+        "max": 17.51814299996113
+      },
+      "spec_decode": {
+        "drafts": 1709.0,
+        "draft_tokens": 3418.0,
+        "accepted_tokens": 2385.0,
+        "acceptance_rate": 0.697776477472206,
+        "mean_accepted_tokens_per_step": 2.395552954944412
+      }
+    }
+  },
+  "long_context": {
+    "ctx_8k_cold": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 1.3106,
+      "total_input_tokens": 7593,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 97.67,
+      "mean_per_user_decode_tok_s": 262.11,
+      "p50_per_user_decode_tok_s": 262.11,
+      "ttft_ms": {
+        "mean": 824.305374000005,
+        "p50": 824.305374000005,
+        "p95": 824.305374000005
+      },
+      "tpot_ms": {
+        "mean": 3.815178937007143,
+        "p50": 3.815178937007143,
+        "p95": 3.815178937007143
+      },
+      "e2e_ms": {
+        "mean": 1308.8696289999007,
+        "p50": 1308.8696289999007,
+        "p95": 1308.8696289999007
+      },
+      "itl_ms": {
+        "mean": 3.815178937007143,
+        "p50": 2.896455666662708,
+        "p95": 8.570863600129996,
+        "p99": 8.618428519980625,
+        "max": 8.658884999931615
+      },
+      "spec_decode": null
+    },
+    "ctx_8k_warm": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 0.3734,
+      "total_input_tokens": 7595,
+      "total_output_tokens": 89,
+      "aggregate_output_tok_s": 238.36,
+      "mean_per_user_decode_tok_s": 295.78,
+      "p50_per_user_decode_tok_s": 295.78,
+      "ttft_ms": {
+        "mean": 74.19670599983874,
+        "p50": 74.19670599983874,
+        "p95": 74.19670599983874
+      },
+      "tpot_ms": {
+        "mean": 3.380892761364087,
+        "p50": 3.380892761364087,
+        "p95": 3.380892761364087
+      },
+      "e2e_ms": {
+        "mean": 371.7520489999515,
+        "p50": 371.7520489999515,
+        "p95": 371.7520489999515
+      },
+      "itl_ms": {
+        "mean": 3.3808927613640867,
+        "p50": 2.8796460000345783,
+        "p95": 4.328358999941884,
+        "p99": 8.629898860101548,
+        "max": 8.717614000033791
+      },
+      "spec_decode": null
+    },
+    "ctx_16k_cold": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 1.9905,
+      "total_input_tokens": 14757,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 64.3,
+      "mean_per_user_decode_tok_s": 260.74,
+      "p50_per_user_decode_tok_s": 260.74,
+      "ttft_ms": {
+        "mean": 1500.7750309998755,
+        "p50": 1500.7750309998755,
+        "p95": 1500.7750309998755
+      },
+      "tpot_ms": {
+        "mean": 3.835215535433436,
+        "p50": 3.835215535433436,
+        "p95": 3.835215535433436
+      },
+      "e2e_ms": {
+        "mean": 1987.8838810000161,
+        "p50": 1987.8838810000161,
+        "p95": 1987.8838810000161
+      },
+      "itl_ms": {
+        "mean": 3.835215535433436,
+        "p50": 2.9230819999762994,
+        "p95": 8.55833110003914,
+        "p99": 8.715476800034594,
+        "max": 8.725113999844325
+      },
+      "spec_decode": null
+    },
+    "ctx_16k_warm": {
+      "requests": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "wall_seconds": 0.6333,
+      "total_input_tokens": 14759,
+      "total_output_tokens": 128,
+      "aggregate_output_tok_s": 202.12,
+      "mean_per_user_decode_tok_s": 286.17,
+      "p50_per_user_decode_tok_s": 286.17,
+      "ttft_ms": {
+        "mean": 186.70086299994182,
+        "p50": 186.70086299994182,
+        "p95": 186.70086299994182
+      },
+      "tpot_ms": {
+        "mean": 3.4944310236233282,
+        "p50": 3.4944310236233282,
+        "p95": 3.4944310236233282
+      },
+      "e2e_ms": {
+        "mean": 630.531024999982,
+        "p50": 630.531024999982,
+        "p95": 630.531024999982
+      },
+      "itl_ms": {
+        "mean": 3.4944310236233282,
+        "p50": 2.878415000016806,
+        "p95": 8.543998799950714,
+        "p99": 8.64071146016613,
+        "max": 8.68542500006697
+      },
+      "spec_decode": null
+    }
+  },
+  "quality": {
+    "passed": 21,
+    "total": 24,
+    "pass_rate": 0.875,
+    "by_category": {
+      "code": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      },
+      "math": {
+        "passed": 6,
+        "total": 8,
+        "pass_rate": 0.75
+      },
+      "json": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      },
+      "niah": {
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "tasks": [
+      {
+        "id": "code_is_prime",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 56,
+        "output_tokens": 114,
+        "ttft_ms": 68.7458949998927
+      },
+      {
+        "id": "code_merge_intervals",
+        "category": "code",
+        "passed": false,
+        "detail": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '['",
+        "input_tokens": 68,
+        "output_tokens": 130,
+        "ttft_ms": 69.33625300007407
+      },
+      {
+        "id": "code_rle_encode",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 60,
+        "output_tokens": 117,
+        "ttft_ms": 70.32767399982731
+      },
+      {
+        "id": "code_sliding_max",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 67,
+        "output_tokens": 156,
+        "ttft_ms": 74.22292199998992
+      },
+      {
+        "id": "code_topo_sort",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 88,
+        "output_tokens": 192,
+        "ttft_ms": 70.44129899986729
+      },
+      {
+        "id": "code_lis_length",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 59,
+        "output_tokens": 155,
+        "ttft_ms": 70.75867599996855
+      },
+      {
+        "id": "code_kv_bytes",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 79,
+        "output_tokens": 49,
+        "ttft_ms": 69.81031500004065
+      },
+      {
+        "id": "code_balanced_brackets",
+        "category": "code",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 66,
+        "output_tokens": 95,
+        "ttft_ms": 68.77898800007642
+      },
+      {
+        "id": "math_kv_fp8",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=49152 expected=49152",
+        "input_tokens": 80,
+        "output_tokens": 192,
+        "ttft_ms": 67.65485699997953
+      },
+      {
+        "id": "math_kv_slots",
+        "category": "math",
+        "passed": false,
+        "detail": "no match for 85333",
+        "input_tokens": 82,
+        "output_tokens": 384,
+        "ttft_ms": 73.18945199995142
+      },
+      {
+        "id": "math_roofline",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=150 expected=150",
+        "input_tokens": 72,
+        "output_tokens": 182,
+        "ttft_ms": 68.47750000019914
+      },
+      {
+        "id": "math_workday_cost",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=165 expected=165",
+        "input_tokens": 72,
+        "output_tokens": 95,
+        "ttft_ms": 74.1565199998604
+      },
+      {
+        "id": "math_modular",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=52 expected=52",
+        "input_tokens": 57,
+        "output_tokens": 95,
+        "ttft_ms": 74.17458999998416
+      },
+      {
+        "id": "math_combinatorics",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=220 expected=220",
+        "input_tokens": 52,
+        "output_tokens": 166,
+        "ttft_ms": 73.4548589998667
+      },
+      {
+        "id": "math_tokens_budget",
+        "category": "math",
+        "passed": true,
+        "detail": "parsed=720000 expected=720000",
+        "input_tokens": 74,
+        "output_tokens": 133,
+        "ttft_ms": 79.93902399994113
+      },
+      {
+        "id": "math_recurrence",
+        "category": "math",
+        "passed": false,
+        "detail": "no match for 37",
+        "input_tokens": 84,
+        "output_tokens": 384,
+        "ttft_ms": 75.11701599992193
+      },
+      {
+        "id": "json_gpu_spec",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 85,
+        "output_tokens": 37,
+        "ttft_ms": 67.51237299999957
+      },
+      {
+        "id": "json_slo_policy",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 87,
+        "output_tokens": 52,
+        "ttft_ms": 73.8460100001248
+      },
+      {
+        "id": "json_moe_params",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 73,
+        "output_tokens": 48,
+        "ttft_ms": 72.60680800004593
+      },
+      {
+        "id": "json_rate_limits",
+        "category": "json",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 74,
+        "output_tokens": 39,
+        "ttft_ms": 73.0269230000431
+      },
+      {
+        "id": "niah_8k_early",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 7026,
+        "output_tokens": 11,
+        "ttft_ms": 673.3476669999163
+      },
+      {
+        "id": "niah_8k_late",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 7062,
+        "output_tokens": 11,
+        "ttft_ms": 674.7914089999085
+      },
+      {
+        "id": "niah_16k_mid",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 14322,
+        "output_tokens": 13,
+        "ttft_ms": 1474.77178500003
+      },
+      {
+        "id": "niah_16k_late",
+        "category": "niah",
+        "passed": true,
+        "detail": "ok",
+        "input_tokens": 14368,
+        "output_tokens": 12,
+        "ttft_ms": 1474.0955580000445
+      }
+    ]
+  }
+}

@@ -45,13 +45,17 @@ TECH2WILD_REVISION = "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1"
 
 MAX_MODEL_LEN = 16896
 MAX_NUM_SEQS = 16
+MAX_NUM_SEQS_A100 = 32
 MAX_NUM_BATCHED_TOKENS_V2 = 2048
 GPU_MEMORY_UTIL = 0.94
 GPU_MEMORY_UTIL_V2 = 0.985
+GPU_MEMORY_UTIL_A100 = 0.92
 MAX_OUTPUT_TOKENS = 256
 CONCURRENCIES_DEFAULT = (1, 2, 4, 8)
+L4_HOURLY_USD = 0.75
+A100_HOURLY_USD_RATES = (1.80, 2.20, 2.50)
 
-# Archived measured NVIDIA L4 references for 4-way comparison.
+# Archived measured NVIDIA L4 references for multi-way comparison.
 ARCHIVED_L4_REFS = (
     dict(
         arm="ref_qwen3_vllm_l4",
@@ -80,17 +84,30 @@ ARCHIVED_L4_REFS = (
         quality_total=24,
     ),
     dict(
-        arm="ref_qwen4_vllm_l4_v1",
-        label="Qwen4-35B-A3B Custom vLLM v1 (disk PLE, no MTP, L4)",
-        solo_gen_tok_s=48.84,
-        solo_grounded_tok_s=55.97,
-        c2_agg_tok_s=82.67,
-        c4_agg_tok_s=131.77,
-        c8_agg_tok_s=135.28,
-        long_8k_tok_s=49.49,
-        long_16k_tok_s=51.70,
-        quality_passed=20,
+        arm="ref_qwen4_vllm_l4_v2_base",
+        label="Qwen4-35B-A3B Custom vLLM v2-lm8 (base, L4)",
+        solo_gen_tok_s=71.90,
+        solo_grounded_tok_s=71.40,
+        c2_agg_tok_s=116.43,
+        c4_agg_tok_s=177.18,
+        c8_agg_tok_s=262.65,
+        long_8k_tok_s=70.21,
+        long_16k_tok_s=70.21,
+        quality_passed=22,
         quality_total=24,
+    ),
+    dict(
+        arm="ref_qwen4_vllm_l4_v2_mtp1",
+        label="Qwen4-35B-A3B Custom vLLM v2-lm8 (MTP k=1 + fix, L4)",
+        solo_gen_tok_s=97.72,
+        solo_grounded_tok_s=103.53,
+        c2_agg_tok_s=151.42,
+        c4_agg_tok_s=181.09,
+        c8_agg_tok_s=182.54,
+        long_8k_tok_s=94.30,
+        long_16k_tok_s=77.91,
+        quality_passed=None,
+        quality_total=None,
     ),
 )
 
@@ -500,11 +517,19 @@ def build_qwen4_vllm_arms(
     mode: str = "path1_custom_l4",
     selected_names=None,
 ) -> list[dict]:
-    is_v2 = mode == "path1_custom_l4_v2"
-    tag = "L4-v2 mixed W4/W8, RAM-PLE" if is_v2 else "W4A16-g128, FP8-PLE"
-    base_max_seqs = 16
-    mtp_max_seqs = 12 if is_v2 else 8
-    mtp_gpu_util = max(gpu_memory_utilization, 0.995) if is_v2 else gpu_memory_utilization
+    is_l4_v2 = mode == "path1_custom_l4_v2"
+    is_a100 = mode in ("path2_custom_a100", "path2_tech2wild_a100")
+    if mode == "path2_custom_a100":
+        tag = "A100 custom v2-lm8, RAM-PLE"
+    elif mode == "path2_tech2wild_a100":
+        tag = "A100 Tech2wild W4A16, RAM-PLE"
+    elif is_l4_v2:
+        tag = "L4-v2 mixed W4/W8, RAM-PLE"
+    else:
+        tag = "W4A16-g128, FP8-PLE"
+    base_max_seqs = MAX_NUM_SEQS_A100 if is_a100 else 16
+    mtp_max_seqs = MAX_NUM_SEQS_A100 if is_a100 else (12 if is_l4_v2 else 8)
+    mtp_gpu_util = max(gpu_memory_utilization, 0.995) if is_l4_v2 else gpu_memory_utilization
     arms = [
         dict(
             name="vllm_qwen4_base",
@@ -530,9 +555,9 @@ def build_qwen4_vllm_arms(
             mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
             max_num_batched_tokens=max_num_batched_tokens,
             max_num_seqs=mtp_max_seqs,
-            cudagraph_capture_sizes=[1, 2, 4, 8, 16] if is_v2 else None,
+            cudagraph_capture_sizes=[1, 2, 4, 8, 16] if is_l4_v2 else None,
             mtp_tokens=1,
-            run_quality=not is_v2,
+            run_quality=not (is_l4_v2 or is_a100),
         ),
         dict(
             name="vllm_qwen4_mtp2",
@@ -544,9 +569,9 @@ def build_qwen4_vllm_arms(
             mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
             max_num_batched_tokens=max_num_batched_tokens,
             max_num_seqs=mtp_max_seqs,
-            cudagraph_capture_sizes=[1, 3, 6, 12, 24] if is_v2 else None,
+            cudagraph_capture_sizes=[1, 3, 6, 12, 24] if is_l4_v2 else None,
             mtp_tokens=2,
-            run_quality=is_v2,
+            run_quality=is_l4_v2 or is_a100,
         ),
     ]
     if selected_names:
@@ -674,13 +699,52 @@ def summarize_slice(records: list[dict], wall_s: float, spec_delta: dict | None 
     )
 
 
-def save_comparison_outputs(out: Path, arm_results: list[dict]):
-    save_json(out / "summary.json", dict(archived_l4_references=ARCHIVED_L4_REFS, arms=arm_results))
+def compute_unit_cost_comparison(arm_results: list[dict], *, mode: str) -> dict:
+    """Compare $/1M output tokens across measured arms vs archived L4 winners."""
+    def _usd_per_1m(hourly_usd: float, tok_s: float | None) -> float | None:
+        if not tok_s or tok_s <= 0:
+            return None
+        return round((hourly_usd / 3600.0) * (1_000_000.0 / tok_s), 4)
+
+    is_a100 = mode in ("path2_custom_a100", "path2_tech2wild_a100")
+    rates = A100_HOURLY_USD_RATES if is_a100 else (L4_HOURLY_USD,)
+    l4_refs = {
+        "qwen3_vllm_l4_c8": {"tok_s": 274.2, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 274.2)},
+        "qwen4_vllm_l4_v2_base_c8": {"tok_s": 262.65, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 262.65)},
+        "qwen4_vllm_l4_v2_mtp1_solo": {"tok_s": 97.72, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 97.72)},
+        "qwen4_llamacpp_l4_c8": {"tok_s": 173.6, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 173.6)},
+    }
+    arm_costs = []
+    for a in arm_results:
+        if a.get("status") != "ok":
+            continue
+        concs = a.get("concurrencies", {})
+        peak_key, peak_tok_s = "1", (a.get("solo_general") or {}).get("aggregate_output_tok_s") or 0.0
+        for ck in ("2", "4", "8", "16"):
+            val = (concs.get(ck) or {}).get("aggregate_output_tok_s") or 0.0
+            if val > peak_tok_s:
+                peak_key, peak_tok_s = ck, val
+        c8_tok_s = (concs.get("8") or {}).get("aggregate_output_tok_s")
+        arm_costs.append(dict(
+            arm=a["arm"],
+            solo_gen_tok_s=(a.get("solo_general") or {}).get("mean_per_user_decode_tok_s"),
+            c8_agg_tok_s=c8_tok_s,
+            peak_concurrency=int(peak_key),
+            peak_agg_tok_s=round(peak_tok_s, 2),
+            usd_per_1m_at_peak={f"${r:.2f}/hr": _usd_per_1m(r, peak_tok_s) for r in rates},
+            usd_per_1m_at_c8={f"${r:.2f}/hr": _usd_per_1m(r, c8_tok_s) for r in rates},
+        ))
+    return dict(mode=mode, l4_hourly_usd=L4_HOURLY_USD, l4_references=l4_refs, measured_arms=arm_costs)
+
+
+def save_comparison_outputs(out: Path, arm_results: list[dict], *, mode: str = "path1_custom_l4_v2"):
+    save_json(out / "summary.json", dict(mode=mode, archived_l4_references=ARCHIVED_L4_REFS, arms=arm_results))
+    save_json(out / "unit_cost_comparison.json", compute_unit_cost_comparison(arm_results, mode=mode))
     fields = [
         "arm", "label", "status", "kv_cache_tokens", "server_ready_seconds",
         "solo_gen_tok_s", "solo_gen_tpot_p50_ms", "solo_gen_accept_len",
         "solo_grounded_tok_s", "c2_agg_tok_s", "c4_agg_tok_s",
-        "c8_user_tok_s", "c8_agg_tok_s",
+        "c8_user_tok_s", "c8_agg_tok_s", "c16_user_tok_s", "c16_agg_tok_s",
         "long_8k_cold_ttft_ms", "long_8k_warm_ttft_ms", "long_8k_tok_s",
         "long_16k_cold_ttft_ms", "long_16k_warm_ttft_ms", "long_16k_tok_s",
         "quality_passed", "quality_total", "error",
@@ -720,6 +784,8 @@ def save_comparison_outputs(out: Path, arm_results: list[dict]):
                 c4_agg_tok_s=concs.get("4", {}).get("aggregate_output_tok_s"),
                 c8_user_tok_s=concs.get("8", {}).get("mean_per_user_decode_tok_s"),
                 c8_agg_tok_s=concs.get("8", {}).get("aggregate_output_tok_s"),
+                c16_user_tok_s=concs.get("16", {}).get("mean_per_user_decode_tok_s"),
+                c16_agg_tok_s=concs.get("16", {}).get("aggregate_output_tok_s"),
                 long_8k_cold_ttft_ms=(lc.get("ctx_8k_cold") or {}).get("ttft_ms", {}).get("p50"),
                 long_8k_warm_ttft_ms=(lc.get("ctx_8k_warm") or {}).get("ttft_ms", {}).get("p50"),
                 long_8k_tok_s=(lc.get("ctx_8k_cold") or {}).get("mean_per_user_decode_tok_s"),
@@ -744,10 +810,10 @@ data = json.loads((out / "summary.json").read_text(encoding="utf-8"))
 refs = data["archived_l4_references"]
 arms = [a for a in data.get("arms", []) if a.get("status") == "ok"]
 
-fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.5))
+fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.8))
 
 ax0 = axes[0]
-ref_labels = ["Qwen3 vLLM\\n(L4 ref)", "Qwen4 llama.cpp\\n(L4 target)", "Qwen4 vLLM v1\\n(before fix)"]
+ref_labels = ["Qwen3 vLLM\\n(L4 ref)", "Qwen4 llama.cpp\\n(L4 ref)", "Qwen4 v2 base\\n(L4 ref)", "Qwen4 v2 mtp1\\n(L4 ref)"]
 labels = ref_labels[:len(refs)] + [a["arm"] for a in arms]
 gen = [r["solo_gen_tok_s"] for r in refs] + [a["solo_general"]["mean_per_user_decode_tok_s"] or 0 for a in arms]
 grd = [r["solo_grounded_tok_s"] for r in refs] + [a["solo_grounded"]["mean_per_user_decode_tok_s"] or 0 for a in arms]
@@ -755,13 +821,13 @@ x = list(range(len(labels)))
 ax0.bar([i - 0.18 for i in x], gen, width=0.35, label="Solo General (tok/s)")
 ax0.bar([i + 0.18 for i in x], grd, width=0.35, label="Solo Grounded (tok/s)")
 ax0.set_xticks(x)
-ax0.set_xticklabels(labels, rotation=16, ha="right", fontsize=8.5)
+ax0.set_xticklabels(labels, rotation=18, ha="right", fontsize=8.5)
 ax0.set_ylabel("Per-User Output tok/s")
-ax0.set_title("Solo Decode: Custom vLLM Qwen4 vs Qwen3 & llama.cpp")
+ax0.set_title("Solo Decode: Measured Arms vs Archived L4 References")
 ax0.legend(fontsize=8)
 
 ax1 = axes[1]
-styles = [("s", "--", "black"), ("^", ":", "tab:red"), ("x", "-.", "gray")]
+styles = [("s", "--", "black"), ("^", ":", "tab:red"), ("x", "-.", "gray"), ("d", "--", "tab:purple")]
 for idx, r in enumerate(refs):
     mk, ls, col = styles[idx % len(styles)]
     ax1.plot([1, 2, 4, 8], [r["solo_gen_tok_s"], r["c2_agg_tok_s"], r["c4_agg_tok_s"], r["c8_agg_tok_s"]],
@@ -769,14 +835,14 @@ for idx, r in enumerate(refs):
 for a in arms:
     cs = [1]
     vals = [a["solo_general"]["aggregate_output_tok_s"] or 0]
-    for ck in ("2", "4", "8"):
+    for ck in ("2", "4", "8", "16"):
         if ck in a.get("concurrencies", {}):
             cs.append(int(ck))
             vals.append(a["concurrencies"][ck]["aggregate_output_tok_s"] or 0)
     ax1.plot(cs, vals, marker="o", linewidth=2.2, label=a["arm"])
 ax1.set_xlabel("Concurrency")
 ax1.set_ylabel("Aggregate Output tok/s")
-ax1.set_title("Multi-User Throughput Scaling (c=1..8)")
+ax1.set_title("Multi-User Throughput Scaling")
 ax1.grid(alpha=0.3)
 ax1.legend(fontsize=8)
 
@@ -789,8 +855,8 @@ def prepare_model_for_mode(python: Path, args, out: Path) -> Path:
     if args.checkpoint_dir:
         return args.checkpoint_dir.resolve()
 
-    if args.mode in ("path1_custom_l4", "path1_custom_l4_v2"):
-        is_v2 = args.mode == "path1_custom_l4_v2"
+    if args.mode in ("path1_custom_l4", "path1_custom_l4_v2", "path2_custom_a100"):
+        is_v2 = args.mode in ("path1_custom_l4_v2", "path2_custom_a100")
         ckpt_name = "custom--Qwen4-35B-A3B-L4-v2-lm8" if is_v2 else "custom--Qwen4-35B-A3B-W4A16-g128-L4"
         model_dir = ROOT / "models" / ckpt_name
         drive_dir = args.drive / "checkpoints" / ckpt_name
@@ -849,15 +915,15 @@ def main():
     parser.add_argument("--notebook-config", type=Path)
     parser.add_argument(
         "--mode",
-        choices=("path1_custom_l4_v2", "path1_custom_l4", "path2_tech2wild_a100", "path3_tech2wild_l4_offload"),
+        choices=("path1_custom_l4_v2", "path1_custom_l4", "path2_custom_a100", "path2_tech2wild_a100", "path3_tech2wild_l4_offload"),
         default="path1_custom_l4_v2",
     )
     parser.add_argument("--checkpoint-dir", type=Path, help="Optional pre-staged local Qwen4 checkpoint dir.")
     parser.add_argument("--arms", help="Optional comma-separated arm names.")
-    parser.add_argument("--concurrencies", default="1,2,4,8")
+    parser.add_argument("--concurrencies", default=None, help="Comma-separated concurrencies (default: 1,2,4,8,16 on A100; 1,2,4,8 on L4).")
     parser.add_argument("--kv-cache-dtype", default="fp8", help="Use 'fp8' on L4 (SM 8.9), 'auto' on A100 (SM 8.0).")
-    parser.add_argument("--mamba-ssm-cache-dtype", default=None, help="Override Mamba/DeltaNet SSM state dtype (default: bfloat16 in v2, auto otherwise).")
-    parser.add_argument("--max-num-batched-tokens", type=int, default=None, help="Chunked prefill cap (default: 2048 in v2 to reclaim activation VRAM).")
+    parser.add_argument("--mamba-ssm-cache-dtype", default=None, help="Override Mamba/DeltaNet SSM state dtype (default: bfloat16 in v2/A100, auto otherwise).")
+    parser.add_argument("--max-num-batched-tokens", type=int, default=None, help="Chunked prefill cap (default: 2048 on L4 v2, auto on A100).")
     parser.add_argument("--gpu-memory-utilization", type=float, default=None)
     parser.add_argument("--cpu-offload-gb", type=float, default=0.0)
     parser.add_argument("--ple-disk-offload", action="store_true", help="Read FP8 PLE from disk instead of keeping it in host RAM.")
@@ -869,13 +935,16 @@ def main():
     if not args.drive.is_dir():
         parser.error("Mount Google Drive and create the experiment root before running.")
 
-    is_v2 = args.mode == "path1_custom_l4_v2"
+    is_l4_v2 = args.mode == "path1_custom_l4_v2"
+    is_a100 = args.mode in ("path2_custom_a100", "path2_tech2wild_a100")
     if args.gpu_memory_utilization is None:
-        args.gpu_memory_utilization = GPU_MEMORY_UTIL_V2 if is_v2 else GPU_MEMORY_UTIL
+        args.gpu_memory_utilization = GPU_MEMORY_UTIL_A100 if is_a100 else (GPU_MEMORY_UTIL_V2 if is_l4_v2 else GPU_MEMORY_UTIL)
     if args.mamba_ssm_cache_dtype is None:
-        args.mamba_ssm_cache_dtype = "bfloat16" if is_v2 else "auto"
-    if args.max_num_batched_tokens is None and is_v2:
+        args.mamba_ssm_cache_dtype = "bfloat16" if (is_l4_v2 or is_a100) else "auto"
+    if args.max_num_batched_tokens is None and is_l4_v2:
         args.max_num_batched_tokens = MAX_NUM_BATCHED_TOKENS_V2
+    if args.concurrencies is None:
+        args.concurrencies = "1,2,4,8,16" if is_a100 else "1,2,4,8"
     if args.mode == "path3_tech2wild_l4_offload" and args.cpu_offload_gb <= 0:
         args.cpu_offload_gb = 3.0
 
@@ -936,7 +1005,7 @@ def main():
             max_num_batched_tokens=args.max_num_batched_tokens,
             ple_disk_offload=args.ple_disk_offload,
             gpu_memory_utilization=args.gpu_memory_utilization, cpu_offload_gb=args.cpu_offload_gb,
-            max_model_len=MAX_MODEL_LEN, max_num_seqs=MAX_NUM_SEQS,
+            max_model_len=MAX_MODEL_LEN, max_num_seqs=MAX_NUM_SEQS_A100 if is_a100 else MAX_NUM_SEQS,
             concurrencies=concurrencies, max_output_tokens=MAX_OUTPUT_TOKENS, arms=arms,
         ))
 
@@ -1117,6 +1186,8 @@ def main():
                     save_json(arm_dir / "summary.json", entry)
                     arm_results.append(entry)
                     c8_agg = conc_summaries.get("8", {}).get("aggregate_output_tok_s") or 0.0
+                    c16_agg = conc_summaries.get("16", {}).get("aggregate_output_tok_s")
+                    c16_str = f" | c16_agg={c16_agg:.2f} tok/s" if c16_agg is not None else ""
                     s_gen = solo_gen["mean_per_user_decode_tok_s"] or 0.0
                     s_grd = solo_grd["mean_per_user_decode_tok_s"] or 0.0
                     spec_info = solo_gen.get("spec_decode") or {}
@@ -1126,9 +1197,9 @@ def main():
                         if spec_info.get("mean_accepted_tokens_per_step") is not None else ""
                     )
                     print(
-                        f"  {arm['name']}: solo_gen={s_gen:.2f} tok/s (vs llama.cpp 79.7: {s_gen-79.7:+.2f}) | "
-                        f"solo_grd={s_grd:.2f} tok/s (vs 85.7: {s_grd-85.7:+.2f}) | "
-                        f"c8_agg={c8_agg:.2f} tok/s (vs 173.6: {c8_agg-173.6:+.2f}){acc_str}"
+                        f"  {arm['name']}: solo_gen={s_gen:.2f} tok/s (vs L4 mtp1 97.7: {s_gen-97.72:+.2f}) | "
+                        f"solo_grd={s_grd:.2f} tok/s (vs L4 mtp1 103.5: {s_grd-103.53:+.2f}) | "
+                        f"c8_agg={c8_agg:.2f} tok/s (vs L4 base 262.7: {c8_agg-262.65:+.2f}){c16_str}{acc_str}"
                         + (f" | quality={quality_res['passed']}/{quality_res['total']}" if quality_res else ""),
                         flush=True,
                     )
@@ -1180,7 +1251,7 @@ def main():
                     )
                     if p_mem.get("mtp_audit"):
                         print(f"  Live MTP Tensor Audit: {json.dumps(p_mem['mtp_audit'])}", flush=True)
-                save_comparison_outputs(out, arm_results)
+                save_comparison_outputs(out, arm_results, mode=args.mode)
                 sync_to_drive(out, args.drive, relative)
 
         run_logged(

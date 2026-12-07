@@ -1,9 +1,10 @@
 # Inference Lab — L4 Pilot Engineering Report
 
-**Updated:** 6 December 2026  
+**Updated:** 7 December 2026  
 **Target workload:** Interactive research assistance  
 **Production baseline (verified):** `vLLM 0.19.1` serving `ELVISIO/Qwen3-30B-A3B-AWQ` (`834359b0faf39073052b60d5775f1134cd2ed494`) on **1× NVIDIA L4 (24 GB)** behind the custom Phase 7 OpenAI-compatible gateway (`gateway/`).  
-**Next-gen L4 breakthrough (verified 6 Dec 2026):** Custom mixed-precision `Qwen4-35B-A3B` (56B total: 35B MoE + 20.5B PLE + 2B MTP) on **1× NVIDIA L4** (`vLLM 0.35.0rc1` + our custom W4/W8 quantizer + our **`1.43 GiB` upstream MTP leak fix**) achieving **`97.72–103.53 tok/s` solo** (`81.4%–97.4%` MTP acceptance) and **`262.65 tok/s` at `c=8`** — beating `llama.cpp` on **every metric** and outperforming `Qwen3-30B-A3B` on solo and 8k/16k decode speed!
+**Next-gen L4 breakthrough (verified 6 Dec 2026):** Custom mixed-precision `Qwen4-35B-A3B` (56B total: 35B MoE + 20.5B PLE + 2B MTP) on **1× NVIDIA L4** (`vLLM 0.35.0rc1` + our custom W4/W8 quantizer + our **`1.43 GiB` upstream MTP leak fix**) achieving **`97.72–103.53 tok/s` solo** (`81.4%–97.4%` MTP acceptance) and **`262.65 tok/s` at `c=8`** — beating `llama.cpp` on **every metric** and outperforming `Qwen3-30B-A3B` on solo and 8k/16k decode speed!  
+**A100-SXM4-80GB scaling proof (verified 7 Dec 2026):** Exact same custom `v2-lm8` checkpoint + `1.43 GiB` MTP fix on **1× NVIDIA A100-SXM4-80GB** (`vLLM 0.35.0rc1.dev359`, BF16 KV, `1.38M` KV tokens) unlocked **`vllm_qwen4_mtp2`** (`k=2`) at **`268.49 tok/s` solo general**, **`313.44 tok/s` solo grounded** (`2.67/3.00` tok/step), **`1,010.94 tok/s` at `c=8`** (`153.2 tok/s` per user), **`1,846.86 tok/s` at `c=16`** (`149.1 tok/s` per user), flat **`262.1 / 260.7 tok/s`** at 8k/16k, and **`\$0.27–\$0.38 / 1M output tokens`** at peak load!
 
 ---
 
@@ -239,11 +240,50 @@ Run `20261206_162033_641407` + `20261206_172504_345488` verified the fix on the 
    - **Interactive / Coding Specialist (`vllm_qwen4_mtp1`):** **`97.7–103.5 tok/s` solo**, **`94.3 tok/s` @ 8k**, **`77.9 tok/s` @ 16k**, **`~70 tok/s` per user at `c=8`** (`19.5k` KV pool).
    - **High-Concurrency Team Server (`vllm_qwen4_base`):** **`262.7 tok/s` @ `c=8`** (+51.3% faster than `llama.cpp`), **`41.4k` KV pool**, **`22/24` quality** (**4/4 100% NIAH**).
    - *(Meanwhile, `Qwen3-30B-A3B-AWQ` on `vLLM 0.19.1` remains the highest-KV-capacity general L4 workhorse at `84.5k` KV tokens, `274–324 tok/s` @ `c=8`, and `23/24` quality.)*
-3. **Upstream impact + Path 2 A100 preview:** Our `1.43 GiB` leak fix also benefits every single-GPU / TP=1 Qwen4 deployment on A100/H100 (freeing `1.43–1.90 GiB` of extra KV cache — ready to submit upstream to `vllm-project/vllm`). Next up, **Path 2 on Colab A100 40 GB** (1,382 GB/s HBM2e, 5.2× L4 bandwidth + `~16 GiB` KV headroom + lossless BF16 attention + native MTP `k=1/2`) and **Path 3 (`Tech2wild` L4 offload control)** will complete our full cross-GPU architectural matrix.
+3. **Upstream impact & confirmed scaling onto A100 (Section 8):** Our `1.43 GiB` leak fix was re-confirmed on a newer nightly build (`vLLM 0.35.0rc1.dev359+ga43016526`, where upstream *still* lacked `has_own_embed_tokens`) on **NVIDIA A100-SXM4-80GB**, cleanly reclaiming the exact same **`1,462.58 MiB`** and proving our L4-first engineering scales explosively onto datacenter GPUs (**`313.4 tok/s` solo, `1,846.9 tok/s` @ `c=16`**).
 
 ---
 
-## 8. Glossary of Abbreviations & Terms
+## 8. A100-SXM4-80GB Scaling, MTP `k=2` Unlock & Unit-Cost Crossover (Notebook 17)
+
+To close the cross-GPU scaling chapter with zero confounders, **Notebook 17** (`notebooks/17_Qwen4_35B_A3B_Custom_vLLM_A100.ipynb`, run `results/qwen4_vllm_path2_custom_a100/20261206_233121_706978`) ran our **exact same `custom--Qwen4-35B-A3B-L4-v2-lm8` checkpoint** and **2-file `1.43 GiB` MTP fix** on **1× `NVIDIA A100-SXM4-80GB`** (`SM 8.0`, `85.1 GB` HBM2e, `vLLM 0.35.0rc1.dev359+ga43016526`). Because Ampere SM 8.0 has no native FP8 Tensor Cores, our harness automatically switched `--kv-cache-dtype auto` (BF16 KV), kept `--mamba-ssm-cache-dtype bfloat16`, `--gpu-memory-utilization 0.92`, `--max-num-seqs 32`, and full default CUDA graphs, and benchmarked all 3 arms (`base`, `mtp1`, `mtp2`) across `c = 1, 2, 4, 8, 16`, 8k/16k long context, and the 24-task quality suite.
+
+### A. Measured L4 vs. A100-SXM4-80GB Scaling Table (Identical Custom Weights)
+
+| Arm (`custom--Qwen4-35B-A3B-L4-v2-lm8`) | GPU | Model Load / KV Pool | Solo Gen (`tok/s`) | Solo Grd (`tok/s`) | MTP Tok/Step (Gen / Grd) | `c=4` Agg | `c=8` Agg (`per-user`) | `c=16` Agg (`per-user`) | 8k / 16k Cold → Warm APC | 8k / 16k Decode (`tok/s`) | 24-Task Quality |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `vllm_qwen4_base` | **L4 (24 GB)** | 18.59 GiB / 41,366 | 71.90 | 71.40 | — | 177.18 | 262.65 (`—`) | — | 1.66/3.33 s → 252/180 ms | 70.2 / 70.2 | **22/24** |
+| `vllm_qwen4_mtp1` | **L4 (24 GB)** | 19.08 GiB / 19,456 | 97.72 | 103.53 | 1.814 / 1.974 | 181.09 | 182.54 (`69.9`) | — | 1.71/3.36 s → 263/194 ms | 94.3 / 77.9 | *(14/14 ok)* |
+| **`vllm_qwen4_base`** | **A100-80GB** | 18.59 GiB / **1,751,682** | **154.50** | **154.41** | — | **444.10** | **757.65** (`108.9`) | **1,251.58** (`88.5`) | **0.82/1.46 s → 184/175 ms** | **154.0 / 153.8** | 20/24 |
+| **`vllm_qwen4_mtp1`** | **A100-80GB** | 19.08 GiB / **1,504,462** | **240.11** | **257.78** | **1.837 / 1.981** | **583.09** | **892.60** (`135.5`) | **1,804.96** (`136.1`) | **0.83/1.46 s → 74.7/181 ms** | **241.1 / 228.4** | *(14/14 ok)* |
+| **🏆 `vllm_qwen4_mtp2`** | **A100-80GB** | 19.08 GiB / **1,375,533** | **268.49** | **313.44** | **2.269 / 2.670** | **657.62** | **1,010.94** (`153.2`) | **1,846.86** (`149.1`) | **0.82/1.50 s → 74.2/187 ms** | **262.1 / 260.7** | **21/24** |
+
+### B. Key Technical Findings on A100-SXM4-80GB
+1. **Breaking 300+ tok/s solo & 1,847 tok/s aggregate on a 56B-total model:** With `mtp2` unlocked (`k=2`), solo decode hit **`268.49 tok/s`** general (`3.71 ms` p50 TPOT) and **`313.44 tok/s`** grounded (`3.23 ms` p50 TPOT, **`2.670 / 3.000`** tok/step = `83.5%` draft acceptance). Under heavy concurrency, **`c=8` broke `1,010.94 agg tok/s` (`153.2 tok/s` per user)** and **`c=16` reached `1,846.86 agg tok/s` (`149.1 tok/s` per user across 16 simultaneous users!)**.
+2. **Flat 260+ tok/s long-context decode + 1.38M KV pool:** Hybrid Gated DeltaNet + Sparse Attention kept decode speed virtually flat from 0 to 16k tokens (**`262.11 tok/s` @ 8k**, **`260.74 tok/s` @ 16k**), with **`0.82 s / 1.50 s`** cold TTFT dropping to **`74.2 ms / 186.7 ms`** on warm APC hits and **`1.38M–1.75M` tokens** of BF16 KV cache. *(On a 40 GB A100, the same `19.08 GiB` model load still leaves ~15–17 GiB for `mtp2` ≈ 400k+ KV tokens.)*
+3. **Multi-step MTP quality verified (`21/24` ≥ `20/24`):** Both A100 `base` (`20/24`) and A100 `mtp2` (`21/24`) scored **4/4 (100%) JSON**, **4/4 (100%) 8k/16k NIAH**, and **7/8 Code** (same 1-char paren typo in `code_merge_intervals` as L4). `mtp2` scored **6/8 Math** vs. `base`'s **5/8 Math** — proving multi-step MTP `k=2` does **not** degrade quality (14/14 solo outputs clean).
+4. **Live audit re-confirmed our `1.43 GiB` bug & RAM-PLE pinning:** On `vLLM 0.35.0rc1.dev359` (8 commits newer than our L4 A/B run), `"upstream_already_has_flag": false` still held, our patch freed the exact same **`1,462.58 MiB`**, and the audit confirmed the **`19.07 GiB` FP8-PLE table** (`[160003584, 128] float8_e4m3fn`) stayed pinned in host RAM/UVA.
+
+### C. L4 vs. A100 Unit-Cost Crossover & Deployment Decision Matrix
+
+| Deployment Profile | Measured Throughput | Hourly GPU Rate | Cost per 1M Output Tokens | Workday Monthly Bill (220 hr/mo) | Best Fit |
+|---|---:|---:|---:|---:|---|
+| **1× L4 (`Qwen3-30B-A3B-AWQ`, `c=8`)** | 274.2 tok/s | \$0.75/hr | **\$0.76 / 1M** | **\$165/mo** | Best fixed-budget general multi-tenant default (`84.5k` KV, `23/24` quality) |
+| **1× L4 (`Qwen4 v2-lm8 base`, `c=8`)** | 262.7 tok/s | \$0.75/hr | **\$0.79 / 1M** | **\$165/mo** | Best fixed-budget Qwen4 multi-user server (`41.4k` KV, `22/24` quality) |
+| **1× L4 (`Qwen4 v2-lm8 mtp1`, solo)** | 97.7–103.5 tok/s | \$0.75/hr | \$2.13 / 1M *(solo)* | **\$165/mo** | Best fixed-budget interactive coding/RAG node (`94.3 tok/s` @ 8k) |
+| **1× A100-80GB (`Qwen4 v2-lm8 mtp2`, `c=8`)** | **1,010.9 tok/s** | \$1.80–\$2.50/hr | **\$0.49–\$0.69 / 1M** | \$396–\$550/mo | **Beats L4 per-token cost at `c=8`** while giving 8 users `153 tok/s` each! |
+| **1× A100-80GB (`Qwen4 v2-lm8 mtp2`, `c=16`)** | **1,846.9 tok/s** | \$1.80–\$2.50/hr | **\$0.27–\$0.38 / 1M** | \$396–\$550/mo | **2×–3× cheaper per output token than L4** for high-concurrency / batch workloads (`149 tok/s` × 16 users!) |
+
+**Bottom line for the team:** Start on **1× L4 (\$154–\$176/mo workday)** while team concurrency is 1–4 simultaneous users — it delivers 93–103.5 tok/s solo at the lowest fixed monthly spend. The moment sustained concurrency crosses **~6–8 active streams** (or you need 300 tok/s interactive coding + 1M+ KV cache), upgrading to **1× A100 running our exact same custom `v2-lm8` + `mtp2` stack** actually **lowers your cost per million tokens by 2×–3×** while multiplying per-user speed by ~2.5×–3×.
+
+### D. Measured Scope & Physical Limits (Transparency Notes)
+- **MTP 24-task quality coverage:** The full 24-task deterministic quality suite was directly scored on **`vllm_qwen4_base` on L4 (`22/24`)**, **`vllm_qwen4_base` on A100 (`20/24`)**, and **`vllm_qwen4_mtp2` on A100 (`21/24` — 4/4 JSON, 4/4 NIAH, 7/8 code, 6/8 math)**, confirming multi-step MTP (`k=2`) preserves quality on the exact `v2-lm8` checkpoint. On 1× L4 specifically, `vllm_qwen4_mtp1` verified 14/14 coherent solo responses (and is a strict 1-step subset of the same lossless verifier), though the full 24-task suite was not separately re-run on L4 `mtp1`.
+- **`mtp2` (`k=2`) physical VRAM floor on 1× L4 (`22.03 GiB`):** Even after our `1.43 GiB` MTP fix (`19.08 GiB` model load) and 5-size CUDA graphs (`[1, 3, 6, 12, 24]`), `vllm_qwen4_mtp2` missed `--max-model-len 16896` allocation on 1× L4 by **`0.10 GiB`** (`0.36` available vs. `0.46 GiB` required). Fitting `mtp2` on L4 would require capping `--max-model-len` to `8192` or reducing CUDA graph batch sizes, trading away KV headroom for only ~12% solo speedup (per A100 `mtp2` vs. `mtp1`: `268.5` vs. `240.1 tok/s`). Accordingly, **`mtp1` is the practical L4 sweet spot (`19.5k` KV at 16k)** and **`mtp2` is the A100 sweet spot (`1.38M` KV)**.
+- **Exact A100 hardware measured:** Colab assigned an **`NVIDIA A100-SXM4-80GB`** (`85.1 GB`, ~2,039 GB/s HBM2e). Because model load is only `19.08 GiB`, `mtp2` still fits comfortably on a 40 GB A100 (~15–17 GiB KV ≈ 400k+ tokens), while throughput numbers above specifically reflect the measured SXM4-80GB runtime.
+
+---
+
+## 9. Glossary of Abbreviations & Terms
 
 | Term | Meaning | Plain-English Explanation |
 |---|---|---|

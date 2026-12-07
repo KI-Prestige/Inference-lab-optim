@@ -1,0 +1,8 @@
+arm,label,status,kv_cache_tokens,server_ready_seconds,solo_gen_tok_s,solo_gen_tpot_p50_ms,solo_gen_accept_len,solo_grounded_tok_s,c2_agg_tok_s,c4_agg_tok_s,c8_user_tok_s,c8_agg_tok_s,c16_user_tok_s,c16_agg_tok_s,long_8k_cold_ttft_ms,long_8k_warm_ttft_ms,long_8k_tok_s,long_16k_cold_ttft_ms,long_16k_warm_ttft_ms,long_16k_tok_s,quality_passed,quality_total,error
+ref_qwen3_vllm_l4,"Qwen3-30B-A3B-AWQ (vLLM 0.19.1, FP8 KV, L4)",archived_ref,,,93.2,,,91.3,163.9,219.2,,274.2,,,,,81.7,,,73.1,23,24,
+ref_qwen4_llamacpp_l4,"Qwen4-35B-A3B UD-IQ4_XS (llama.cpp MTP k=2, L4)",archived_ref,,,79.7,,,85.7,97.8,126.3,,173.6,,,,,70.6,,,70.8,23,24,
+ref_qwen4_vllm_l4_v2_base,"Qwen4-35B-A3B Custom vLLM v2-lm8 (base, L4)",archived_ref,,,71.9,,,71.4,116.43,177.18,,262.65,,,,,70.21,,,70.21,22,24,
+ref_qwen4_vllm_l4_v2_mtp1,"Qwen4-35B-A3B Custom vLLM v2-lm8 (MTP k=1 + fix, L4)",archived_ref,,,97.72,,,103.53,151.42,181.09,,182.54,,,,,94.3,,,77.91,,,
+vllm_qwen4_base,"Qwen4-35B-A3B vLLM (A100 custom v2-lm8, RAM-PLE, no MTP)",ok,1751682,436.11,154.5,6.472721986274426,,154.41,248.18,444.1,108.86,757.65,88.54,1251.58,822.9308039999523,183.85973700014802,154.04,1462.641844000018,174.99702400004935,153.83,20,24,
+vllm_qwen4_mtp1,"Qwen4-35B-A3B vLLM (A100 custom v2-lm8, RAM-PLE, MTP k=1)",ok,1504462,154.03,240.11,4.1825849784318585,1.8372302158273381,257.78,375.91,583.09,135.47,892.6,136.06,1804.96,831.53752599992,74.66077799995219,241.08,1462.0533810000325,181.24447300010615,228.41,,,
+vllm_qwen4_mtp2,"Qwen4-35B-A3B vLLM (A100 custom v2-lm8, RAM-PLE, MTP k=2)",ok,1375533,104.02,268.49,3.7057257862742,2.2694013303769403,313.44,425.21,657.62,153.18,1010.94,149.08,1846.86,824.305374000005,74.19670599983874,262.11,1500.7750309998755,186.70086299994182,260.74,21,24,

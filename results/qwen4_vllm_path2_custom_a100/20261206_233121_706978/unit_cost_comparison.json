@@ -1,0 +1,75 @@
+{
+  "mode": "path2_custom_a100",
+  "l4_hourly_usd": 0.75,
+  "l4_references": {
+    "qwen3_vllm_l4_c8": {
+      "tok_s": 274.2,
+      "usd_per_1m_at_0_75": 0.7598
+    },
+    "qwen4_vllm_l4_v2_base_c8": {
+      "tok_s": 262.65,
+      "usd_per_1m_at_0_75": 0.7932
+    },
+    "qwen4_vllm_l4_v2_mtp1_solo": {
+      "tok_s": 97.72,
+      "usd_per_1m_at_0_75": 2.1319
+    },
+    "qwen4_llamacpp_l4_c8": {
+      "tok_s": 173.6,
+      "usd_per_1m_at_0_75": 1.2001
+    }
+  },
+  "measured_arms": [
+    {
+      "arm": "vllm_qwen4_base",
+      "solo_gen_tok_s": 154.5,
+      "c8_agg_tok_s": 757.65,
+      "peak_concurrency": 16,
+      "peak_agg_tok_s": 1251.58,
+      "usd_per_1m_at_peak": {
+        "$1.80/hr": 0.3995,
+        "$2.20/hr": 0.4883,
+        "$2.50/hr": 0.5549
+      },
+      "usd_per_1m_at_c8": {
+        "$1.80/hr": 0.6599,
+        "$2.20/hr": 0.8066,
+        "$2.50/hr": 0.9166
+      }
+    },
+    {
+      "arm": "vllm_qwen4_mtp1",
+      "solo_gen_tok_s": 240.11,
+      "c8_agg_tok_s": 892.6,
+      "peak_concurrency": 16,
+      "peak_agg_tok_s": 1804.96,
+      "usd_per_1m_at_peak": {
+        "$1.80/hr": 0.277,
+        "$2.20/hr": 0.3386,
+        "$2.50/hr": 0.3847
+      },
+      "usd_per_1m_at_c8": {
+        "$1.80/hr": 0.5602,
+        "$2.20/hr": 0.6846,
+        "$2.50/hr": 0.778
+      }
+    },
+    {
+      "arm": "vllm_qwen4_mtp2",
+      "solo_gen_tok_s": 268.49,
+      "c8_agg_tok_s": 1010.94,
+      "peak_concurrency": 16,
+      "peak_agg_tok_s": 1846.86,
+      "usd_per_1m_at_peak": {
+        "$1.80/hr": 0.2707,
+        "$2.20/hr": 0.3309,
+        "$2.50/hr": 0.376
+      },
+      "usd_per_1m_at_c8": {
+        "$1.80/hr": 0.4946,
+        "$2.20/hr": 0.6045,
+        "$2.50/hr": 0.6869
+      }
+    }
+  ]
+}

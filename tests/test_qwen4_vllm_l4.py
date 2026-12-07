@@ -130,6 +130,40 @@ class Qwen4VllmL4Tests(unittest.TestCase):
         self.assertEqual(spec_json["method"], "mtp")
         self.assertEqual(spec_json["num_speculative_tokens"], 2)
 
+    def test_vllm_qwen4_path2_custom_a100_arms_and_unit_cost(self):
+        arms = q4v.build_qwen4_vllm_arms(
+            model_path=Path("/models/custom--Qwen4-35B-A3B-L4-v2-lm8"),
+            kv_cache_dtype="auto",
+            gpu_memory_utilization=q4v.GPU_MEMORY_UTIL_A100,
+            mamba_ssm_cache_dtype="bfloat16",
+            max_num_batched_tokens=None,
+            mode="path2_custom_a100",
+        )
+        self.assertEqual([a["name"] for a in arms], ["vllm_qwen4_base", "vllm_qwen4_mtp1", "vllm_qwen4_mtp2"])
+        self.assertEqual(arms[0]["max_num_seqs"], 32)
+        self.assertEqual(arms[2]["max_num_seqs"], 32)
+        self.assertAlmostEqual(arms[2]["gpu_memory_utilization"], 0.92)
+        self.assertIsNone(arms[1]["cudagraph_capture_sizes"])
+        self.assertIsNone(arms[2]["cudagraph_capture_sizes"])
+        self.assertTrue(arms[0]["run_quality"])
+        self.assertFalse(arms[1]["run_quality"])
+        self.assertTrue(arms[2]["run_quality"])
+
+        cost = q4v.compute_unit_cost_comparison(
+            [
+                dict(
+                    arm="vllm_qwen4_base", status="ok",
+                    solo_general=dict(mean_per_user_decode_tok_s=180.0, aggregate_output_tok_s=180.0),
+                    concurrencies={"8": dict(aggregate_output_tok_s=900.0), "16": dict(aggregate_output_tok_s=1200.0)},
+                ),
+            ],
+            mode="path2_custom_a100",
+        )
+        self.assertEqual(cost["measured_arms"][0]["peak_concurrency"], 16)
+        self.assertAlmostEqual(cost["measured_arms"][0]["peak_agg_tok_s"], 1200.0)
+        self.assertIn("$1.80/hr", cost["measured_arms"][0]["usd_per_1m_at_peak"])
+        self.assertAlmostEqual(cost["measured_arms"][0]["usd_per_1m_at_peak"]["$1.80/hr"], 0.4167, places=3)
+
     def test_parse_server_memory_metrics_for_ab_proof(self):
         import tempfile
         with tempfile.TemporaryDirectory() as td:
@@ -184,25 +218,34 @@ class Qwen4VllmL4Tests(unittest.TestCase):
         self.assertEqual(summary["succeeded"], 1)
         self.assertAlmostEqual(summary["mean_per_user_decode_tok_s"], 100.0)
 
-    def test_notebook_16_matches_repo_sources_and_compiles(self):
-        nb_path = ROOT / "notebooks/16_Qwen4_35B_A3B_Custom_vLLM_L4.ipynb"
-        nb = json.loads(nb_path.read_text(encoding="utf-8"))
-        seen = set()
-        for idx, cell in enumerate(nb["cells"]):
-            if cell["cell_type"] != "code":
-                continue
-            src = "".join(cell["source"])
-            if src.startswith("%%writefile /content/inference-lab/"):
-                header, body = src.split("\n", 1)
-                rel = header.removeprefix("%%writefile /content/inference-lab/").strip()
-                seen.add(rel)
-                expected = (ROOT / rel).read_text(encoding="utf-8").strip()
-                self.assertEqual(body.strip(), expected, f"Notebook 16 cell drift in {rel}")
-                compile(body, rel, "exec")
-            else:
-                compile(src, f"nb16_cell_{idx}", "exec")
-        self.assertIn("scripts/quantize_qwen4_l4.py", seen)
-        self.assertIn("engines/vllm/qwen4_vllm_l4_benchmark.py", seen)
+    def test_notebooks_16_and_17_match_repo_sources_and_compile(self):
+        for rel_nb, expected_gpu, expected_mode in (
+            ("notebooks/16_Qwen4_35B_A3B_Custom_vLLM_L4.ipynb", "L4", "path1_custom_l4_v2"),
+            ("notebooks/17_Qwen4_35B_A3B_Custom_vLLM_A100.ipynb", "A100", "path2_custom_a100"),
+        ):
+            nb_path = ROOT / rel_nb
+            nb = json.loads(nb_path.read_text(encoding="utf-8"))
+            self.assertEqual(nb["metadata"]["colab"]["gpuType"], expected_gpu)
+            seen = set()
+            run_found = False
+            for idx, cell in enumerate(nb["cells"]):
+                if cell["cell_type"] != "code":
+                    continue
+                src = "".join(cell["source"])
+                if src.startswith("%%writefile /content/inference-lab/"):
+                    header, body = src.split("\n", 1)
+                    rel = header.removeprefix("%%writefile /content/inference-lab/").strip()
+                    seen.add(rel)
+                    expected = (ROOT / rel).read_text(encoding="utf-8").strip()
+                    self.assertEqual(body.strip(), expected, f"{rel_nb} cell drift in {rel}")
+                    compile(body, rel, "exec")
+                else:
+                    compile(src, f"{rel_nb}_cell_{idx}", "exec")
+                    if f"MODE = '{expected_mode}'" in src:
+                        run_found = True
+            self.assertTrue(run_found, f"{rel_nb} missing default MODE = '{expected_mode}'")
+            self.assertIn("scripts/quantize_qwen4_l4.py", seen)
+            self.assertIn("engines/vllm/qwen4_vllm_l4_benchmark.py", seen)
 
 
 if __name__ == "__main__":

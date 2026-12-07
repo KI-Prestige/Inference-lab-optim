@@ -1,0 +1,14 @@
+{
+  "name": "vllm_qwen4_mtp1",
+  "label": "Qwen4-35B-A3B vLLM (A100 custom v2-lm8, RAM-PLE, MTP k=1)",
+  "model_path": "/content/inference-lab/models/custom--Qwen4-35B-A3B-L4-v2-lm8",
+  "kv_cache_dtype": "auto",
+  "gpu_memory_utilization": 0.92,
+  "cpu_offload_gb": 0.0,
+  "mamba_ssm_cache_dtype": "bfloat16",
+  "max_num_batched_tokens": null,
+  "max_num_seqs": 32,
+  "cudagraph_capture_sizes": null,
+  "mtp_tokens": 1,
+  "run_quality": false
+}
