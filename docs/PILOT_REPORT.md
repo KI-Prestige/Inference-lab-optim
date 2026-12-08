@@ -1,13 +1,20 @@
 # Inference Lab — L4 Pilot Engineering Report
 
-**Updated:** 8 December 2026  
-**Target workload:** Interactive research assistance  
-**Production baseline (verified):** `vLLM 0.19.1` serving `ELVISIO/Qwen3-30B-A3B-AWQ` (`834359b0faf39073052b60d5775f1134cd2ed494`) on **1× NVIDIA L4 (24 GB)** behind the custom Phase 7 OpenAI-compatible gateway (`gateway/`).  
-**Next-gen L4 breakthrough (verified 6 Dec 2026):** Custom mixed-precision `Qwen4-35B-A3B` (56B total: 35B MoE + 20.5B PLE + 2B MTP) on **1× NVIDIA L4** (`vLLM 0.35.0rc1` + our custom W4/W8 quantizer + our **`1.43 GiB` upstream MTP leak fix**) achieving **`97.72–103.53 tok/s` solo** (`81.4%–97.4%` MTP acceptance) and **`262.65 tok/s` at `c=8`** — beating `llama.cpp` on **every metric** and outperforming `Qwen3-30B-A3B` on solo and 8k/16k decode speed!  
-**A100-SXM4-80GB scaling proof (verified 7 Dec 2026):** Exact same custom `v2-lm8` checkpoint + `1.43 GiB` MTP fix on **1× NVIDIA A100-SXM4-80GB** (`vLLM 0.35.0rc1.dev359`, BF16 KV, `1.38M` KV tokens) unlocked **`vllm_qwen4_mtp2`** (`k=2`) at **`268.49 tok/s` solo general**, **`313.44 tok/s` solo grounded** (`2.67/3.00` tok/step), **`1,010.94 tok/s` at `c=8`** (`153.2 tok/s` per user), **`1,846.86 tok/s` at `c=16`** (`149.1 tok/s` per user), flat **`262.1 / 260.7 tok/s`** at 8k/16k, and **`\$0.27–\$0.38 / 1M output tokens`** at peak load!  
-**G4 Blackwell RTX PRO 6000 Server Edition breakthrough (verified 8 Dec 2026):** Exact same custom `v2-lm8` checkpoint + our **1-line Blackwell Humming SM 12.0 kernel fix** (`humming-kernels` + `_HUMMING_PREFERRED_CAPABILITIES`) + `vLLM 0.35.0` GA MTP fixes on **1× `NVIDIA RTX PRO 6000 Blackwell Server Edition` (96 GB GDDR7, SM 12.0)** hit **`336.94 tok/s` solo general** (`2.93 ms` TPOT), **`398.05 tok/s` solo grounded**, **`1,438.93 tok/s` at `c=8`** (`208.2 tok/s` per user), **`2,195.08 tok/s` at `c=16`** (`166.7 tok/s` per user), **`2.38M–3.51M` FP8 KV tokens**, and **`\$0.22–\$0.30 / 1M output tokens`** — **beating official Native Blackwell `NVFP4` (`RadixArk/Qwen4-35B-A3B-NVFP4`) by +36%–+53% in solo decode and +23% at `c=16`** on the exact same GPU!
+**Updated** 8 December 2026
 
----
+**Scope** Interactive research assistance and single-GPU serving benchmarks.
+
+**Verified pilot** vLLM 0.19.1 with `ELVISIO/Qwen3-30B-A3B-AWQ` at revision `834359b0faf39073052b60d5775f1134cd2ed494` on one NVIDIA L4, behind the OpenAI-compatible gateway.
+
+## In this report
+
+- [Pilot findings and deployment context](#l4-pilot)
+- [Experiment methodology and additional L4 measurements](#l4-methodology)
+- [Qwen4 on L4](#qwen4-l4) and [MTP memory A/B verification](#mtp-proof)
+- [A100-80GB scaling](#a100-scaling) and [G4 Blackwell comparison](#blackwell-results)
+- [Cost formulas](#cost-model) and [benchmark index](#benchmark-index)
+
+<a name="l4-pilot"></a>
 
 ## 1. Executive Summary — What We Achieved
 
@@ -26,6 +33,12 @@ We took a 30.5B-parameter Mixture-of-Experts (MoE) model on a single low-cost **
 | **End-to-end pilot gateway (`gateway/`)** | None | **7/7 live checks passed** (auth, quotas, metering, `/metrics`) | Production-ready |
 
 > **Important distinction:** Always separate **per-user decode speed** (**~93–96 tok/s solo**, **~24–49 tok/s per user** under multi-user load) from **aggregate GPU throughput** (**151–288 tok/s uncached**, **~498 tok/s with shared-prefix caching** across ~24 concurrent requests).
+
+### Deployment and cost context
+
+- **L4 pilot.** The verified baseline is Qwen3 on tuned vLLM with the OpenAI-compatible gateway. The [deployment checklist](../infrastructure/DEPLOY_CHECKLIST.md) covers the Linux rollout. The [Qwen4 L4 results](#qwen4-l4) cover a separate serving configuration with the same hardware budget.
+- **A100 and G4.** The [A100 scaling run](#a100-scaling) and [Blackwell comparison](#blackwell-results) cover higher concurrency. In the G4 experiments, the custom Humming configuration led decode throughput, while the RadixArk NVFP4 configuration gave faster cold prefill and scored higher on the 24-task quality suite.
+- **Cost model.** The dollar figures use assumed hourly rates and the measured throughput or count of qualifying completions. Hourly prices, billable hours, and utilization are scenario inputs. See the [cost formulas](#cost-model) and the GPU scaling tables.
 
 ---
 
@@ -54,6 +67,8 @@ An NVIDIA L4 has **24 GB GDDR6** and **300 GB/s** peak memory bandwidth (~230–
 
 ---
 
+<a name="l4-methodology"></a>
+
 ## 3. Methodology — Controlled Engineering Progression
 
 Every improvement was isolated one variable at a time on reproducible, version-pinned runs with raw logs, token counts, and plots archived to Google Drive:
@@ -77,6 +92,35 @@ Every improvement was isolated one variable at a time on reproducible, version-p
 7. **Phase 7 (Pilot Service Stack & Live Verification — Notebook `10`):**
    - Built zero-dependency OpenAI-compatible gateway (`gateway/`), Prometheus + Grafana alerting (`monitoring/`), and Docker Compose / systemd deployment templates (`infrastructure/`).
    - Verified **7/7 automated checks live on Colab L4** (auth, readiness, default `enable_thinking=False`, SSE streaming + usage injection, `-thinking` opt-in, `429` RPM limiting + `403/200` RBAC, 16-request concurrent burst at 1.40 s p95 E2E, and exact SQLite ↔ Prometheus reconciliation).
+
+### Additional L4 benchmark measurements
+
+| Baseline experiment | Measured outcome |
+|---|---|
+| Checkpoint smoke test | vLLM returned a 29-token answer in 5.0 s. |
+| Short-prompt concurrency | With 44 input tokens, throughput rose from 17.5 tokens/s at concurrency 1 to 265.3 at 16. |
+| Long-prompt concurrency | With 4,096 input tokens, throughput stayed near 66 tokens/s from concurrency 8 to 16. Median first-token latency rose from 2.54 s to 15.88 s. |
+| Steady arrivals | At 33 offered requests/min, the second half also completed 33/min. p95 first-token latency was 0.96 s, with zero waiting requests in the queue samples. |
+| Bursts of five | At 30 requests/min, p95 first-token latency rose from 0.96 s to 6.70 s. The share starting within 2 s fell from 100% to 40%. |
+
+The eager mixed replay used 150 requests per engine at 30 requests/min. The targets were 2 s to first token and 15 s to completion. At $1/GPU-hour, vLLM delivered 1,057 qualifying requests/GPU-hour at $0.946 per 1,000. SGLang delivered 933 qualifying requests/GPU-hour at $1.072 per 1,000. Their p95 completion times were 17.17 s and 29.72 s, respectively. SGLang’s Marlin kernel precompile took 316.77 s on the first successful run.
+
+**Output length.** With the tuned FP8-KV configuration, the 128-, 192-, and 256-token output sweeps each qualified 150/150 requests. The prompt contained 1,024 tokens and the offered rate was 30 requests/min. p95 completion times were 1.61 s, 2.88 s, and 5.68 s, respectively.
+
+**Prefix caching.** Across 60 bursty chat requests with about 1,959 input tokens, enabling prefix caching reduced p95 completion time from 5.61 s to 3.89 s and peak KV usage from 12.3% to 3.25%. Waiting episodes fell from six to zero. The higher-rate capacity sweep separately measured 13,924 qualifying requests/GPU-hour at 240 requests/min with shared prefixes. The engine rematch subsequently measured 14,028 at the same offered rate.
+
+**Tuned engine rematch.** The four points below used the tuned configurations for both engines.
+
+| Workload | vLLM | SGLang |
+|---|---:|---:|
+| Uncached, 60 requests/min | 100% qualified, 10.08 s p95 completion | 87.5% qualified, 21.96 s p95 completion |
+| Uncached, 120 requests/min | 4,220 qualifying requests/GPU-hour, 447 ms p99 inter-token latency | 3,261 qualifying requests/GPU-hour, 1,299 ms p99 inter-token latency |
+| Shared prefix, 120 requests/min | 4.46 s p95 completion, 48 ms p99 inter-token latency | 5.01 s p95 completion, 129 ms p99 inter-token latency |
+| Shared prefix, 240 requests/min | 480/480 qualified, 5.67 s p95 completion, 51.5 ms p95 inter-token latency | 480/480 qualified, 9.84 s p95 completion, 147.7 ms p95 inter-token latency |
+
+**Pilot gateway.** All 16 requests in the streaming burst succeeded. p50 and p95 completion times were 0.81 s and 1.40 s. The SQLite usage ledger and Prometheus metrics reconciled, and all 21 HTTP 200 responses in the verification run met the targets.
+
+See the [benchmark index](#benchmark-index) for the run files behind these figures.
 
 ---
 
@@ -125,6 +169,8 @@ $$\mathbb{E}[\text{distinct active experts}] \approx 128 \left(1 - \left(1 - \fr
 - Therefore at batch 1, `eagle3_k3` accepted $2.26$ tokens/step while step time grew $\sim 2.47\times$ ($2.26 / 2.47 = 0.92\times \rightarrow$ slower solo).
 - At batch 8, base decode already hits $\sim 128(1 - (1 - 8/128)^8) \approx 52$ experts per step, so verifying draft tokens adds far less marginal weight traffic—yielding our measured **+18%–23% speedup at concurrency 4–8**!
 
+<a name="cost-model"></a>
+
 ### D. Unit-Economics & TCO Formulas
 
 $$\text{Cost per 1,000 qualifying requests} = \frac{1{,}000 \times R_{\text{GPU}}}{Q_{\text{hr}} \times U}$$
@@ -166,6 +212,8 @@ Following the Phase 7 pilot validation, we completed three deep engineering trac
 
 ---
 
+<a name="qwen4-l4"></a>
+
 ## 6. Next-Gen Breakthrough: Custom `Qwen4-35B-A3B` on 1× NVIDIA L4 (`Notebooks 15–16`)
 
 Alibaba released **`Qwen/Qwen4-35B-A3B`** (Apache-2.0) with a hybrid architecture totaling **~56B parameters**: **35B MoE backbone** (256 experts, top-8 + 1 shared, 30 Gated DeltaNet linear-attention layers + 10 Sparse Attention layers, 1M context) + **20.5B Per-Layer N-gram Embedding (PLE / Engram)** lookup table (`19.1 GiB` FP8) + **2B built-in Multi-Token Prediction (MTP)** speculative draft layer.
@@ -198,6 +246,8 @@ Most teams assume Qwen4-35B-A3B requires 40–80 GB GPUs (A100/H100). Consistent
 | **24-Task Quality Suite** | 23/24 (95.8%) | 23/24 (95.8%) | 20/24 (83.3%) | **22/24 (91.7%)** *(4/4 NIAH, 4/4 JSON, 7/8 math, 7/8 code)* | Coherent across 14/14 solo prompts *(97.4% grounded MTP agreement)* |
 
 ---
+
+<a name="mtp-proof"></a>
 
 ## 7. Upstream Bug Discovery & Provable A/B Verification (`1.43 GiB` `Qwen4ExpMTP` Memory Leak in `vLLM 0.35`)
 
@@ -232,8 +282,10 @@ Run `20261206_162033_641407` + `20261206_172504_345488` verified the fix on the 
 |---|---|---|---|
 | **Layer 1: White-Box GPU Pointer Proof** (`mtp_pointer_ab_proof.json`) | `embed_shared: false`, `reclaimed_mib: 32.0 / 64.0` | **`embed_shared: true`, `lm_head_shared: true`, `reclaimed_mib: 64.0 / 64.0`** | **100% duplicate reclaimed** |
 | **Layer 2: Live `Qwen4ExpMTP` VRAM Load** (`mtp_ab_verification.json`) | `Model loading took 20.51 GiB` | **`Model loading took 19.08 GiB`** (`explicitly_freed_mib: 1462.58`: `old_embed.weight: 970.0 MiB` + `old_lm_head.weight_packed: 485.0 MiB` + `old_lm_head.weight_scale: 7.58 MiB`) | **`-1.43 GiB` exact drop!** |
-| **Layer 2: Live Pre-Graph Available KV Cache** | `0.25 GiB` → **CRASHED before graphs** | **`1.70 GiB`** (`1.92 GiB` @ `util=0.995`) → **CUDA graphs + server READY (`19,456` KV tok)** | **`+1.45 GiB` (`6.8×` more KV VRAM!)** |
-| **Layer 3: Live Speculative Acceptance & Speed** (`20261206_172504`) | Could not start | **`81.4%` solo general (`97.72 tok/s`)**, **`97.4%` solo grounded (`103.53 tok/s`)**, **`88.5%–88.9%` at `c=2/4/8` (`151–183 agg tok/s`)**, coherent 14/14 outputs | **Lossless, full-speed MTP unlocked on 1× L4** |
+| **Layer 2: Available KV memory during the A/B run** | 0.25 GiB | 1.70 GiB | 1.45 GiB reclaimed for KV cache |
+| **Layer 3: Live Speculative Acceptance & Speed** (`20261206_172504`) | — | **`81.4%` solo general (`97.72 tok/s`)**, **`97.4%` solo grounded (`103.53 tok/s`)**, **`88.5%–88.9%` at `c=2/4/8` (`151–183 agg tok/s`)**, coherent 14/14 outputs | **Lossless, full-speed MTP unlocked on 1× L4** |
+
+Both arms of the same-session [A/B run](../results/qwen4_vllm_path1_custom_l4_v2/20261206_162033_641407/mtp_ab_verification.json) stopped before completing inference. The separate [patched benchmark](../results/qwen4_vllm_path1_custom_l4_v2/20261206_172504_345488/comparison.csv) reached readiness with 19,456 KV tokens at 0.995 GPU-memory utilization and recorded the Layer 3 measurements.
 
 ### E. What Our Current Win Means for the Team & Roadmap
 1. **Validated hardware-efficiency philosophy:** Running a **56B-total next-generation model at `97.7–103.5 tok/s` solo and `262.7 tok/s` at `c=8` on a single \$0.75/hr 24 GB L4** proves that disciplined systems engineering (mixed-precision quantization, kernel profiling, host-RAM PLE, BF16 SSM state, and fixing upstream memory leaks) delivers **enterprise-class speed at budget-GPU economics** — without jumping straight to expensive H100/A100 rentals.
@@ -244,6 +296,8 @@ Run `20261206_162033_641407` + `20261206_172504_345488` verified the fix on the 
 3. **Upstream impact & cross-architecture confirmation (Sections 8–9):** Our `1.43 GiB` leak fix was re-confirmed on both `vLLM 0.35.0rc1.dev359` (A100-SXM4-80GB: `1,462.58 MiB` freed) and `vLLM 0.35.0` GA (G4 Blackwell: `1,462.58 MiB` freed on `v2-lm8` and **`1,940.0 MiB` (`1.89 GiB`) freed** on official `RadixArk/Qwen4-35B-A3B-NVFP4` whose `lm_head` is BF16!). Upstream vLLM issue `#72538` (filed 7 Dec 2026, ~30 hours after our Dec 6 A/B proof) independently corroborated the exact Python referent behind Defect #2: `record_checkpoint_layout()` caches `model._ckpt_modules = list(model.named_modules())` on `Qwen4ExpMTP` *before* `load_eagle_model()` swaps `embed_tokens` and `lm_head` (a zero-patch workaround when `VLLM_RELOAD_MODE` is supported is `VLLM_RELOAD_MODE=layerwise`).
 
 ---
+
+<a name="a100-scaling"></a>
 
 ## 8. A100-SXM4-80GB Scaling, MTP `k=2` Unlock & Unit-Cost Crossover (Notebook 17)
 
@@ -283,6 +337,8 @@ To close the cross-GPU scaling chapter with zero confounders, **Notebook 17** (`
 - **Exact A100 hardware measured:** Colab assigned an **`NVIDIA A100-SXM4-80GB`** (`85.1 GB`, ~2,039 GB/s HBM2e). Because model load is only `19.08 GiB`, `mtp2` still fits comfortably on a 40 GB A100 (~15–17 GiB KV ≈ 400k+ tokens), while throughput numbers above specifically reflect the measured SXM4-80GB runtime.
 
 ---
+
+<a name="blackwell-results"></a>
 
 ## 9. G4 Blackwell (`NVIDIA RTX PRO 6000 Blackwell`, 96 GB, SM 12.0): Custom Humming SM120 vs. Native `NVFP4` & 3-GPU Scaling Matrix (`Notebook 18` + `colab-cli`)
 
@@ -366,3 +422,40 @@ The exact vLLM layer dispatch tables in `server.log` explain the entire performa
 | **Gated DeltaNet (GDN)** | Linear-Attention / Recurrent SSM Layer | Constant-memory recurrent sequence layer interleaved with Sparse Attention in Qwen4 (30 GDN + 10 Sparse Attention) to keep long-context KV growth small and decode speed flat to 16k+. |
 | **W4A16 / W8A16 Marlin** | 4-bit / 8-bit Weights, 16-bit Activations | Weight-only integer quantization formats accelerated by NVIDIA Marlin CUDA kernels — cutting VRAM and memory-bandwidth reads by 2× (W8) or 4× (W4) while keeping activations in BF16/FP16. |
 | **RPM / RBAC / TCO** | Requests Per Minute / Role-Based Access Control / Total Cost of Ownership | Gateway rate-limiting unit, user-vs-admin permissions, and full monthly/unit operating cost including idle utilization. |
+
+---
+
+<a name="benchmark-index"></a>
+
+## 11. Benchmark index
+
+Each completed experiment links to its notebook and archived measurements. The [experiment guide](NEXT_EXPERIMENT.md) covers the serving setup. For the Qwen4 G4 runs, the [Colab CLI runner](../scripts/colab_cli_runner.py) provides an automated entry point.
+
+### Qwen3 on L4
+
+| Notebook | Experiment | Evidence |
+|---|---|---|
+| [01](../notebooks/01_Model_Inference_Baseline.ipynb) | Checkpoint and serving smoke test | [Results](../results/model_inference_smoke/20261201_085454_014269/results.json) |
+| [02](../notebooks/02_Streamed_Benchmark_L4.ipynb) | Short-prompt concurrency | [Comparison](../results/streamed_benchmark/20261201_235144_742525/comparison.csv) |
+| [03](../notebooks/03_Long_Prompt_Benchmark_L4.ipynb) | 4,096-token concurrency | [Comparison](../results/long_prompt_benchmark/20261202_002638_210725/comparison.csv) |
+| [04](../notebooks/04_Open_Loop_Benchmark_L4.ipynb) | Fixed arrival rates | [Comparison](../results/open_loop_benchmark/20261202_010725_981301/comparison.csv) |
+| [05](../notebooks/05_Burst_Benchmark_L4.ipynb) | Even arrivals and five-request bursts | [Comparison](../results/burst_benchmark/20261202_212512_933968/comparison.csv) |
+| [06](../notebooks/06_Mixed_Engine_Comparison_L4.ipynb) | Eager vLLM and SGLang mixed replay | [Summary](../results/mixed_engine_comparison/20261202_232344_002586/summary.json) |
+| [07](../notebooks/07_vLLM_Optimization_Suite_L4.ipynb) | vLLM optimization and quality checks | [Ablation](../results/vllm_optimization_suite/20261203_142347_149418/comparison.csv), [quality](../results/vllm_optimization_suite/20261203_142347_149418/quality_comparison.json), [output length](../results/vllm_optimization_suite/20261203_142347_149418/stage3a_output_length_sweep/comparison.csv), [prefix caching](../results/vllm_optimization_suite/20261203_142347_149418/stage3b_prefix_caching/comparison.csv) |
+| [08](../notebooks/08_Capacity_Saturation_Sweep_L4.ipynb) | Capacity and GPU cost | [Rate sweep](../results/capacity_saturation_sweep/20261203_155838_635385/comparison.csv), [cost summary](../results/capacity_saturation_sweep/20261203_155838_635385/tco_summary.json) |
+| [09](../notebooks/09_Tuned_Engine_Rematch_L4.ipynb) | Tuned vLLM and SGLang | [Comparison](../results/tuned_engine_rematch/20261203_174943_291842/comparison.csv) |
+| [10](../notebooks/10_Pilot_Stack_Colab_Test.ipynb) | Live gateway verification | [Verification](../results/pilot_stack_test/20261203_190123_535462/pilot_verification.json) |
+| [11](../notebooks/11_Speculative_Decoding_L4.ipynb) | N-gram and EAGLE-3 decoding | [Comparison](../results/speculative_decoding_l4/20261203_200739_564553/comparison.csv) |
+| [12](../notebooks/12_Kernel_Profiler_L4.ipynb) | Kernel profiling and backend ablation | [Kernels](../results/kernel_profiler_l4/20261204_120821_673758/stage1_kineto_profile/top_kernels.csv), [backends](../results/kernel_profiler_l4/20261204_120821_673758/stage2_backend_ablation/comparison.csv) |
+| [13](../notebooks/13_Long_Context_Quality_L4.ipynb) | 4k–16k contexts, CPU KV offload, and quality | [Context sweep](../results/long_context_quality_l4/20261204_132210_206987/stage1_long_context/comparison.csv), [FP8 quality](../results/long_context_quality_l4/20261204_132210_206987/stage3_quality/fp8_kv/quality_suite.json) |
+
+### A100 hardware and Qwen4 scaling
+
+| Notebook | Experiment | Evidence |
+|---|---|---|
+| SSH run | A100 hardware, bandwidth, and roofline | [Hardware results](https://github.com/Th3Samaritan/Inference-lab/blob/ed249051ee9c72cb503d27ef4b72628956c14bdf/results/hardware_baseline/20261129_035204_105826/results.json) |
+| [14](../notebooks/14_A100_MoE_vs_Dense_Benchmark.ipynb) | Qwen3 MoE and dense Qwen3-32B on A100-40GB | Ready to run |
+| [15](../notebooks/15_Qwen4_35B_A3B_L4_Benchmark.ipynb) | Qwen4 llama.cpp baseline on L4 | [Comparison](../results/qwen4_35b_a3b_l4/20261204_103738_235044/comparison.csv) |
+| [16](../notebooks/16_Qwen4_35B_A3B_Custom_vLLM_L4.ipynb) | Custom Qwen4 vLLM on L4 and MTP memory fix | [v1](../results/qwen4_vllm_path1_custom_l4/20261205_141149_957437/comparison.csv), [v2 base](../results/qwen4_vllm_path1_custom_l4_v2/20261205_214937_148640/comparison.csv), [A/B proof](../results/qwen4_vllm_path1_custom_l4_v2/20261206_162033_641407/mtp_ab_verification.json), [v2 MTP](../results/qwen4_vllm_path1_custom_l4_v2/20261206_172504_345488/comparison.csv) |
+| [17](../notebooks/17_Qwen4_35B_A3B_Custom_vLLM_A100.ipynb) | Custom Qwen4 on A100-80GB | [Comparison](../results/qwen4_vllm_path2_custom_a100/20261206_233121_706978/comparison.csv), [unit costs](../results/qwen4_vllm_path2_custom_a100/20261206_233121_706978/unit_cost_comparison.json) |
+| [18](../notebooks/18_Qwen4_35B_A3B_Custom_vLLM_G4_Blackwell.ipynb) | Humming SM120 and RadixArk NVFP4 on G4 Blackwell | [Humming base](../results/qwen4_vllm_path2_custom_g4_blackwell/20261208_164515_246255/comparison.csv), [Humming MTP](../results/qwen4_vllm_path2_custom_g4_blackwell/20261208_173238_283845/comparison.csv), [NVFP4](../results/qwen4_vllm_path2_g4_nvfp4/20261208_173840_829407/comparison.csv) |
