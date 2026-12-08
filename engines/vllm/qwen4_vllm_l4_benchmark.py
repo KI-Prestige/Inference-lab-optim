@@ -42,6 +42,8 @@ SERVED_MODEL = "qwen4-35b-a3b-w4a16-l4"
 
 TECH2WILD_REPO_ID = "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE"
 TECH2WILD_REVISION = "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1"
+RADIXARK_NVFP4_REPO_ID = "RadixArk/Qwen4-35B-A3B-NVFP4"
+RADIXARK_NVFP4_REVISION = "7d83fac3c8f038eebf69d6373e332853fb5001a7"
 
 MAX_MODEL_LEN = 16896
 MAX_NUM_SEQS = 16
@@ -54,8 +56,9 @@ MAX_OUTPUT_TOKENS = 256
 CONCURRENCIES_DEFAULT = (1, 2, 4, 8)
 L4_HOURLY_USD = 0.75
 A100_HOURLY_USD_RATES = (1.80, 2.20, 2.50)
+G4_BLACKWELL_HOURLY_USD_RATES = (1.70, 2.00, 2.40)
 
-# Archived measured NVIDIA L4 references for multi-way comparison.
+# Archived measured L4 & A100-80GB references for multi-way comparison.
 ARCHIVED_L4_REFS = (
     dict(
         arm="ref_qwen3_vllm_l4",
@@ -108,6 +111,20 @@ ARCHIVED_L4_REFS = (
         long_16k_tok_s=77.91,
         quality_passed=None,
         quality_total=None,
+    ),
+    dict(
+        arm="ref_qwen4_vllm_a100_v2_mtp2",
+        label="Qwen4-35B-A3B Custom vLLM v2-lm8 (MTP k=2 + fix, A100-80GB)",
+        solo_gen_tok_s=268.49,
+        solo_grounded_tok_s=313.44,
+        c2_agg_tok_s=425.21,
+        c4_agg_tok_s=657.62,
+        c8_agg_tok_s=1010.94,
+        c16_agg_tok_s=1846.86,
+        long_8k_tok_s=262.11,
+        long_16k_tok_s=260.74,
+        quality_passed=21,
+        quality_total=24,
     ),
 )
 
@@ -186,6 +203,7 @@ action = sys.argv[1]
 root = Path(vllm.__file__).resolve().parent
 mtp_file = root / "models" / "qwen4_exp" / "nvidia" / "mtp.py"
 eagle_file = root / "v1" / "worker" / "gpu" / "spec_decode" / "eagle" / "utils.py"
+spec_file = root / "config" / "speculative.py"
 
 def sha256(p: Path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
@@ -201,6 +219,7 @@ report = {
     "vllm_version": vllm.__version__,
     "mtp_patched": False,
     "eagle_utils_patched": False,
+    "speculative_qwen4_moe_patched": False,
     "upstream_already_has_flag": False,
     "sha256": {},
     "unified_diff": {},
@@ -218,28 +237,50 @@ if mtp_file.is_file():
     else:
         src = orig_src
         anchor = "        self.config = config\n        self.model = Qwen4ExpMultiTokenPredictor(\n"
-        if "has_own_embed_tokens" in src:
-            mtp_file.write_text(src, encoding="utf-8")
+        lm_anchor = (
+            "            self.lm_head = ParallelLMHead(\n"
+            "                config.vocab_size,\n"
+            "                config.hidden_size,\n"
+            "                prefix=maybe_prefix(prefix, \"lm_head\"),\n"
+            "            )\n"
+        )
+        lm_inject = (
+            "            self.lm_head = ParallelLMHead(\n"
+            "                config.vocab_size,\n"
+            "                config.hidden_size,\n"
+            "                quant_config=self.quant_config,\n"
+            "                prefix=maybe_prefix(prefix, \"lm_head\"),\n"
+            "            )\n"
+        )
+        new_src = src
+        changed = False
+        if "has_own_embed_tokens" in new_src:
             report["mtp_patched"] = True
             report["notes"].append("mtp.py already declares has_own_embed_tokens upstream")
-        elif anchor in src:
+        elif anchor in new_src:
             inject = (
                 "        self.config = config\n"
                 "        self.has_own_embed_tokens = bool(getattr(config, 'mtp_use_dedicated_embeddings', False))\n"
                 "        self.has_own_lm_head = False\n"
                 "        self.model = Qwen4ExpMultiTokenPredictor(\n"
             )
-            new_src = src.replace(anchor, inject, 1)
-            mtp_file.write_text(new_src, encoding="utf-8")
+            new_src = new_src.replace(anchor, inject, 1)
             report["mtp_patched"] = True
+            changed = True
+        else:
+            report["notes"].append("mtp.py anchor not found")
+        if lm_anchor in new_src:
+            new_src = new_src.replace(lm_anchor, lm_inject, 1)
+            report["notes"].append("patched Qwen4ExpMTP ParallelLMHead to pass quant_config (PR #71999)")
+            changed = True
+        if changed:
+            mtp_file.write_text(new_src, encoding="utf-8")
             report["unified_diff"]["mtp.py"] = "".join(difflib.unified_diff(
                 orig_src.splitlines(keepends=True), new_src.splitlines(keepends=True),
                 fromfile="a/vllm/models/qwen4_exp/nvidia/mtp.py",
                 tofile="b/vllm/models/qwen4_exp/nvidia/mtp.py", n=2,
             ))
             report["notes"].append(f"patched {mtp_file}")
-        else:
-            report["notes"].append("mtp.py anchor not found")
     report["sha256"]["mtp.py"] = sha256(mtp_file)
 
 if eagle_file.is_file():
@@ -356,6 +397,36 @@ if eagle_file.is_file():
             report["notes"].append("eagle/utils.py anchor not found")
     report["sha256"]["eagle_utils.py"] = sha256(eagle_file)
 
+if spec_file.is_file():
+    spec_orig = ensure_orig(spec_file)
+    sorig_src = spec_orig.read_text(encoding="utf-8")
+    if action == "revert":
+        spec_file.write_text(sorig_src, encoding="utf-8")
+        report["notes"].append("reverted config/speculative.py to stock upstream")
+    else:
+        sanchor = '        if hf_config.model_type in {"qwen4_exp", "qwen4_exp_text"}:\n'
+        if '"qwen4_moe"' in sorig_src:
+            spec_file.write_text(sorig_src, encoding="utf-8")
+            report["speculative_qwen4_moe_patched"] = True
+            report["notes"].append("config/speculative.py already maps qwen4_moe upstream")
+        elif sanchor in sorig_src:
+            snew_src = sorig_src.replace(
+                sanchor,
+                '        if hf_config.model_type in {"qwen4_exp", "qwen4_exp_text", "qwen4_moe", "qwen4_moe_text"}:\n',
+                1,
+            )
+            spec_file.write_text(snew_src, encoding="utf-8")
+            report["speculative_qwen4_moe_patched"] = True
+            report["unified_diff"]["speculative.py"] = "".join(difflib.unified_diff(
+                sorig_src.splitlines(keepends=True), snew_src.splitlines(keepends=True),
+                fromfile="a/vllm/config/speculative.py",
+                tofile="b/vllm/config/speculative.py", n=2,
+            ))
+            report["notes"].append(f"patched {spec_file}")
+        else:
+            report["notes"].append("config/speculative.py qwen4_exp anchor not found")
+    report["sha256"]["speculative.py"] = sha256(spec_file)
+
 print(json.dumps(report), flush=True)
 """
     log_file = out / f"mtp_sharing_patch_{action}.log"
@@ -440,7 +511,89 @@ print(json.dumps({"unpatched_behavior": unpatched, "patched_behavior": patched})
     return proof
 
 
-def setup_qwen4_vllm_env(out: Path, *, apply_mtp_patch: bool = True) -> tuple[Path, dict]:
+def patch_vllm_blackwell_humming_priority(python: Path, out: Path) -> dict:
+    """Install humming-kernels and prioritize Humming over Marlin on Blackwell SM 100/120/121.
+
+    On Blackwell (SM 12.0, e.g. Colab G4 RTX PRO 6000 with driver 580.82.07), prebuilt vLLM
+    Marlin kernels rely on `8.0+PTX` JIT compilation that fails with `cudaErrorUnsupportedPtxVersion`
+    (vllm#36579). Installing `humming-kernels` and adding `{100, 120, 121}` to vLLM's
+    `_HUMMING_PREFERRED_CAPABILITIES` switches both W4A16/W8A16 linear layers and W4A16 MoE
+    experts to JIT-compiled native SM 120 CUDA kernels matching the local toolkit/driver.
+    """
+    uv = shutil.which("uv")
+    install_cmd = (
+        [uv, "pip", "install", "--python", str(python), "humming-kernels"]
+        if uv else
+        [str(python), "-m", "pip", "install", "humming-kernels"]
+    )
+    run_logged(install_cmd, out / "install_humming_kernels.log")
+
+    patch_code = r"""
+import difflib, hashlib, importlib, json, re
+from pathlib import Path
+import vllm
+
+root = Path(vllm.__file__).resolve().parent
+prio_file = root / "model_executor" / "layers" / "quantization" / "utils" / "humming" / "priority.py"
+
+def sha256(p: Path) -> str | None:
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+report = {
+    "vllm_version": vllm.__version__,
+    "priority_file": str(prio_file),
+    "patched": False,
+    "has_humming": False,
+    "prefers_humming_120": False,
+    "sha256": None,
+    "unified_diff": None,
+    "notes": [],
+}
+
+if prio_file.is_file():
+    orig = prio_file.with_suffix(prio_file.suffix + ".inference_lab_orig")
+    if not orig.is_file():
+        orig.write_bytes(prio_file.read_bytes())
+    orig_src = orig.read_text(encoding="utf-8")
+    m = re.search(r"(_HUMMING_PREFERRED_CAPABILITIES\s*=\s*frozenset\(\{)([^}]*)(\}\))", orig_src)
+    if m:
+        existing = {int(x.strip()) for x in m.group(2).split(",") if x.strip().isdigit()}
+        merged = sorted(existing | {90, 100, 120, 121})
+        replacement = f"{m.group(1)}{', '.join(str(x) for x in merged)}{m.group(3)}"
+        new_src = orig_src[:m.start()] + replacement + orig_src[m.end():]
+        prio_file.write_text(new_src, encoding="utf-8")
+        report["patched"] = True
+        report["unified_diff"] = "".join(difflib.unified_diff(
+            orig_src.splitlines(keepends=True), new_src.splitlines(keepends=True),
+            fromfile="a/vllm/model_executor/layers/quantization/utils/humming/priority.py",
+            tofile="b/vllm/model_executor/layers/quantization/utils/humming/priority.py", n=2,
+        ))
+        report["notes"].append(f"updated _HUMMING_PREFERRED_CAPABILITIES -> {merged}")
+    else:
+        report["notes"].append("_HUMMING_PREFERRED_CAPABILITIES pattern not found")
+    report["sha256"] = sha256(prio_file)
+else:
+    report["notes"].append("priority.py not found in installed vLLM")
+
+try:
+    from vllm.utils.import_utils import has_humming
+    import vllm.model_executor.layers.quantization.utils.humming.priority as hp
+    importlib.reload(hp)
+    report["has_humming"] = bool(has_humming())
+    report["prefers_humming_120"] = bool(hp.prefers_humming(120))
+except Exception as exc:
+    report["notes"].append(f"verification warning: {exc}")
+
+print(json.dumps(report), flush=True)
+"""
+    log_file = out / "blackwell_humming_patch.log"
+    run_logged([str(python), "-c", patch_code], log_file, env_overrides=vllm_subprocess_env(python))
+    info = json.loads(log_file.read_text(encoding="utf-8").splitlines()[-1])
+    save_json(out / "blackwell_humming_patch.json", info)
+    return info
+
+
+def setup_qwen4_vllm_env(out: Path, *, apply_mtp_patch: bool = True, enable_blackwell_humming: bool = False) -> tuple[Path, dict]:
     """Create isolated .venv-vllm-qwen4 with vLLM nightly (Day-0 Qwen4), transformers, compressed-tensors, ninja."""
     env_dir = ROOT / ".venv-vllm-qwen4"
     python = env_dir / "bin" / "python"
@@ -497,6 +650,9 @@ def setup_qwen4_vllm_env(out: Path, *, apply_mtp_patch: bool = True) -> tuple[Pa
     runtime = json.loads((out / "cuda_qwen4_probe.log").read_text(encoding="utf-8").splitlines()[-1])
     if apply_mtp_patch:
         runtime["mtp_sharing_patch"] = patch_vllm_qwen4_mtp_weight_sharing(python, out)
+    cc = runtime.get("compute_capability") or [0, 0]
+    if enable_blackwell_humming and cc[0] >= 10:
+        runtime["blackwell_humming_patch"] = patch_vllm_blackwell_humming_priority(python, out)
     save_json(out / "runtime.json", runtime)
     if not runtime.get("qwen4_archs"):
         raise RuntimeError(
@@ -518,8 +674,13 @@ def build_qwen4_vllm_arms(
     selected_names=None,
 ) -> list[dict]:
     is_l4_v2 = mode == "path1_custom_l4_v2"
-    is_a100 = mode in ("path2_custom_a100", "path2_tech2wild_a100")
-    if mode == "path2_custom_a100":
+    is_g4 = mode in ("path2_custom_g4_blackwell", "path2_g4_nvfp4")
+    is_big_gpu = mode in ("path2_custom_a100", "path2_tech2wild_a100", "path2_custom_g4_blackwell", "path2_g4_nvfp4")
+    if mode == "path2_g4_nvfp4":
+        tag = "G4 Blackwell native NVFP4, RAM-PLE"
+    elif mode == "path2_custom_g4_blackwell":
+        tag = "G4 Blackwell custom v2-lm8 (Humming), RAM-PLE"
+    elif mode == "path2_custom_a100":
         tag = "A100 custom v2-lm8, RAM-PLE"
     elif mode == "path2_tech2wild_a100":
         tag = "A100 Tech2wild W4A16, RAM-PLE"
@@ -527,8 +688,8 @@ def build_qwen4_vllm_arms(
         tag = "L4-v2 mixed W4/W8, RAM-PLE"
     else:
         tag = "W4A16-g128, FP8-PLE"
-    base_max_seqs = MAX_NUM_SEQS_A100 if is_a100 else 16
-    mtp_max_seqs = MAX_NUM_SEQS_A100 if is_a100 else (12 if is_l4_v2 else 8)
+    base_max_seqs = MAX_NUM_SEQS_A100 if is_big_gpu else 16
+    mtp_max_seqs = MAX_NUM_SEQS_A100 if is_big_gpu else (12 if is_l4_v2 else 8)
     mtp_gpu_util = max(gpu_memory_utilization, 0.995) if is_l4_v2 else gpu_memory_utilization
     arms = [
         dict(
@@ -538,6 +699,7 @@ def build_qwen4_vllm_arms(
             kv_cache_dtype=kv_cache_dtype,
             gpu_memory_utilization=gpu_memory_utilization,
             cpu_offload_gb=cpu_offload_gb,
+            ple_cpu_offload=True,
             mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
             max_num_batched_tokens=max_num_batched_tokens,
             max_num_seqs=base_max_seqs,
@@ -552,12 +714,13 @@ def build_qwen4_vllm_arms(
             kv_cache_dtype=kv_cache_dtype,
             gpu_memory_utilization=mtp_gpu_util,
             cpu_offload_gb=cpu_offload_gb,
+            ple_cpu_offload=True,
             mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
             max_num_batched_tokens=max_num_batched_tokens,
             max_num_seqs=mtp_max_seqs,
             cudagraph_capture_sizes=[1, 2, 4, 8, 16] if is_l4_v2 else None,
             mtp_tokens=1,
-            run_quality=not (is_l4_v2 or is_a100),
+            run_quality=not (is_l4_v2 or is_big_gpu),
         ),
         dict(
             name="vllm_qwen4_mtp2",
@@ -566,14 +729,34 @@ def build_qwen4_vllm_arms(
             kv_cache_dtype=kv_cache_dtype,
             gpu_memory_utilization=mtp_gpu_util,
             cpu_offload_gb=cpu_offload_gb,
+            ple_cpu_offload=True,
             mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
             max_num_batched_tokens=max_num_batched_tokens,
             max_num_seqs=mtp_max_seqs,
             cudagraph_capture_sizes=[1, 3, 6, 12, 24] if is_l4_v2 else None,
             mtp_tokens=2,
-            run_quality=is_l4_v2 or is_a100,
+            run_quality=is_l4_v2 or is_big_gpu,
         ),
     ]
+    if is_g4:
+        vram_tag = "G4 Blackwell native NVFP4" if mode == "path2_g4_nvfp4" else "G4 Blackwell custom v2-lm8 (Humming)"
+        arms.append(
+            dict(
+                name="vllm_qwen4_mtp2_vrample",
+                label=f"Qwen4-35B-A3B vLLM ({vram_tag}, VRAM-PLE, MTP k=2)",
+                model_path=str(model_path),
+                kv_cache_dtype=kv_cache_dtype,
+                gpu_memory_utilization=mtp_gpu_util,
+                cpu_offload_gb=cpu_offload_gb,
+                ple_cpu_offload=False,
+                mamba_ssm_cache_dtype=mamba_ssm_cache_dtype,
+                max_num_batched_tokens=max_num_batched_tokens,
+                max_num_seqs=mtp_max_seqs,
+                cudagraph_capture_sizes=None,
+                mtp_tokens=2,
+                run_quality=False,
+            )
+        )
     if selected_names:
         wanted = set(selected_names)
         arms = [a for a in arms if a["name"] in wanted]
@@ -596,6 +779,7 @@ def build_vllm_qwen4_command(
         "--mamba-cache-dtype",
         "--max-num-batched-tokens",
     }
+    ple_cpu = bool(arm.get("ple_cpu_offload", True))
     cmd = [
         str(python.parent / "vllm"), "serve", str(arm["model_path"]),
         "--host", "127.0.0.1",
@@ -603,8 +787,8 @@ def build_vllm_qwen4_command(
         "--served-model-name", SERVED_MODEL,
         "--trust-remote-code",
         "--language-model-only",
-        "--engram-config.cpu_offload", "true",
-        "--engram-config.disk_offload", "true" if ple_disk_offload else "false",
+        "--engram-config.cpu_offload", "true" if ple_cpu else "false",
+        "--engram-config.disk_offload", "true" if (ple_disk_offload and ple_cpu) else "false",
         "--dtype", "bfloat16",
         "--kv-cache-dtype", str(arm["kv_cache_dtype"]),
         "--max-model-len", str(max_model_len),
@@ -623,6 +807,9 @@ def build_vllm_qwen4_command(
             cmd.extend(["--mamba-cache-dtype", ssm_dtype])
     if arch_override:
         cmd.extend(["--hf-overrides", json.dumps({"architectures": [arch_override]})])
+    chat_tmpl = arm.get("chat_template")
+    if chat_tmpl:
+        cmd.extend(["--chat-template", str(chat_tmpl)])
     if arm.get("cudagraph_capture_sizes"):
         cmd.extend(["--compilation-config", json.dumps({"cudagraph_capture_sizes": list(arm["cudagraph_capture_sizes"])})])
     if arm.get("cpu_offload_gb", 0.0) > 0:
@@ -706,13 +893,16 @@ def compute_unit_cost_comparison(arm_results: list[dict], *, mode: str) -> dict:
             return None
         return round((hourly_usd / 3600.0) * (1_000_000.0 / tok_s), 4)
 
+    is_g4 = mode in ("path2_custom_g4_blackwell", "path2_g4_nvfp4")
     is_a100 = mode in ("path2_custom_a100", "path2_tech2wild_a100")
-    rates = A100_HOURLY_USD_RATES if is_a100 else (L4_HOURLY_USD,)
+    rates = G4_BLACKWELL_HOURLY_USD_RATES if is_g4 else (A100_HOURLY_USD_RATES if is_a100 else (L4_HOURLY_USD,))
     l4_refs = {
         "qwen3_vllm_l4_c8": {"tok_s": 274.2, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 274.2)},
         "qwen4_vllm_l4_v2_base_c8": {"tok_s": 262.65, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 262.65)},
         "qwen4_vllm_l4_v2_mtp1_solo": {"tok_s": 97.72, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 97.72)},
         "qwen4_llamacpp_l4_c8": {"tok_s": 173.6, "usd_per_1m_at_0_75": _usd_per_1m(L4_HOURLY_USD, 173.6)},
+        "qwen4_vllm_a100_80gb_mtp2_c8": {"tok_s": 1010.94, "usd_per_1m_at_1_80": _usd_per_1m(1.80, 1010.94)},
+        "qwen4_vllm_a100_80gb_mtp2_c16": {"tok_s": 1846.86, "usd_per_1m_at_1_80": _usd_per_1m(1.80, 1846.86)},
     }
     arm_costs = []
     for a in arm_results:
@@ -760,6 +950,7 @@ def save_comparison_outputs(out: Path, arm_results: list[dict], *, mode: str = "
                 c2_agg_tok_s=ref["c2_agg_tok_s"],
                 c4_agg_tok_s=ref["c4_agg_tok_s"],
                 c8_agg_tok_s=ref["c8_agg_tok_s"],
+                c16_agg_tok_s=ref.get("c16_agg_tok_s"),
                 long_8k_tok_s=ref["long_8k_tok_s"],
                 long_16k_tok_s=ref["long_16k_tok_s"],
                 quality_passed=ref["quality_passed"],
@@ -813,7 +1004,7 @@ arms = [a for a in data.get("arms", []) if a.get("status") == "ok"]
 fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.8))
 
 ax0 = axes[0]
-ref_labels = ["Qwen3 vLLM\\n(L4 ref)", "Qwen4 llama.cpp\\n(L4 ref)", "Qwen4 v2 base\\n(L4 ref)", "Qwen4 v2 mtp1\\n(L4 ref)"]
+ref_labels = ["Qwen3 vLLM\\n(L4 ref)", "Qwen4 llama.cpp\\n(L4 ref)", "Qwen4 v2 base\\n(L4 ref)", "Qwen4 v2 mtp1\\n(L4 ref)", "Qwen4 v2 mtp2\\n(A100 ref)"]
 labels = ref_labels[:len(refs)] + [a["arm"] for a in arms]
 gen = [r["solo_gen_tok_s"] for r in refs] + [a["solo_general"]["mean_per_user_decode_tok_s"] or 0 for a in arms]
 grd = [r["solo_grounded_tok_s"] for r in refs] + [a["solo_grounded"]["mean_per_user_decode_tok_s"] or 0 for a in arms]
@@ -823,15 +1014,19 @@ ax0.bar([i + 0.18 for i in x], grd, width=0.35, label="Solo Grounded (tok/s)")
 ax0.set_xticks(x)
 ax0.set_xticklabels(labels, rotation=18, ha="right", fontsize=8.5)
 ax0.set_ylabel("Per-User Output tok/s")
-ax0.set_title("Solo Decode: Measured Arms vs Archived L4 References")
+ax0.set_title("Solo Decode: Measured Arms vs Archived L4 & A100 References")
 ax0.legend(fontsize=8)
 
 ax1 = axes[1]
-styles = [("s", "--", "black"), ("^", ":", "tab:red"), ("x", "-.", "gray"), ("d", "--", "tab:purple")]
+styles = [("s", "--", "black"), ("^", ":", "tab:red"), ("x", "-.", "gray"), ("d", "--", "tab:purple"), ("*", "-.", "tab:green")]
 for idx, r in enumerate(refs):
     mk, ls, col = styles[idx % len(styles)]
-    ax1.plot([1, 2, 4, 8], [r["solo_gen_tok_s"], r["c2_agg_tok_s"], r["c4_agg_tok_s"], r["c8_agg_tok_s"]],
-             marker=mk, linestyle=ls, color=col, label=r["label"].split("(")[0].strip() + " (" + r["arm"].split("_")[-1] + ")")
+    cs_r = [1, 2, 4, 8]
+    vs_r = [r["solo_gen_tok_s"], r["c2_agg_tok_s"], r["c4_agg_tok_s"], r["c8_agg_tok_s"]]
+    if r.get("c16_agg_tok_s") is not None:
+        cs_r.append(16)
+        vs_r.append(r["c16_agg_tok_s"])
+    ax1.plot(cs_r, vs_r, marker=mk, linestyle=ls, color=col, label=r["label"].split("(")[0].strip() + " (" + r["arm"].split("_")[-1] + ")")
 for a in arms:
     cs = [1]
     vals = [a["solo_general"]["aggregate_output_tok_s"] or 0]
@@ -851,12 +1046,38 @@ fig.savefig(out / "metrics.png", dpi=150)
 """
 
 
+def ensure_qwen4_chat_template(model_dir: Path) -> Path | None:
+    """Ensure Qwen4's official `chat_template.jinja` exists at `model_dir/chat_template.jinja` for vLLM 0.35.0+."""
+    dst = model_dir / "chat_template.jinja"
+    if dst.is_file() and dst.stat().st_size > 0:
+        return dst
+    compat = model_dir / "tokenizer-compat" / "chat_template.jinja"
+    if compat.is_file() and compat.stat().st_size > 0:
+        shutil.copy2(compat, dst)
+        return dst
+    # Download the tiny official Qwen4 Jinja chat template if missing (e.g. Drive-restored v2-lm8).
+    url = (
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/resolve/"
+        "4d35041fcd017a5608bd83bb65388757919d029c/tokenizer-compat/chat_template.jinja"
+    )
+    try:
+        import urllib.request
+        req = urllib.request.Request(url, headers={"User-Agent": "inference-lab"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            dst.write_bytes(resp.read())
+        print(f"Downloaded official Qwen4 chat_template.jinja -> {dst}", flush=True)
+        return dst
+    except Exception as exc:
+        print(f"Warning: could not fetch Qwen4 chat_template.jinja: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
 def prepare_model_for_mode(python: Path, args, out: Path) -> Path:
     if args.checkpoint_dir:
         return args.checkpoint_dir.resolve()
 
-    if args.mode in ("path1_custom_l4", "path1_custom_l4_v2", "path2_custom_a100"):
-        is_v2 = args.mode in ("path1_custom_l4_v2", "path2_custom_a100")
+    if args.mode in ("path1_custom_l4", "path1_custom_l4_v2", "path2_custom_a100", "path2_custom_g4_blackwell"):
+        is_v2 = args.mode in ("path1_custom_l4_v2", "path2_custom_a100", "path2_custom_g4_blackwell")
         ckpt_name = "custom--Qwen4-35B-A3B-L4-v2-lm8" if is_v2 else "custom--Qwen4-35B-A3B-W4A16-g128-L4"
         model_dir = ROOT / "models" / ckpt_name
         drive_dir = args.drive / "checkpoints" / ckpt_name
@@ -897,6 +1118,25 @@ def prepare_model_for_mode(python: Path, args, out: Path) -> Path:
                     shutil.copytree(model_dir, drive_dir, dirs_exist_ok=True)
         return model_dir
 
+    if args.mode == "path2_g4_nvfp4":
+        model_dir = ROOT / "models" / RADIXARK_NVFP4_REPO_ID.replace("/", "--") / RADIXARK_NVFP4_REVISION
+        drive_dir = args.drive / "checkpoints" / RADIXARK_NVFP4_REPO_ID.replace("/", "--") / RADIXARK_NVFP4_REVISION
+        if not (model_dir / "model.safetensors.index.json").is_file():
+            if (drive_dir / "model.safetensors.index.json").is_file():
+                print(f"Restoring {RADIXARK_NVFP4_REPO_ID} from Drive: {drive_dir}", flush=True)
+                shutil.copytree(drive_dir, model_dir, dirs_exist_ok=True)
+            else:
+                print(f"Downloading {RADIXARK_NVFP4_REPO_ID}@{RADIXARK_NVFP4_REVISION[:7]} (native Blackwell NVFP4)...", flush=True)
+                dl_code = (
+                    "from huggingface_hub import snapshot_download; import sys; "
+                    "snapshot_download(repo_id=sys.argv[1], revision=sys.argv[2], local_dir=sys.argv[3])"
+                )
+                run_logged([str(python), "-c", dl_code, RADIXARK_NVFP4_REPO_ID, RADIXARK_NVFP4_REVISION, str(model_dir)], out / "download_radixark_nvfp4.log")
+                if shutil.disk_usage(args.drive).free >= 55 * 1024**3:
+                    print(f"Backing up {RADIXARK_NVFP4_REPO_ID} to Drive...", flush=True)
+                    shutil.copytree(model_dir, drive_dir, dirs_exist_ok=True)
+        return model_dir
+
     # path2_tech2wild_a100 or path3_tech2wild_l4_offload
     model_dir = ROOT / "models" / TECH2WILD_REPO_ID.replace("/", "--") / TECH2WILD_REVISION
     if not (model_dir / "model.safetensors.index.json").is_file():
@@ -915,15 +1155,15 @@ def main():
     parser.add_argument("--notebook-config", type=Path)
     parser.add_argument(
         "--mode",
-        choices=("path1_custom_l4_v2", "path1_custom_l4", "path2_custom_a100", "path2_tech2wild_a100", "path3_tech2wild_l4_offload"),
+        choices=("path1_custom_l4_v2", "path1_custom_l4", "path2_custom_a100", "path2_custom_g4_blackwell", "path2_g4_nvfp4", "path2_tech2wild_a100", "path3_tech2wild_l4_offload"),
         default="path1_custom_l4_v2",
     )
     parser.add_argument("--checkpoint-dir", type=Path, help="Optional pre-staged local Qwen4 checkpoint dir.")
     parser.add_argument("--arms", help="Optional comma-separated arm names.")
-    parser.add_argument("--concurrencies", default=None, help="Comma-separated concurrencies (default: 1,2,4,8,16 on A100; 1,2,4,8 on L4).")
-    parser.add_argument("--kv-cache-dtype", default="fp8", help="Use 'fp8' on L4 (SM 8.9), 'auto' on A100 (SM 8.0).")
-    parser.add_argument("--mamba-ssm-cache-dtype", default=None, help="Override Mamba/DeltaNet SSM state dtype (default: bfloat16 in v2/A100, auto otherwise).")
-    parser.add_argument("--max-num-batched-tokens", type=int, default=None, help="Chunked prefill cap (default: 2048 on L4 v2, auto on A100).")
+    parser.add_argument("--concurrencies", default=None, help="Comma-separated concurrencies (default: 1,2,4,8,16 on A100/G4; 1,2,4,8 on L4).")
+    parser.add_argument("--kv-cache-dtype", default="fp8", help="Use 'fp8' on L4 (SM 8.9) & G4 Blackwell (SM 12.0); auto-switches to 'auto' on A100 (SM 8.0).")
+    parser.add_argument("--mamba-ssm-cache-dtype", default=None, help="Override Mamba/DeltaNet SSM state dtype (default: bfloat16 in v2/A100/G4, auto otherwise).")
+    parser.add_argument("--max-num-batched-tokens", type=int, default=None, help="Chunked prefill cap (default: 2048 on L4 v2, auto on A100/G4).")
     parser.add_argument("--gpu-memory-utilization", type=float, default=None)
     parser.add_argument("--cpu-offload-gb", type=float, default=0.0)
     parser.add_argument("--ple-disk-offload", action="store_true", help="Read FP8 PLE from disk instead of keeping it in host RAM.")
@@ -936,15 +1176,15 @@ def main():
         parser.error("Mount Google Drive and create the experiment root before running.")
 
     is_l4_v2 = args.mode == "path1_custom_l4_v2"
-    is_a100 = args.mode in ("path2_custom_a100", "path2_tech2wild_a100")
+    is_big_gpu = args.mode in ("path2_custom_a100", "path2_tech2wild_a100", "path2_custom_g4_blackwell", "path2_g4_nvfp4")
     if args.gpu_memory_utilization is None:
-        args.gpu_memory_utilization = GPU_MEMORY_UTIL_A100 if is_a100 else (GPU_MEMORY_UTIL_V2 if is_l4_v2 else GPU_MEMORY_UTIL)
+        args.gpu_memory_utilization = GPU_MEMORY_UTIL_A100 if is_big_gpu else (GPU_MEMORY_UTIL_V2 if is_l4_v2 else GPU_MEMORY_UTIL)
     if args.mamba_ssm_cache_dtype is None:
-        args.mamba_ssm_cache_dtype = "bfloat16" if (is_l4_v2 or is_a100) else "auto"
+        args.mamba_ssm_cache_dtype = "bfloat16" if (is_l4_v2 or is_big_gpu) else "auto"
     if args.max_num_batched_tokens is None and is_l4_v2:
         args.max_num_batched_tokens = MAX_NUM_BATCHED_TOKENS_V2
     if args.concurrencies is None:
-        args.concurrencies = "1,2,4,8,16" if is_a100 else "1,2,4,8"
+        args.concurrencies = "1,2,4,8,16" if is_big_gpu else "1,2,4,8"
     if args.mode == "path3_tech2wild_l4_offload" and args.cpu_offload_gb <= 0:
         args.cpu_offload_gb = 3.0
 
@@ -967,12 +1207,17 @@ def main():
 
         phase = "GPU preflight & vLLM nightly install"
         run_logged(["nvidia-smi"], out / "nvidia_smi_before.txt")
-        python, runtime = setup_qwen4_vllm_env(out, apply_mtp_patch=not args.verify_mtp_ab)
+        python, runtime = setup_qwen4_vllm_env(
+            out,
+            apply_mtp_patch=not args.verify_mtp_ab,
+            enable_blackwell_humming=(args.mode == "path2_custom_g4_blackwell"),
+        )
         supported_opt_flags = set(runtime.get("supported_opt_flags") or [])
         print(
             f"vLLM {runtime['vllm']} ready on {runtime['gpu']} | "
             f"Qwen4 archs: {runtime['qwen4_archs']} | opt flags: {sorted(supported_opt_flags)} | "
-            f"mtp_patch: {runtime.get('mtp_sharing_patch')}",
+            f"mtp_patch: {runtime.get('mtp_sharing_patch')} | "
+            f"humming_patch: {runtime.get('blackwell_humming_patch')}",
             flush=True,
         )
 
@@ -984,6 +1229,7 @@ def main():
 
         phase = "preparing Qwen4 checkpoint"
         model_path = prepare_model_for_mode(python, args, out)
+        chat_template_path = ensure_qwen4_chat_template(model_path)
 
         arms = build_qwen4_vllm_arms(
             model_path=model_path,
@@ -995,6 +1241,9 @@ def main():
             mode=args.mode,
             selected_names=selected,
         )
+        if chat_template_path is not None:
+            for a in arms:
+                a["chat_template"] = str(chat_template_path)
         general = [{**p, "workload": "general"} for p in GENERAL_PROMPTS]
         grounded = [{**p, "workload": "grounded"} for p in build_grounded_prompts()]
         mixed_16 = (general[:8] + grounded[:6] + general[:2])[:16]
@@ -1005,7 +1254,7 @@ def main():
             max_num_batched_tokens=args.max_num_batched_tokens,
             ple_disk_offload=args.ple_disk_offload,
             gpu_memory_utilization=args.gpu_memory_utilization, cpu_offload_gb=args.cpu_offload_gb,
-            max_model_len=MAX_MODEL_LEN, max_num_seqs=MAX_NUM_SEQS_A100 if is_a100 else MAX_NUM_SEQS,
+            max_model_len=MAX_MODEL_LEN, max_num_seqs=MAX_NUM_SEQS_A100 if is_big_gpu else MAX_NUM_SEQS,
             concurrencies=concurrencies, max_output_tokens=MAX_OUTPUT_TOKENS, arms=arms,
         ))
 

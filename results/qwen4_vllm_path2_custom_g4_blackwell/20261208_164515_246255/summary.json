@@ -1,0 +1,755 @@
+{
+  "mode": "path2_custom_g4_blackwell",
+  "archived_l4_references": [
+    {
+      "arm": "ref_qwen3_vllm_l4",
+      "label": "Qwen3-30B-A3B-AWQ (vLLM 0.19.1, FP8 KV, L4)",
+      "solo_gen_tok_s": 93.2,
+      "solo_grounded_tok_s": 91.3,
+      "c2_agg_tok_s": 163.9,
+      "c4_agg_tok_s": 219.2,
+      "c8_agg_tok_s": 274.2,
+      "long_8k_tok_s": 81.7,
+      "long_16k_tok_s": 73.1,
+      "quality_passed": 23,
+      "quality_total": 24
+    },
+    {
+      "arm": "ref_qwen4_llamacpp_l4",
+      "label": "Qwen4-35B-A3B UD-IQ4_XS (llama.cpp MTP k=2, L4)",
+      "solo_gen_tok_s": 79.7,
+      "solo_grounded_tok_s": 85.7,
+      "c2_agg_tok_s": 97.8,
+      "c4_agg_tok_s": 126.3,
+      "c8_agg_tok_s": 173.6,
+      "long_8k_tok_s": 70.6,
+      "long_16k_tok_s": 70.8,
+      "quality_passed": 23,
+      "quality_total": 24
+    },
+    {
+      "arm": "ref_qwen4_vllm_l4_v2_base",
+      "label": "Qwen4-35B-A3B Custom vLLM v2-lm8 (base, L4)",
+      "solo_gen_tok_s": 71.9,
+      "solo_grounded_tok_s": 71.4,
+      "c2_agg_tok_s": 116.43,
+      "c4_agg_tok_s": 177.18,
+      "c8_agg_tok_s": 262.65,
+      "long_8k_tok_s": 70.21,
+      "long_16k_tok_s": 70.21,
+      "quality_passed": 22,
+      "quality_total": 24
+    },
+    {
+      "arm": "ref_qwen4_vllm_l4_v2_mtp1",
+      "label": "Qwen4-35B-A3B Custom vLLM v2-lm8 (MTP k=1 + fix, L4)",
+      "solo_gen_tok_s": 97.72,
+      "solo_grounded_tok_s": 103.53,
+      "c2_agg_tok_s": 151.42,
+      "c4_agg_tok_s": 181.09,
+      "c8_agg_tok_s": 182.54,
+      "long_8k_tok_s": 94.3,
+      "long_16k_tok_s": 77.91,
+      "quality_passed": null,
+      "quality_total": null
+    },
+    {
+      "arm": "ref_qwen4_vllm_a100_v2_mtp2",
+      "label": "Qwen4-35B-A3B Custom vLLM v2-lm8 (MTP k=2 + fix, A100-80GB)",
+      "solo_gen_tok_s": 268.49,
+      "solo_grounded_tok_s": 313.44,
+      "c2_agg_tok_s": 425.21,
+      "c4_agg_tok_s": 657.62,
+      "c8_agg_tok_s": 1010.94,
+      "c16_agg_tok_s": 1846.86,
+      "long_8k_tok_s": 262.11,
+      "long_16k_tok_s": 260.74,
+      "quality_passed": 21,
+      "quality_total": 24
+    }
+  ],
+  "arms": [
+    {
+      "arm": "vllm_qwen4_base",
+      "label": "Qwen4-35B-A3B vLLM (G4 Blackwell custom v2-lm8 (Humming), RAM-PLE, no MTP)",
+      "status": "ok",
+      "server_ready_seconds": 224.0385001080001,
+      "kv_cache_tokens": 3512037,
+      "server_memory": {
+        "model_load_gib": 18.65,
+        "available_kv_gib": 67.12,
+        "attention_block_size": 1088,
+        "kv_cache_tokens": 3512037,
+        "kv_error": null,
+        "mtp_audit": null
+      },
+      "solo_general": {
+        "requests": 8,
+        "succeeded": 8,
+        "failed": 0,
+        "wall_seconds": 9.0688,
+        "total_input_tokens": 508,
+        "total_output_tokens": 2048,
+        "aggregate_output_tok_s": 225.83,
+        "mean_per_user_decode_tok_s": 231.82,
+        "p50_per_user_decode_tok_s": 231.8,
+        "ttft_ms": {
+          "mean": 32.8507211249871,
+          "p50": 15.6509849999793,
+          "p95": 88.33501935004051
+        },
+        "tpot_ms": {
+          "mean": 4.3137110117647675,
+          "p50": 4.314077192157129,
+          "p95": 4.316167676470866
+        },
+        "e2e_ms": {
+          "mean": 1132.8641666249837,
+          "p50": 1115.966014000037,
+          "p95": 1187.500937000027
+        },
+        "itl_ms": {
+          "mean": 4.3137110117647675,
+          "p50": 4.314175000104115,
+          "p95": 4.334931500136463,
+          "p99": 4.348992000016096,
+          "max": 4.520420000062586
+        },
+        "spec_decode": {
+          "drafts": 0.0,
+          "draft_tokens": 0.0,
+          "accepted_tokens": 0.0,
+          "acceptance_rate": null,
+          "mean_accepted_tokens_per_step": null
+        }
+      },
+      "solo_grounded": {
+        "requests": 6,
+        "succeeded": 6,
+        "failed": 0,
+        "wall_seconds": 6.9955,
+        "total_input_tokens": 4709,
+        "total_output_tokens": 1536,
+        "aggregate_output_tok_s": 219.57,
+        "mean_per_user_decode_tok_s": 231.79,
+        "p50_per_user_decode_tok_s": 231.78,
+        "ttft_ms": {
+          "mean": 65.00333899994833,
+          "p50": 57.487778999984585,
+          "p95": 90.97890899994354
+        },
+        "tpot_ms": {
+          "mean": 4.314311535947923,
+          "p50": 4.314488137254771,
+          "p95": 4.31611490196135
+        },
+        "e2e_ms": {
+          "mean": 1165.1704523333137,
+          "p50": 1157.8882090000207,
+          "p95": 1190.5628939999815
+        },
+        "itl_ms": {
+          "mean": 4.314311535947923,
+          "p50": 4.317589999914162,
+          "p95": 4.342505500062543,
+          "p99": 4.354587199836715,
+          "max": 4.4474490000538935
+        },
+        "spec_decode": {
+          "drafts": 0.0,
+          "draft_tokens": 0.0,
+          "accepted_tokens": 0.0,
+          "acceptance_rate": null,
+          "mean_accepted_tokens_per_step": null
+        }
+      },
+      "concurrencies": {
+        "2": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_seconds": 12.5607,
+          "total_input_tokens": 5358,
+          "total_output_tokens": 4096,
+          "aggregate_output_tok_s": 326.1,
+          "mean_per_user_decode_tok_s": 182.38,
+          "p50_per_user_decode_tok_s": 182.4,
+          "ttft_ms": {
+            "mean": 170.62729887499017,
+            "p50": 113.28556899991327,
+            "p95": 687.8493105000985
+          },
+          "tpot_ms": {
+            "mean": 5.483420276960808,
+            "p50": 5.482614537254895,
+            "p95": 5.538652154901531
+          },
+          "e2e_ms": {
+            "mean": 1568.9171057500175,
+            "p50": 1505.8342505000155,
+            "p95": 2095.9838275000493
+          },
+          "itl_ms": {
+            "mean": 5.483420276960808,
+            "p50": 5.488785000011376,
+            "p95": 5.568786999981512,
+            "p99": 5.58855779997657,
+            "max": 5.762119999872084
+          },
+          "spec_decode": {
+            "drafts": 0.0,
+            "draft_tokens": 0.0,
+            "accepted_tokens": 0.0,
+            "acceptance_rate": null,
+            "mean_accepted_tokens_per_step": null
+          }
+        },
+        "4": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_seconds": 6.9565,
+          "total_input_tokens": 5358,
+          "total_output_tokens": 4096,
+          "aggregate_output_tok_s": 588.8,
+          "mean_per_user_decode_tok_s": 176.12,
+          "p50_per_user_decode_tok_s": 176.17,
+          "ttft_ms": {
+            "mean": 289.3717711874757,
+            "p50": 147.89067399999567,
+            "p95": 771.1676804999571
+          },
+          "tpot_ms": {
+            "mean": 5.67815760759813,
+            "p50": 5.6762202784315665,
+            "p95": 5.715247702941422
+          },
+          "e2e_ms": {
+            "mean": 1737.3204204999695,
+            "p50": 1595.2957199999673,
+            "p95": 2213.304286499863
+          },
+          "itl_ms": {
+            "mean": 5.67815760759813,
+            "p50": 5.6856200000083845,
+            "p95": 5.7888254999170385,
+            "p99": 5.83536409997123,
+            "max": 11.857990000180507
+          },
+          "spec_decode": {
+            "drafts": 0.0,
+            "draft_tokens": 0.0,
+            "accepted_tokens": 0.0,
+            "acceptance_rate": null,
+            "mean_accepted_tokens_per_step": null
+          }
+        },
+        "8": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_seconds": 3.9665,
+          "total_input_tokens": 5358,
+          "total_output_tokens": 4096,
+          "aggregate_output_tok_s": 1032.65,
+          "mean_per_user_decode_tok_s": 140.21,
+          "p50_per_user_decode_tok_s": 140.52,
+          "ttft_ms": {
+            "mean": 160.17819000001055,
+            "p50": 157.1640729999899,
+            "p95": 175.61910799997804
+          },
+          "tpot_ms": {
+            "mean": 7.133037491666537,
+            "p50": 7.116499129411375,
+            "p95": 7.301839341175987
+          },
+          "e2e_ms": {
+            "mean": 1979.1223991250176,
+            "p50": 1976.9086060000518,
+            "p95": 2002.8086260000464
+          },
+          "itl_ms": {
+            "mean": 7.133037491666537,
+            "p50": 7.142095000062909,
+            "p95": 7.322562499928154,
+            "p99": 7.4200416998723995,
+            "max": 42.07088899988776
+          },
+          "spec_decode": {
+            "drafts": 0.0,
+            "draft_tokens": 0.0,
+            "accepted_tokens": 0.0,
+            "acceptance_rate": null,
+            "mean_accepted_tokens_per_step": null
+          }
+        },
+        "16": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_seconds": 2.4594,
+          "total_input_tokens": 5358,
+          "total_output_tokens": 4096,
+          "aggregate_output_tok_s": 1665.46,
+          "mean_per_user_decode_tok_s": 112.41,
+          "p50_per_user_decode_tok_s": 112.45,
+          "ttft_ms": {
+            "mean": 178.92005487497897,
+            "p50": 179.06437299996014,
+            "p95": 180.37204050000358
+          },
+          "tpot_ms": {
+            "mean": 8.895777129411702,
+            "p50": 8.893066560784188,
+            "p95": 8.924214217646899
+          },
+          "e2e_ms": {
+            "mean": 2447.363735374978,
+            "p50": 2446.5570309999976,
+            "p95": 2454.786578500091
+          },
+          "itl_ms": {
+            "mean": 8.895777129411702,
+            "p50": 8.930060000011508,
+            "p95": 9.337171499976193,
+            "p99": 9.494180290062104,
+            "max": 18.164259999821297
+          },
+          "spec_decode": {
+            "drafts": 0.0,
+            "draft_tokens": 0.0,
+            "accepted_tokens": 0.0,
+            "acceptance_rate": null,
+            "mean_accepted_tokens_per_step": null
+          }
+        }
+      },
+      "long_context": {
+        "ctx_8k_cold": {
+          "requests": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "wall_seconds": 0.7906,
+          "total_input_tokens": 7595,
+          "total_output_tokens": 128,
+          "aggregate_output_tok_s": 161.9,
+          "mean_per_user_decode_tok_s": 234.62,
+          "p50_per_user_decode_tok_s": 234.62,
+          "ttft_ms": {
+            "mean": 248.37555600015548,
+            "p50": 248.37555600015548,
+            "p95": 248.37555600015548
+          },
+          "tpot_ms": {
+            "mean": 4.2621734094477075,
+            "p50": 4.2621734094477075,
+            "p95": 4.2621734094477075
+          },
+          "e2e_ms": {
+            "mean": 789.6872989999792,
+            "p50": 789.6872989999792,
+            "p95": 789.6872989999792
+          },
+          "itl_ms": {
+            "mean": 4.2621734094477075,
+            "p50": 4.2633500002011715,
+            "p95": 4.297429000052944,
+            "p99": 4.350063800029602,
+            "max": 4.376700000193523
+          },
+          "spec_decode": null
+        },
+        "ctx_8k_warm": {
+          "requests": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "wall_seconds": 0.5912,
+          "total_input_tokens": 7597,
+          "total_output_tokens": 125,
+          "aggregate_output_tok_s": 211.45,
+          "mean_per_user_decode_tok_s": 234.76,
+          "p50_per_user_decode_tok_s": 234.76,
+          "ttft_ms": {
+            "mean": 61.978868999858605,
+            "p50": 61.978868999858605,
+            "p95": 61.978868999858605
+          },
+          "tpot_ms": {
+            "mean": 4.259738161291323,
+            "p50": 4.259738161291323,
+            "p95": 4.259738161291323
+          },
+          "e2e_ms": {
+            "mean": 590.2016709999316,
+            "p50": 590.2016709999316,
+            "p95": 590.2016709999316
+          },
+          "itl_ms": {
+            "mean": 4.259738161291323,
+            "p50": 4.2652650000718495,
+            "p95": 4.296032499951252,
+            "p99": 4.3229824000832195,
+            "max": 4.363969999985784
+          },
+          "spec_decode": null
+        },
+        "ctx_16k_cold": {
+          "requests": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "wall_seconds": 1.0266,
+          "total_input_tokens": 14750,
+          "total_output_tokens": 128,
+          "aggregate_output_tok_s": 124.69,
+          "mean_per_user_decode_tok_s": 234.41,
+          "p50_per_user_decode_tok_s": 234.41,
+          "ttft_ms": {
+            "mean": 483.5023430000547,
+            "p50": 483.5023430000547,
+            "p95": 483.5023430000547
+          },
+          "tpot_ms": {
+            "mean": 4.266108370078597,
+            "p50": 4.266108370078597,
+            "p95": 4.266108370078597
+          },
+          "e2e_ms": {
+            "mean": 1025.3162659998907,
+            "p50": 1025.3162659998907,
+            "p95": 1025.3162659998907
+          },
+          "itl_ms": {
+            "mean": 4.266108370078597,
+            "p50": 4.269419999900492,
+            "p95": 4.293997000013405,
+            "p99": 4.309565400171778,
+            "max": 4.320430000007036
+          },
+          "spec_decode": null
+        },
+        "ctx_16k_warm": {
+          "requests": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "wall_seconds": 0.6283,
+          "total_input_tokens": 14752,
+          "total_output_tokens": 128,
+          "aggregate_output_tok_s": 203.73,
+          "mean_per_user_decode_tok_s": 234.68,
+          "p50_per_user_decode_tok_s": 234.68,
+          "ttft_ms": {
+            "mean": 86.04309899988039,
+            "p50": 86.04309899988039,
+            "p95": 86.04309899988039
+          },
+          "tpot_ms": {
+            "mean": 4.26112159055186,
+            "p50": 4.26112159055186,
+            "p95": 4.26112159055186
+          },
+          "e2e_ms": {
+            "mean": 627.2238709998419,
+            "p50": 627.2238709998419,
+            "p95": 627.2238709998419
+          },
+          "itl_ms": {
+            "mean": 4.26112159055186,
+            "p50": 4.26779000008537,
+            "p95": 4.292671999974118,
+            "p99": 4.300354339966361,
+            "max": 4.30571000015334
+          },
+          "spec_decode": null
+        }
+      },
+      "quality": {
+        "passed": 21,
+        "total": 24,
+        "pass_rate": 0.875,
+        "by_category": {
+          "code": {
+            "passed": 7,
+            "total": 8,
+            "pass_rate": 0.875
+          },
+          "math": {
+            "passed": 6,
+            "total": 8,
+            "pass_rate": 0.75
+          },
+          "json": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          },
+          "niah": {
+            "passed": 4,
+            "total": 4,
+            "pass_rate": 1.0
+          }
+        },
+        "tasks": [
+          {
+            "id": "code_is_prime",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 56,
+            "output_tokens": 114,
+            "ttft_ms": 14.93908000020383
+          },
+          {
+            "id": "code_merge_intervals",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 68,
+            "output_tokens": 130,
+            "ttft_ms": 59.11123900000348
+          },
+          {
+            "id": "code_rle_encode",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 60,
+            "output_tokens": 117,
+            "ttft_ms": 15.257410000003802
+          },
+          {
+            "id": "code_sliding_max",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 67,
+            "output_tokens": 154,
+            "ttft_ms": 58.74331900008656
+          },
+          {
+            "id": "code_topo_sort",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 88,
+            "output_tokens": 192,
+            "ttft_ms": 58.108318999984476
+          },
+          {
+            "id": "code_lis_length",
+            "category": "code",
+            "passed": false,
+            "detail": "SyntaxError: invalid syntax",
+            "input_tokens": 59,
+            "output_tokens": 94,
+            "ttft_ms": 15.167219999966619
+          },
+          {
+            "id": "code_kv_bytes",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 79,
+            "output_tokens": 49,
+            "ttft_ms": 58.2506089999697
+          },
+          {
+            "id": "code_balanced_brackets",
+            "category": "code",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 66,
+            "output_tokens": 95,
+            "ttft_ms": 58.00511899997218
+          },
+          {
+            "id": "math_kv_fp8",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=49152 expected=49152",
+            "input_tokens": 80,
+            "output_tokens": 236,
+            "ttft_ms": 58.17711899999267
+          },
+          {
+            "id": "math_kv_slots",
+            "category": "math",
+            "passed": false,
+            "detail": "no match for 85333",
+            "input_tokens": 82,
+            "output_tokens": 384,
+            "ttft_ms": 60.462388999894756
+          },
+          {
+            "id": "math_roofline",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=150 expected=150",
+            "input_tokens": 72,
+            "output_tokens": 180,
+            "ttft_ms": 59.84213900001123
+          },
+          {
+            "id": "math_workday_cost",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=165 expected=165",
+            "input_tokens": 72,
+            "output_tokens": 95,
+            "ttft_ms": 60.71253899995099
+          },
+          {
+            "id": "math_modular",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=52 expected=52",
+            "input_tokens": 57,
+            "output_tokens": 95,
+            "ttft_ms": 17.50292899987471
+          },
+          {
+            "id": "math_combinatorics",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=220 expected=220",
+            "input_tokens": 52,
+            "output_tokens": 357,
+            "ttft_ms": 17.454998999937743
+          },
+          {
+            "id": "math_tokens_budget",
+            "category": "math",
+            "passed": true,
+            "detail": "parsed=720000 expected=720000",
+            "input_tokens": 74,
+            "output_tokens": 135,
+            "ttft_ms": 62.01345900012711
+          },
+          {
+            "id": "math_recurrence",
+            "category": "math",
+            "passed": false,
+            "detail": "no match for 37",
+            "input_tokens": 84,
+            "output_tokens": 384,
+            "ttft_ms": 60.94595000013214
+          },
+          {
+            "id": "json_gpu_spec",
+            "category": "json",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 85,
+            "output_tokens": 37,
+            "ttft_ms": 59.53281900019647
+          },
+          {
+            "id": "json_slo_policy",
+            "category": "json",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 87,
+            "output_tokens": 52,
+            "ttft_ms": 61.019919000045775
+          },
+          {
+            "id": "json_moe_params",
+            "category": "json",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 73,
+            "output_tokens": 38,
+            "ttft_ms": 60.751538999966215
+          },
+          {
+            "id": "json_rate_limits",
+            "category": "json",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 74,
+            "output_tokens": 39,
+            "ttft_ms": 61.58394900012354
+          },
+          {
+            "id": "niah_8k_early",
+            "category": "niah",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 7026,
+            "output_tokens": 11,
+            "ttft_ms": 232.51441699994757
+          },
+          {
+            "id": "niah_8k_late",
+            "category": "niah",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 7062,
+            "output_tokens": 11,
+            "ttft_ms": 233.79236699997819
+          },
+          {
+            "id": "niah_16k_mid",
+            "category": "niah",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 14322,
+            "output_tokens": 13,
+            "ttft_ms": 470.96045400007824
+          },
+          {
+            "id": "niah_16k_late",
+            "category": "niah",
+            "passed": true,
+            "detail": "ok",
+            "input_tokens": 14368,
+            "output_tokens": 12,
+            "ttft_ms": 471.78083300013895
+          }
+        ]
+      }
+    },
+    {
+      "arm": "vllm_qwen4_mtp1",
+      "label": "Qwen4-35B-A3B vLLM (G4 Blackwell custom v2-lm8 (Humming), RAM-PLE, MTP k=1)",
+      "status": "failed",
+      "server_memory": {
+        "model_load_gib": null,
+        "available_kv_gib": null,
+        "attention_block_size": null,
+        "kv_cache_tokens": null,
+        "kv_error": null,
+        "mtp_audit": null
+      },
+      "error": "vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path2_custom_g4_blackwell/20261208_164515_246255/vllm_qwen4_mtp1/server.log\nEngineCore root-cause excerpt:\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/mtp/speculator.py\", line 20, in load_draft_model\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     draft_model = load_eagle_model(target_model, self.vllm_config)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/eagle/utils.py\", line 131, in load_eagle_model\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     eagle_model = get_model(\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]         vllm_config=vllm_config, model_config=draft_model_config\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     )\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/__init__.py\", line 149, in get_model\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     return loader.load_model(\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]            ~~~~~~~~~~~~~~~~~^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]         vllm_config=vllm_config, model_config=model_config, prefix=prefix\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     )\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     ^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     self.load_weights(model, model_config)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     return loader.load_weights(remap_weight_names(), mapper=mapper)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     return set(self._load_module(\"\", self.module, weights))\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     yield from self._load_module(\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]         prefix, child_modules[child_prefix], child_weights\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     )\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808]     raise ValueError(msg)\n(EngineCore pid=8457) ERROR 12-08 17:05:05 [core.py:1808] ValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nTail of server.log:\nreturn func(*args, **kwargs)\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n    self.load_weights(model, model_config)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n    loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n    return loader.load_weights(remap_weight_names(), mapper=mapper)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n    return set(self._load_module(\"\", self.module, weights))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n    yield from self._load_module(\n        prefix, child_modules[child_prefix], child_weights\n    )\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n    raise ValueError(msg)\nValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nLoading safetensors checkpoint shards:  94% Completed | 31/33 [00:00<00:00, 33.12it/s]\n\nTraceback (most recent call last):\n  File \"/content/inference-lab/.venv-vllm-qwen4/bin/vllm\", line 10, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 117, in main\n    args.dispatch_function(args)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 153, in cmd\n    run_multi_api_server(args)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 358, in run_multi_api_server\n    with launch_core_engines(\n         ~~~~~~~~~~~~~~~~~~~^\n        vllm_config, executor_class, collect_stats, addresses\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine_launch:\n    ^\n  File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n    next(self.gen)\n    ~~~~^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        handshake_socket,\n        ^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        launch,\n        ^^^^^^^\n    )\n    ^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\n    ...<8 lines>...\n    )\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n\u001b[0;36m(RustFrontend pid=8458)\u001b[0m \u001b[32mINFO\u001b[0m \u001b[90m12-08 17:05:06\u001b[0m \u001b[90m[cmd/src/main.rs:82]\u001b[0m received shutdown signal (SIGTERM), shutting down...\n(MainProcess pid=8098) INFO 12-08 17:05:06 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"
+    },
+    {
+      "arm": "vllm_qwen4_mtp2",
+      "label": "Qwen4-35B-A3B vLLM (G4 Blackwell custom v2-lm8 (Humming), RAM-PLE, MTP k=2)",
+      "status": "failed",
+      "server_memory": {
+        "model_load_gib": null,
+        "available_kv_gib": null,
+        "attention_block_size": null,
+        "kv_cache_tokens": null,
+        "kv_error": null,
+        "mtp_audit": null
+      },
+      "error": "vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path2_custom_g4_blackwell/20261208_164515_246255/vllm_qwen4_mtp2/server.log\nEngineCore root-cause excerpt:\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/mtp/speculator.py\", line 20, in load_draft_model\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     draft_model = load_eagle_model(target_model, self.vllm_config)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/eagle/utils.py\", line 131, in load_eagle_model\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     eagle_model = get_model(\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]         vllm_config=vllm_config, model_config=draft_model_config\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     )\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/__init__.py\", line 149, in get_model\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     return loader.load_model(\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]            ~~~~~~~~~~~~~~~~~^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]         vllm_config=vllm_config, model_config=model_config, prefix=prefix\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     )\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     ^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     self.load_weights(model, model_config)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     return loader.load_weights(remap_weight_names(), mapper=mapper)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     return set(self._load_module(\"\", self.module, weights))\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     yield from self._load_module(\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]         prefix, child_modules[child_prefix], child_weights\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     )\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808]     raise ValueError(msg)\n(EngineCore pid=8934) ERROR 12-08 17:05:35 [core.py:1808] ValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nTail of server.log:\nFile \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n    self.load_weights(model, model_config)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n    loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n    return loader.load_weights(remap_weight_names(), mapper=mapper)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n    return set(self._load_module(\"\", self.module, weights))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n    yield from self._load_module(\n        prefix, child_modules[child_prefix], child_weights\n    )\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n    raise ValueError(msg)\nValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nLoading safetensors checkpoint shards:  94% Completed | 31/33 [00:00<00:00, 33.68it/s]\n\nTraceback (most recent call last):\n  File \"/content/inference-lab/.venv-vllm-qwen4/bin/vllm\", line 10, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 117, in main\n    args.dispatch_function(args)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 153, in cmd\n    run_multi_api_server(args)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 358, in run_multi_api_server\n    with launch_core_engines(\n         ~~~~~~~~~~~~~~~~~~~^\n        vllm_config, executor_class, collect_stats, addresses\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine_launch:\n    ^\n  File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n    next(self.gen)\n    ~~~~^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        handshake_socket,\n        ^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        launch,\n        ^^^^^^^\n    )\n    ^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\n    ...<8 lines>...\n    )\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n\u001b[0;36m(RustFrontend pid=8935)\u001b[0m \u001b[32mINFO\u001b[0m \u001b[90m12-08 17:05:35\u001b[0m \u001b[90m[cmd/src/main.rs:82]\u001b[0m received shutdown signal (SIGTERM), shutting down...\n\u001b[0;36m(RustFrontend pid=8935)\u001b[0m \u001b[33mWARNING\u001b[0m \u001b[90m12-08 17:05:35\u001b[0m  Could not delete unix socket at /tmp/814c6918-0c57-4a36-8c36-594e901d0bec: background task failed\n(MainProcess pid=8761) INFO 12-08 17:05:35 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"
+    },
+    {
+      "arm": "vllm_qwen4_mtp2_vrample",
+      "label": "Qwen4-35B-A3B vLLM (G4 Blackwell custom v2-lm8 (Humming), VRAM-PLE, MTP k=2)",
+      "status": "failed",
+      "server_memory": {
+        "model_load_gib": null,
+        "available_kv_gib": null,
+        "attention_block_size": null,
+        "kv_cache_tokens": null,
+        "kv_error": null,
+        "mtp_audit": null
+      },
+      "error": "vLLM-Qwen4 exited with code 1. Full log: /content/inference-lab/results/qwen4_vllm_path2_custom_g4_blackwell/20261208_164515_246255/vllm_qwen4_mtp2_vrample/server.log\nEngineCore root-cause excerpt:\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/mtp/speculator.py\", line 20, in load_draft_model\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     draft_model = load_eagle_model(target_model, self.vllm_config)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/eagle/utils.py\", line 131, in load_eagle_model\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     eagle_model = get_model(\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]         vllm_config=vllm_config, model_config=draft_model_config\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     )\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/__init__.py\", line 149, in get_model\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     return loader.load_model(\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]            ~~~~~~~~~~~~~~~~~^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]         vllm_config=vllm_config, model_config=model_config, prefix=prefix\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     )\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     ^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     self.load_weights(model, model_config)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     return func(*args, **kwargs)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     return loader.load_weights(remap_weight_names(), mapper=mapper)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     return set(self._load_module(\"\", self.module, weights))\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     yield from self._load_module(\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]         prefix, child_modules[child_prefix], child_weights\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     )\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]   File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808]     raise ValueError(msg)\n(EngineCore pid=9403) ERROR 12-08 17:06:02 [core.py:1808] ValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nTail of server.log:\nreturn func(*args, **kwargs)\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/base_loader.py\", line 158, in load_model\n    self.load_weights(model, model_config)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/model_loader/default_loader.py\", line 569, in load_weights\n    loaded_weights = model.load_weights(self.get_all_weights(model_config, model))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py\", line 492, in load_weights\n    return loader.load_weights(remap_weight_names(), mapper=mapper)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 485, in load_weights\n    return set(self._load_module(\"\", self.module, weights))\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 423, in _load_module\n    yield from self._load_module(\n        prefix, child_modules[child_prefix], child_weights\n    )\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/models/utils.py\", line 458, in _load_module\n    raise ValueError(msg)\nValueError: There is no module or parameter named 'lm_head.weight_packed' in Qwen4ExpMTP. The available parameters belonging to lm_head (ParallelLMHead) are: {'lm_head.weight'}\n\nLoading safetensors checkpoint shards:  94% Completed | 31/33 [00:00<00:00, 33.75it/s]\n\nTraceback (most recent call last):\n  File \"/content/inference-lab/.venv-vllm-qwen4/bin/vllm\", line 10, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/main.py\", line 117, in main\n    args.dispatch_function(args)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 153, in cmd\n    run_multi_api_server(args)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/entrypoints/cli/serve.py\", line 358, in run_multi_api_server\n    with launch_core_engines(\n         ~~~~~~~~~~~~~~~~~~~^\n        vllm_config, executor_class, collect_stats, addresses\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine_launch:\n    ^\n  File \"/usr/lib/python3.13/contextlib.py\", line 148, in __exit__\n    next(self.gen)\n    ~~~~^^^^^^^^^^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        handshake_socket,\n        ^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        launch,\n        ^^^^^^^\n    )\n    ^\n  File \"/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\n    ...<8 lines>...\n    )\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n\u001b[0;36m(RustFrontend pid=9404)\u001b[0m \u001b[32mINFO\u001b[0m \u001b[90m12-08 17:06:02\u001b[0m \u001b[90m[cmd/src/main.rs:82]\u001b[0m received shutdown signal (SIGTERM), shutting down...\n(MainProcess pid=9230) INFO 12-08 17:06:02 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore"
+    }
+  ]
+}

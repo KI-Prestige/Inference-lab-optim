@@ -1,0 +1,9 @@
+{
+  "model_load_gib": 22.34,
+  "available_kv_gib": 63.7,
+  "attention_block_size": 1088,
+  "kv_cache_tokens": 3302294,
+  "kv_error": null,
+  "mtp_audit": null,
+  "server_ready_seconds": 438.080561579
+}

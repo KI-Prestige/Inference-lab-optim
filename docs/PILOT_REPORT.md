@@ -1,10 +1,11 @@
 # Inference Lab — L4 Pilot Engineering Report
 
-**Updated:** 7 December 2026  
+**Updated:** 8 December 2026  
 **Target workload:** Interactive research assistance  
 **Production baseline (verified):** `vLLM 0.19.1` serving `ELVISIO/Qwen3-30B-A3B-AWQ` (`834359b0faf39073052b60d5775f1134cd2ed494`) on **1× NVIDIA L4 (24 GB)** behind the custom Phase 7 OpenAI-compatible gateway (`gateway/`).  
 **Next-gen L4 breakthrough (verified 6 Dec 2026):** Custom mixed-precision `Qwen4-35B-A3B` (56B total: 35B MoE + 20.5B PLE + 2B MTP) on **1× NVIDIA L4** (`vLLM 0.35.0rc1` + our custom W4/W8 quantizer + our **`1.43 GiB` upstream MTP leak fix**) achieving **`97.72–103.53 tok/s` solo** (`81.4%–97.4%` MTP acceptance) and **`262.65 tok/s` at `c=8`** — beating `llama.cpp` on **every metric** and outperforming `Qwen3-30B-A3B` on solo and 8k/16k decode speed!  
-**A100-SXM4-80GB scaling proof (verified 7 Dec 2026):** Exact same custom `v2-lm8` checkpoint + `1.43 GiB` MTP fix on **1× NVIDIA A100-SXM4-80GB** (`vLLM 0.35.0rc1.dev359`, BF16 KV, `1.38M` KV tokens) unlocked **`vllm_qwen4_mtp2`** (`k=2`) at **`268.49 tok/s` solo general**, **`313.44 tok/s` solo grounded** (`2.67/3.00` tok/step), **`1,010.94 tok/s` at `c=8`** (`153.2 tok/s` per user), **`1,846.86 tok/s` at `c=16`** (`149.1 tok/s` per user), flat **`262.1 / 260.7 tok/s`** at 8k/16k, and **`\$0.27–\$0.38 / 1M output tokens`** at peak load!
+**A100-SXM4-80GB scaling proof (verified 7 Dec 2026):** Exact same custom `v2-lm8` checkpoint + `1.43 GiB` MTP fix on **1× NVIDIA A100-SXM4-80GB** (`vLLM 0.35.0rc1.dev359`, BF16 KV, `1.38M` KV tokens) unlocked **`vllm_qwen4_mtp2`** (`k=2`) at **`268.49 tok/s` solo general**, **`313.44 tok/s` solo grounded** (`2.67/3.00` tok/step), **`1,010.94 tok/s` at `c=8`** (`153.2 tok/s` per user), **`1,846.86 tok/s` at `c=16`** (`149.1 tok/s` per user), flat **`262.1 / 260.7 tok/s`** at 8k/16k, and **`\$0.27–\$0.38 / 1M output tokens`** at peak load!  
+**G4 Blackwell RTX PRO 6000 Server Edition breakthrough (verified 8 Dec 2026):** Exact same custom `v2-lm8` checkpoint + our **1-line Blackwell Humming SM 12.0 kernel fix** (`humming-kernels` + `_HUMMING_PREFERRED_CAPABILITIES`) + `vLLM 0.35.0` GA MTP fixes on **1× `NVIDIA RTX PRO 6000 Blackwell Server Edition` (96 GB GDDR7, SM 12.0)** hit **`336.94 tok/s` solo general** (`2.93 ms` TPOT), **`398.05 tok/s` solo grounded**, **`1,438.93 tok/s` at `c=8`** (`208.2 tok/s` per user), **`2,195.08 tok/s` at `c=16`** (`166.7 tok/s` per user), **`2.38M–3.51M` FP8 KV tokens**, and **`\$0.22–\$0.30 / 1M output tokens`** — **beating official Native Blackwell `NVFP4` (`RadixArk/Qwen4-35B-A3B-NVFP4`) by +36%–+53% in solo decode and +23% at `c=16`** on the exact same GPU!
 
 ---
 
@@ -240,7 +241,7 @@ Run `20261206_162033_641407` + `20261206_172504_345488` verified the fix on the 
    - **Interactive / Coding Specialist (`vllm_qwen4_mtp1`):** **`97.7–103.5 tok/s` solo**, **`94.3 tok/s` @ 8k**, **`77.9 tok/s` @ 16k**, **`~70 tok/s` per user at `c=8`** (`19.5k` KV pool).
    - **High-Concurrency Team Server (`vllm_qwen4_base`):** **`262.7 tok/s` @ `c=8`** (+51.3% faster than `llama.cpp`), **`41.4k` KV pool**, **`22/24` quality** (**4/4 100% NIAH**).
    - *(Meanwhile, `Qwen3-30B-A3B-AWQ` on `vLLM 0.19.1` remains the highest-KV-capacity general L4 workhorse at `84.5k` KV tokens, `274–324 tok/s` @ `c=8`, and `23/24` quality.)*
-3. **Upstream impact & confirmed scaling onto A100 (Section 8):** Our `1.43 GiB` leak fix was re-confirmed on a newer nightly build (`vLLM 0.35.0rc1.dev359+ga43016526`, where upstream *still* lacked `has_own_embed_tokens`) on **NVIDIA A100-SXM4-80GB**, cleanly reclaiming the exact same **`1,462.58 MiB`** and proving our L4-first engineering scales explosively onto datacenter GPUs (**`313.4 tok/s` solo, `1,846.9 tok/s` @ `c=16`**).
+3. **Upstream impact & cross-architecture confirmation (Sections 8–9):** Our `1.43 GiB` leak fix was re-confirmed on both `vLLM 0.35.0rc1.dev359` (A100-SXM4-80GB: `1,462.58 MiB` freed) and `vLLM 0.35.0` GA (G4 Blackwell: `1,462.58 MiB` freed on `v2-lm8` and **`1,940.0 MiB` (`1.89 GiB`) freed** on official `RadixArk/Qwen4-35B-A3B-NVFP4` whose `lm_head` is BF16!). Upstream vLLM issue `#72538` (filed 7 Dec 2026, ~30 hours after our Dec 6 A/B proof) independently corroborated the exact Python referent behind Defect #2: `record_checkpoint_layout()` caches `model._ckpt_modules = list(model.named_modules())` on `Qwen4ExpMTP` *before* `load_eagle_model()` swaps `embed_tokens` and `lm_head` (a zero-patch workaround when `VLLM_RELOAD_MODE` is supported is `VLLM_RELOAD_MODE=layerwise`).
 
 ---
 
@@ -283,7 +284,57 @@ To close the cross-GPU scaling chapter with zero confounders, **Notebook 17** (`
 
 ---
 
-## 9. Glossary of Abbreviations & Terms
+## 9. G4 Blackwell (`NVIDIA RTX PRO 6000 Blackwell`, 96 GB, SM 12.0): Custom Humming SM120 vs. Native `NVFP4` & 3-GPU Scaling Matrix (`Notebook 18` + `colab-cli`)
+
+To test whether our L4-engineered custom checkpoint still holds its own against **native Blackwell FP4 hardware quantization**, we automated Google Colab G4 execution + Drive checkpointing (`scripts/colab_cli_runner.py`, `notebooks/18_Qwen4_35B_A3B_Custom_vLLM_G4_Blackwell.ipynb`) on **1× `NVIDIA RTX PRO 6000 Blackwell Server Edition`** (`SM 12.0`, `96 GB GDDR7`, `vLLM 0.35.0` GA, `--kv-cache-dtype fp8`, `--mamba-ssm-cache-dtype bfloat16`, `--gpu-memory-utilization 0.92`) and ran a controlled **8-arm head-to-head**:
+1. **Custom `v2-lm8` + 1-line Blackwell Humming SM120 fix** (`results/qwen4_vllm_path2_custom_g4_blackwell/20261208_164515_246255` `base` + `20261208_173238_283845` `mtp1`, `mtp2`, `mtp2_vrample`).
+2. **Official Native Blackwell `NVFP4`** (`RadixArk/Qwen4-35B-A3B-NVFP4@7d83fac`, `modelopt_mixed`, `43.66 GiB`, `results/qwen4_vllm_path2_g4_nvfp4/20261208_173840_829407` — all 4 arms: `base`, `mtp1`, `mtp2`, `mtp2_vrample`).
+
+### A. Four `vLLM 0.35.0` GA & Blackwell SM 12.0 Engineering Fixes Required
+Running on Colab G4 (driver `580.82.07`) with `vLLM 0.35.0` GA exposed four concrete software defects that our harness (`engines/vllm/qwen4_vllm_l4_benchmark.py`) resolved cleanly and reproducibly inside `.venv-vllm-qwen4`:
+1. **Blackwell SM 12.0 Marlin PTX crash → 1-line Humming SM120 kernel fix (`patch_vllm_blackwell_humming_priority()`):** Stock `MarlinLinearKernel` fails on Colab G4's driver `580.82.07` with `cudaErrorUnsupportedPtxVersion` (upstream vLLM `#36579`). Installing `humming-kernels==0.1.20` and expanding `_HUMMING_PREFERRED_CAPABILITIES = frozenset({90})` → `{90, 100, 120, 121}` in `vllm/model_executor/layers/quantization/utils/humming/priority.py` switched all **161 W4/W8 dense linear layers** to `HummingLinearKernel` and all **40 MoE layers** to `HummingIndexedExperts` (plus **5 linear + 1 MoE Humming kernels** in the MTP draft model) using native `sm_120` JIT CUDA kernels.
+2. **Missing chat template HTTP 500 (`ensure_qwen4_chat_template()`):** `vLLM 0.35.0` GA's Rust frontend requires an explicit chat template, whereas Qwen4 stores it under `tokenizer-compat/chat_template.jinja`. Copying it to `model_dir/chat_template.jinja` and passing `--chat-template` fixed every `/v1/chat/completions` arm.
+3. **Missing `"qwen4_moe"` in `vllm/config/speculative.py:1088`:** `0.35.0` GA only matched `{"qwen4_exp", "qwen4_exp_text"}`, causing MTP arms to misroute to HuggingFace Transformers until `"qwen4_moe"` and `"qwen4_moe_text"` were added.
+4. **Missing `quant_config=self.quant_config` on `Qwen4ExpMTP` `ParallelLMHead` (upstream PR `#71999`, missed in `0.35.0` GA) + `1.43–1.89 GiB` MTP leak fix:** Passing `quant_config=self.quant_config` in `mtp.py:439` unlocked quantized W8 `lm_head` MTP loading, and our storage-release fix reclaimed **`1,462.58 MiB`** on `v2-lm8` (`20.82 → 19.39 GiB`, `468 MiB` unique draft) and **`1,940.0 MiB` (`1.89 GiB`)** on official `NVFP4` (`26.12 → 24.22 GiB`, `1,638 MiB` unique draft).
+
+### B. Full 8-Arm Head-to-Head on 1× G4 Blackwell (Custom Humming SM120 vs. Native `NVFP4`)
+
+| G4 Blackwell Arm (96 GB GDDR7, FP8 KV, BF16 SSM) | KV Pool | Boot | Solo Gen (`tok/s`) | Solo Grd (`tok/s`) | `c=8` Agg (`per-user`) | `c=16` Agg (`per-user`) | 8k / 16k Decode | 8k / 16k Cold → Warm TTFT | Quality | \$/1M @ `c=16` (`\$1.70–\$2.40/hr`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Custom `v2-lm8` Humming `base`** | **3.51M** | 50 s | **231.82** | **231.79** | **1,032.65** (`140.2`) | **1,665.46** (`112.4`) | **234.6 / 234.4** | 248→62 / 484→86 ms | 21/24 | \$0.28–\$0.40 |
+| Native `NVFP4` `base` | 3.30M | 414 s | 151.35 | 153.61 | 836.25 (`109.1`) | 1,332.74 (`87.7`) | 153.3 / 153.4 | **216→52 / 421→50 ms** | **22/24** | \$0.35–\$0.50 |
+| **Custom `v2-lm8` Humming `mtp1`** | 2.76M | 60 s | **305.78** | **326.34** | **1,355.61** (`192.2`) | **2,171.14** (`159.6`) | **305.0 / 288.9** | 253→85 / 488→90 ms | — | \$0.22–\$0.31 |
+| Native `NVFP4` `mtp1` | 2.56M | 136 s | 225.78 | 241.51 | 1,132.19 (`152.8`) | 1,775.21 (`125.2`) | 208.1 / 213.3 | **215→57 / 427→51 ms** | — | \$0.27–\$0.38 |
+| **Custom `v2-lm8` Humming `mtp2`** | 2.38M | 52 s | **336.94** | **382.62** | **1,417.11** (`203.9`) | **2,124.89** (`165.1`) | **305.1 / 320.2** | 253→60 / 493→79 ms | 20/24 | \$0.22–\$0.31 |
+| Native `NVFP4` `mtp2` | 2.21M | 40 s | 247.04 | 287.43 | 1,173.06 (`163.5`) | 1,819.27 (`132.1`) | 222.4 / 237.5 | **214→50 / 435→56 ms** | **22/24** | \$0.26–\$0.37 |
+| **🏆 Custom `v2-lm8` Humming `mtp2_vrample`** | 1.68M | **36 s** | **335.51** | **398.05** | **1,438.93** (`208.2`) | **2,195.08** (`166.7`) | **349.0 / 319.5** | 253→97 / 483→64 ms | — | **\$0.22–\$0.30** |
+| Native `NVFP4` `mtp2_vrample` | 1.51M | **36 s** | 251.37 | 288.18 | 1,165.96 (`160.9`) | 1,780.42 (`132.2`) | 225.7 / 237.3 | **211→57 / 428→56 ms** | — | \$0.27–\$0.37 |
+
+### C. Mechanistic Root Cause: Why Custom `v2-lm8` Humming Beat Native `NVFP4` by +36%–+53% in Decode
+
+The exact vLLM layer dispatch tables in `server.log` explain the entire performance split cleanly from first principles:
+1. **Why Custom `v2-lm8` Humming dominates decode (`+53.2%` `base` solo, `+36.4%` `mtp2` solo, `+38.1%` grounded, `+23.3%` @ `c=16`):**
+   - In `RadixArk/Qwen4-35B-A3B-NVFP4` (`modelopt_mixed`), **465 linear layers stay `unquantized [w=bfloat16]`** — including all 30 GDN `in_proj_qkvz`/`out_proj`, all 40 `mlp.shared_expert.{gate_up_proj,down_proj}`, all 10 `self_attn.{qkv_proj,o_proj}`, and `lm_head`. Only the **40 routed MoE blocks** run in `FlashInferExperts [w=nvfp4, a=nvfp4]`.
+   - Because autoregressive decode on a 3B-active MoE is **memory-bandwidth-bound on the dense/shared/attention/`lm_head` layers read on every single token**, keeping those 161 heavy dense layers in BF16 adds **+4.68 GiB of extra weight bandwidth (`24.07 GiB` vs. `19.39 GiB` VRAM load)** and a **3.5× larger unique MTP draft footprint (`1,638 MiB` vs. `468 MiB`)**.
+   - In contrast, our Custom `v2-lm8` Humming SM120 stack runs all **161 heavy dense layers + W8 `lm_head`** on `HummingLinearKernel` (INT4/INT8) and all **40 MoE blocks** on `HummingIndexedExperts` (INT4), cutting per-token dense memory reads by ~2×–4× and avoiding the 7-minute FlashInfer `fused_moe_120` JIT + autotuner cold-start penalty (`50 s` vs. `414 s`).
+2. **Where Native `NVFP4` wins:**
+   - **Compute-bound prefill (~14% faster cold TTFT):** `211–216 ms` vs. `253 ms` at 8k and `421–435 ms` vs. `483–493 ms` at 16k, driven by native SM 12.0 FP4×FP4 Tensor Cores on the 40 MoE layers.
+   - **Slightly higher quality (`22/24` vs. `20–21/24`):** Keeping attention, GDN, and `lm_head` in BF16 preserves +1–2 points on strict deterministic tasks.
+3. **RAM-PLE vs. VRAM-PLE on 96 GB G4:** Moving the 19.1 GiB FP8-PLE table from pinned host RAM into VRAM (`--engram-config.cpu_offload false`, `mtp2_vrample`) shaved cold startup to **`36 s`**, lifted grounded solo decode to **`398.05 tok/s`**, 8k decode to **`349.03 tok/s`**, and `c=16` aggregate to **`2,195.08 tok/s`**, while still keeping **`1.68M` FP8 KV tokens** (vs. `2.38M` with RAM-PLE).
+
+### D. Complete 3-GPU Scaling & Unit-Cost Matrix (L4 → A100-80GB → G4 Blackwell)
+
+| GPU Tier & Best Profile | Hourly Rate | Solo Gen / Grounded | `c=8` Agg (`per-user`) | `c=16` Agg (`per-user`) | 8k Cold TTFT | KV Cache | Quality | \$/1M Output @ Peak | Workday Bill (220 hr/mo) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1× L4 (`Qwen3-30B-A3B-AWQ`)** | \$0.75/hr | 93.2 / 91.3 | 274.2–323.9 | — | 1.47 s | 84.5k (FP8) | **23/24** | \$0.76 (`c=8`) | **\$165/mo** |
+| **1× L4 (`Qwen4 v2-lm8 base` / `mtp1`)** | \$0.75/hr | 71.9 / **103.5** | 262.7 / 182.5 | — | 1.66 s | 41.4k / 19.5k | 22/24 | \$0.79 (`c=8`) | **\$165/mo** |
+| **1× A100-80GB (`Qwen4 v2-lm8 mtp2`)** | \$1.80–\$2.50/hr | 268.5 / 313.4 | 1,010.9 (`153.2`) | 1,846.9 (`149.1`) | 0.82 s | 1.38M (BF16) | 21/24 | \$0.27–\$0.38 | \$396–\$550/mo |
+| **1× G4 Blackwell (`NVFP4 mtp2`)** | \$1.70–\$2.40/hr | 247.0 / 287.4 | 1,173.1 (`163.5`) | 1,819.3 (`132.1`) | **0.21 s** | 2.21M (FP8) | **22/24** | \$0.26–\$0.37 | \$374–\$528/mo |
+| **🏆 1× G4 Blackwell (`v2-lm8 Humming mtp2` / `vrample`)** | \$1.70–\$2.40/hr | **336.9 / 398.1** | **1,438.9 (`208.2`)** | **2,195.1 (`166.7`)** | **0.25 s** | **2.38M / 1.68M** | 20–21/24 | **\$0.22–\$0.30** | \$374–\$528/mo |
+
+---
+
+## 10. Glossary of Abbreviations & Terms
 
 | Term | Meaning | Plain-English Explanation |
 |---|---|---|

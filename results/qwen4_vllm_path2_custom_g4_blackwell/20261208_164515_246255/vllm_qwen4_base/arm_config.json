@@ -1,0 +1,16 @@
+{
+  "name": "vllm_qwen4_base",
+  "label": "Qwen4-35B-A3B vLLM (G4 Blackwell custom v2-lm8 (Humming), RAM-PLE, no MTP)",
+  "model_path": "/content/inference-lab/models/custom--Qwen4-35B-A3B-L4-v2-lm8",
+  "kv_cache_dtype": "fp8",
+  "gpu_memory_utilization": 0.92,
+  "cpu_offload_gb": 0.0,
+  "ple_cpu_offload": true,
+  "mamba_ssm_cache_dtype": "bfloat16",
+  "max_num_batched_tokens": null,
+  "max_num_seqs": 32,
+  "cudagraph_capture_sizes": null,
+  "mtp_tokens": 0,
+  "run_quality": true,
+  "chat_template": "/content/inference-lab/models/custom--Qwen4-35B-A3B-L4-v2-lm8/chat_template.jinja"
+}

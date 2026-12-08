@@ -164,6 +164,52 @@ class Qwen4VllmL4Tests(unittest.TestCase):
         self.assertIn("$1.80/hr", cost["measured_arms"][0]["usd_per_1m_at_peak"])
         self.assertAlmostEqual(cost["measured_arms"][0]["usd_per_1m_at_peak"]["$1.80/hr"], 0.4167, places=3)
 
+    def test_vllm_qwen4_path2_custom_g4_blackwell_arms_and_vrample_flag(self):
+        arms = q4v.build_qwen4_vllm_arms(
+            model_path=Path("/models/custom--Qwen4-35B-A3B-L4-v2-lm8"),
+            kv_cache_dtype="fp8",
+            gpu_memory_utilization=q4v.GPU_MEMORY_UTIL_A100,
+            mamba_ssm_cache_dtype="bfloat16",
+            max_num_batched_tokens=None,
+            mode="path2_custom_g4_blackwell",
+        )
+        self.assertEqual(
+            [a["name"] for a in arms],
+            ["vllm_qwen4_base", "vllm_qwen4_mtp1", "vllm_qwen4_mtp2", "vllm_qwen4_mtp2_vrample"],
+        )
+        self.assertTrue(arms[2]["ple_cpu_offload"])
+        self.assertFalse(arms[3]["ple_cpu_offload"])
+        cmd_ram = q4v.build_vllm_qwen4_command(Path("/venv/bin/python"), arms[2], 8112)
+        cmd_vram = q4v.build_vllm_qwen4_command(Path("/venv/bin/python"), arms[3], 8113)
+        self.assertEqual(cmd_ram[cmd_ram.index("--engram-config.cpu_offload") + 1], "true")
+        self.assertEqual(cmd_vram[cmd_vram.index("--engram-config.cpu_offload") + 1], "false")
+        self.assertEqual(cmd_vram[cmd_vram.index("--kv-cache-dtype") + 1], "fp8")
+
+        cost = q4v.compute_unit_cost_comparison(
+            [
+                dict(
+                    arm="vllm_qwen4_mtp2_vrample", status="ok",
+                    solo_general=dict(mean_per_user_decode_tok_s=300.0, aggregate_output_tok_s=300.0),
+                    concurrencies={"8": dict(aggregate_output_tok_s=1200.0), "16": dict(aggregate_output_tok_s=2000.0)},
+                ),
+            ],
+            mode="path2_custom_g4_blackwell",
+        )
+        self.assertIn("$1.70/hr", cost["measured_arms"][0]["usd_per_1m_at_peak"])
+        self.assertIn("qwen4_vllm_a100_80gb_mtp2_c16", cost["l4_references"])
+
+        nvfp4_arms = q4v.build_qwen4_vllm_arms(
+            model_path=Path("/models/RadixArk--Qwen4-35B-A3B-NVFP4"),
+            kv_cache_dtype="fp8",
+            gpu_memory_utilization=q4v.GPU_MEMORY_UTIL_A100,
+            mamba_ssm_cache_dtype="bfloat16",
+            max_num_batched_tokens=None,
+            mode="path2_g4_nvfp4",
+        )
+        self.assertEqual(len(nvfp4_arms), 4)
+        self.assertIn("native NVFP4", nvfp4_arms[3]["label"])
+        self.assertTrue(hasattr(q4v, "patch_vllm_blackwell_humming_priority"))
+
     def test_parse_server_memory_metrics_for_ab_proof(self):
         import tempfile
         with tempfile.TemporaryDirectory() as td:
@@ -218,10 +264,11 @@ class Qwen4VllmL4Tests(unittest.TestCase):
         self.assertEqual(summary["succeeded"], 1)
         self.assertAlmostEqual(summary["mean_per_user_decode_tok_s"], 100.0)
 
-    def test_notebooks_16_and_17_match_repo_sources_and_compile(self):
+    def test_notebooks_16_17_and_18_match_repo_sources_and_compile(self):
         for rel_nb, expected_gpu, expected_mode in (
             ("notebooks/16_Qwen4_35B_A3B_Custom_vLLM_L4.ipynb", "L4", "path1_custom_l4_v2"),
             ("notebooks/17_Qwen4_35B_A3B_Custom_vLLM_A100.ipynb", "A100", "path2_custom_a100"),
+            ("notebooks/18_Qwen4_35B_A3B_Custom_vLLM_G4_Blackwell.ipynb", "G4", "path2_custom_g4_blackwell"),
         ):
             nb_path = ROOT / rel_nb
             nb = json.loads(nb_path.read_text(encoding="utf-8"))

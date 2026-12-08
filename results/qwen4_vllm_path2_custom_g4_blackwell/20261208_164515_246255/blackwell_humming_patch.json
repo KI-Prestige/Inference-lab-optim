@@ -1,0 +1,12 @@
+{
+  "vllm_version": "0.35.0",
+  "priority_file": "/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/quantization/utils/humming/priority.py",
+  "patched": true,
+  "has_humming": true,
+  "prefers_humming_120": true,
+  "sha256": "ea3308bae1cff4c662b3a39fcd22359560c21eac3e9521fdcb466db3cef54314",
+  "unified_diff": "--- a/vllm/model_executor/layers/quantization/utils/humming/priority.py\n+++ b/vllm/model_executor/layers/quantization/utils/humming/priority.py\n@@ -9,5 +9,5 @@\n \n # Compute capabilities where Humming outranks Marlin.\n-_HUMMING_PREFERRED_CAPABILITIES = frozenset({90})\n+_HUMMING_PREFERRED_CAPABILITIES = frozenset({90, 100, 120, 121})\n \n \n",
+  "notes": [
+    "updated _HUMMING_PREFERRED_CAPABILITIES -> [90, 100, 120, 121]"
+  ]
+}

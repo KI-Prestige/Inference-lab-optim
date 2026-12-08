@@ -1,0 +1,31 @@
+{
+  "mode": "path2_custom_g4_blackwell",
+  "l4_hourly_usd": 0.75,
+  "l4_references": {
+    "qwen3_vllm_l4_c8": {
+      "tok_s": 274.2,
+      "usd_per_1m_at_0_75": 0.7598
+    },
+    "qwen4_vllm_l4_v2_base_c8": {
+      "tok_s": 262.65,
+      "usd_per_1m_at_0_75": 0.7932
+    },
+    "qwen4_vllm_l4_v2_mtp1_solo": {
+      "tok_s": 97.72,
+      "usd_per_1m_at_0_75": 2.1319
+    },
+    "qwen4_llamacpp_l4_c8": {
+      "tok_s": 173.6,
+      "usd_per_1m_at_0_75": 1.2001
+    },
+    "qwen4_vllm_a100_80gb_mtp2_c8": {
+      "tok_s": 1010.94,
+      "usd_per_1m_at_1_80": 0.4946
+    },
+    "qwen4_vllm_a100_80gb_mtp2_c16": {
+      "tok_s": 1846.86,
+      "usd_per_1m_at_1_80": 0.2707
+    }
+  },
+  "measured_arms": []
+}

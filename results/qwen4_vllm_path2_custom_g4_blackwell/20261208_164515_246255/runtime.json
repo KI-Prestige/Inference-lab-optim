@@ -1,0 +1,62 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "vllm": "0.35.0",
+  "transformers": "5.28.0.dev0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "memory": [
+    101388779520,
+    101974081536
+  ],
+  "qwen4_archs": [
+    "Qwen4ExpForCausalLM",
+    "Qwen4ExpForConditionalGeneration",
+    "Qwen4ExpMTP"
+  ],
+  "supported_opt_flags": [
+    "--enable-mamba-cache-stochastic-rounding",
+    "--mamba-cache-dtype",
+    "--mamba-ssm-cache-dtype",
+    "--max-num-batched-tokens"
+  ],
+  "mtp_sharing_patch": {
+    "action": "apply",
+    "vllm_version": "0.35.0",
+    "mtp_patched": true,
+    "eagle_utils_patched": true,
+    "speculative_qwen4_moe_patched": true,
+    "upstream_already_has_flag": false,
+    "sha256": {
+      "mtp.py": "97cbee0026fc7876a9cb2ceeb30356786e81d4fce94d506a82eb7f884957a49f",
+      "eagle_utils.py": "6f21028975e190976135e5f15dcebc1fb668e2d88b101f715746607af91c3438",
+      "speculative.py": "2f81576c8722ec2520f4611ccec4f8b5bd4d60f6a7b1433dc1427562615e05f5"
+    },
+    "unified_diff": {
+      "mtp.py": "--- a/vllm/models/qwen4_exp/nvidia/mtp.py\n+++ b/vllm/models/qwen4_exp/nvidia/mtp.py\n@@ -427,4 +427,6 @@\n         super().__init__()\n         self.config = config\n+        self.has_own_embed_tokens = bool(getattr(config, 'mtp_use_dedicated_embeddings', False))\n+        self.has_own_lm_head = False\n         self.model = Qwen4ExpMultiTokenPredictor(\n             vllm_config=vllm_config,\n",
+      "eagle_utils.py": "--- a/vllm/v1/worker/gpu/spec_decode/eagle/utils.py\n+++ b/vllm/v1/worker/gpu/spec_decode/eagle/utils.py\n@@ -141,4 +141,6 @@\n     draft_inner = eagle_model.model\n \n+    _il_old_embed = getattr(draft_inner, 'embed_tokens', None)\n+    _il_old_lm_head = getattr(eagle_model, 'lm_head', None)\n     maybe_share_target_embed(eagle_model, draft_inner, target_inner)\n \n@@ -171,3 +173,81 @@\n                     module.topk_indices_buffer = target_buffer\n \n+    # inference-lab: release freed draft embed/lm_head & log live GPU tensor audit\n+    import gc, json as _il_json\n+    try:\n+        _t_ptrs = {p.data_ptr() for p in target_model.parameters() if p.is_cuda}\n+        _t_ptrs |= {b.data_ptr() for b in target_model.buffers() if b.is_cuda}\n+        _e_ptrs = {p.data_ptr() for p in eagle_model.parameters() if p.is_cuda}\n+        _e_ptrs |= {b.data_ptr() for b in eagle_model.buffers() if b.is_cuda}\n+        _owned_ptrs = _t_ptrs | _e_ptrs\n+        _alloc_before = round(torch.cuda.memory_allocated() / 1024**3, 3) if torch.cuda.is_available() else None\n+        _freed_mib = 0.0\n+        _freed_names = []\n+        _cur_emb = getattr(draft_inner, 'embed_tokens', None)\n+        _cur_lm = getattr(eagle_model, 'lm_head', None)\n+        for _lbl, _old_mod in (('old_embed', locals().get('_il_old_embed')), ('old_lm_head', locals().get('_il_old_lm_head'))):\n+            if _old_mod is None or _old_mod is _cur_emb or _old_mod is _cur_lm:\n+                continue\n+            _cands = list(_old_mod.named_parameters()) + list(_old_mod.named_buffers())\n+            for _k, _v in list(getattr(_old_mod, '__dict__', {}).items()):\n+                if isinstance(_v, torch.Tensor):\n+                    _cands.append((_k, _v))\n+            _seen_f = set()\n+            for _cn, _ct in _cands:\n+                if isinstance(_ct, torch.Tensor) and _ct.is_cuda and _ct.data_ptr() not in _owned_ptrs and _ct.data_ptr() not in _seen_f:\n+                    _seen_f.add(_ct.data_ptr())\n+                    _mb = round(_ct.numel() * _ct.element_size() / 1024**2, 2)\n+                    if _mb > 0:\n+                        _ct.untyped_storage().resize_(0)\n+                        _freed_mib += _mb\n+                        _freed_names.append(f'{_lbl}.{_cn}:{_mb}MiB')\n+        _il_old_embed = None\n+        _il_old_lm_head = None\n+        _old_mod = None\n+        _cands = None\n+        _ct = None\n+        gc.collect()\n+        if torch.cuda.is_available():\n+            torch.cuda.empty_cache()\n+        _alloc_after = round(torch.cuda.memory_allocated() / 1024**3, 3) if torch.cuda.is_available() else None\n+        _uniq = []\n+        _seen = set()\n+        for _n, _t in list(eagle_model.named_parameters()) + list(eagle_model.named_buffers()):\n+            if _t.is_cuda and _t.data_ptr() not in _t_ptrs and _t.data_ptr() not in _seen:\n+                _seen.add(_t.data_ptr())\n+                _uniq.append((round(_t.numel() * _t.element_size() / 1024**2, 2), _n, list(_t.shape), str(_t.dtype)))\n+        _uniq.sort(reverse=True)\n+        _orphans = []\n+        _oseen = set()\n+        for _obj in gc.get_objects():\n+            try:\n+                if isinstance(_obj, torch.Tensor) and _obj.is_cuda and _obj.data_ptr() not in _owned_ptrs and _obj.data_ptr() not in _oseen:\n+                    _omb = round(_obj.numel() * _obj.element_size() / 1024**2, 2)\n+                    if _omb >= 16.0:\n+                        _oseen.add(_obj.data_ptr())\n+                        _refs = [type(_r).__name__ for _r in gc.get_referrers(_obj)[:5]]\n+                        _orphans.append((_omb, list(_obj.shape), str(_obj.dtype), _refs))\n+            except Exception:\n+                pass\n+        _orphans.sort(reverse=True)\n+        _d_emb = getattr(draft_inner, 'embed_tokens', None)\n+        _t_emb = getattr(target_inner, 'embed_tokens', None)\n+        _d_w = getattr(_d_emb, 'weight', None)\n+        _t_w = getattr(_t_emb, 'weight', None)\n+        _audit = dict(\n+            eagle_cls=type(eagle_model).__name__,\n+            has_own_embed=getattr(eagle_model, 'has_own_embed_tokens', '<MISSING>'),\n+            has_own_lm_head=getattr(eagle_model, 'has_own_lm_head', '<MISSING>'),\n+            embed_shared=bool(_d_w is not None and _t_w is not None and _d_w.data_ptr() == _t_w.data_ptr()),\n+            lm_head_shared=bool(getattr(eagle_model, 'lm_head', None) is get_target_lm_head(target_model, target_language_model)),\n+            cuda_alloc_before_gib=_alloc_before,\n+            cuda_alloc_after_gib=_alloc_after,\n+            explicitly_freed_mib=round(_freed_mib, 2),\n+            freed_tensors=_freed_names,\n+            draft_unique_mib=round(sum(x[0] for x in _uniq), 2),\n+            orphans_gt16mib=_orphans[:12],\n+        )\n+        print('[INFERENCE_LAB_MTP_AUDIT] ' + _il_json.dumps(_audit), flush=True)\n+    except Exception as _ae:\n+        print(f'[INFERENCE_LAB_MTP_AUDIT] {{\"error\": \"{_ae}\"}}', flush=True)\n     return eagle_model\n",
+      "speculative.py": "--- a/vllm/config/speculative.py\n+++ b/vllm/config/speculative.py\n@@ -1067,5 +1067,5 @@\n                 {\"n_predict\": n_predict, \"architectures\": [\"Qwen3NextMTP\"]}\n             )\n-        if hf_config.model_type in {\"qwen4_exp\", \"qwen4_exp_text\"}:\n+        if hf_config.model_type in {\"qwen4_exp\", \"qwen4_exp_text\", \"qwen4_moe\", \"qwen4_moe_text\"}:\n             hf_config.model_type = \"qwen4_exp_mtp\"\n         if hf_config.model_type == \"qwen4_exp_mtp\":\n"
+    },
+    "notes": [
+      "patched /content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/models/qwen4_exp/nvidia/mtp.py",
+      "patched /content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/v1/worker/gpu/spec_decode/eagle/utils.py",
+      "patched /content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/config/speculative.py"
+    ]
+  },
+  "blackwell_humming_patch": {
+    "vllm_version": "0.35.0",
+    "priority_file": "/content/inference-lab/.venv-vllm-qwen4/lib/python3.13/site-packages/vllm/model_executor/layers/quantization/utils/humming/priority.py",
+    "patched": true,
+    "has_humming": true,
+    "prefers_humming_120": true,
+    "sha256": "ea3308bae1cff4c662b3a39fcd22359560c21eac3e9521fdcb466db3cef54314",
+    "unified_diff": "--- a/vllm/model_executor/layers/quantization/utils/humming/priority.py\n+++ b/vllm/model_executor/layers/quantization/utils/humming/priority.py\n@@ -9,5 +9,5 @@\n \n # Compute capabilities where Humming outranks Marlin.\n-_HUMMING_PREFERRED_CAPABILITIES = frozenset({90})\n+_HUMMING_PREFERRED_CAPABILITIES = frozenset({90, 100, 120, 121})\n \n \n",
+    "notes": [
+      "updated _HUMMING_PREFERRED_CAPABILITIES -> [90, 100, 120, 121]"
+    ]
+  }
+}
