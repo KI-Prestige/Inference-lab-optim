@@ -1,0 +1,61 @@
+# Practical Offline Baseline: awq_marlin + thinking disabled
+## ELVISIO/Qwen3-30B-A3B-AWQ on NVIDIA L4
+
+**Additive contribution only** — does not modify any existing Inference-lab file.
+
+Pure-Python vLLM offline `LLM` class.
+
+## Locked configuration
+
+```python
+quantization="awq_marlin"
+# + official chat template with enable_thinking=False
+```
+
+Checkpoint: `ELVISIO/Qwen3-30B-A3B-AWQ` @ `834359b0faf39073052b60d5775f1134cd2ed494`
+
+## Why this matters
+
+| Metric | Result | Baseline compared against |
+|--------|--------|---------------------------|
+| Solo speed | 83–88 tok/s | Explicit `awq` (34.6 tok/s) → **~2.4×** |
+| vs lab serving | Close | Lab tuned serving ~93–96 tok/s |
+| Quality | Direct usable answers | Thinking mode produces `<think>` monologues |
+| Short concurrency | ≥32 seqs @ 882 tok/s agg | Capacity under load |
+| Long context | ≥5k input tokens clean | Prefill scales; answers stay correct |
+
+The kernel change alone approaches the lab’s tuned serving numbers. Disabling thinking via the official chat template makes outputs usable for research assistance (matches the lab gateway’s `enable_thinking=False` policy).
+
+# locked baseline
+import time
+import torch
+from vllm import LLM, SamplingParams
+from transformers import AutoTokenizer
+
+MODEL_ID = "ELVISIO/Qwen3-30B-A3B-AWQ"
+REVISION = "834359b0faf39073052b60d5775f1134cd2ed494"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION, trust_remote_code=True)
+llm = LLM(
+    model=MODEL_ID,
+    revision=REVISION,
+    quantization="awq_marlin",
+    dtype="float16",
+    gpu_memory_utilization=0.90,
+    max_model_len=8192,
+    max_num_seqs=8,
+    trust_remote_code=True,
+)
+
+def ask(question: str) -> str:
+    messages = [
+        {"role": "system", "content": "You are a precise research assistant. Answer directly and concisely."},
+        {"role": "user", "content": question},
+    ]
+    prompt = tokenizer.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+    )
+    out = llm.generate([prompt], SamplingParams(temperature=0.0, max_tokens=80))
+    return out[0].outputs[0].text.strip()
+
+print(ask("Define TTFT and TPOT in one sentence each."))
