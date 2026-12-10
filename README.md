@@ -30,7 +30,4 @@ Measured in single-engine-per-process runs (`APC=OFF` vs. `APC=ON`) using `max_t
 - **Native MTP (`method="mtp"`) on `Qwen3-30B-A3B-AWQ` (`vLLM v0.35.0`):** Fails during draft model initialization with `ValueError: Duplicate layer name: model.layers.0.self_attn.attn` because `MtpSpeculator` falls back to loading a draft `Qwen3MoeForCausalLM` with colliding attention layer prefixes.
 - **Prior Tensor Entropy Observation:** Unpacked `qweight` tensors sit near ~3.57–3.68 bits while `qzeros` tensors exhibit lower entropy (~1.70–2.09 bits), motivating future storage/packing experiments.
 
-## Next Steps (One Variable at a Time)
-1. Test a realistic multi-turn workload with **divergent per-thread follow-ups/responses** after a shared initial prefix (`APC=ON`, `max_num_seqs=16`).
-2. Sweep concurrency (`max_num_seqs`) and shared-prefix length to map L4 KV cache pressure and latency knees.
-3. Prototype low-entropy metadata/weight packing and evaluate load time, throughput, and output quality.
+
